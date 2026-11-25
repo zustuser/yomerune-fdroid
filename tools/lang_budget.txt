@@ -1,0 +1,22 @@
+# The most em a text may take in ja and en (tools/lang_width.py --budget). Only for texts that sit in a box that does not wrap.
+# An em is the width of one Korean letter at the size the text is drawn in; a 19 sp tile value of 6 em is 114 sp wide.
+study.done.of        6.5    # tile value "3 / 10" (19 sp, one line, a tile is about 150 dp wide)
+study.sentences      8.0    # tile value "12 sentences" (19 sp, one line)
+@study.streak.days   7.0    # tile value "5 days"
+study.streak         7.0    # tile title (11.5 sp, one line)
+study.incl.today     12.0   # tile sub text (11.5 sp, one line)
+study.words.today    12.0   # tile title
+study.typing.today   12.0   # tile title
+common.done         6.0     # chip
+home.a11y.on         27.0   # one line under the cards
+home.a11y.off        27.0
+wd.sun 2.5
+wd.mon 2.5
+wd.tue 2.5
+wd.wed 2.5
+wd.thu 2.5
+wd.fri 2.5
+wd.sat 2.5             # the 7 columns of the week grid (11 sp, 40 dp each)
+@study.range.7d      6.0    # segment of 3 (it wraps to a second line when longer, but one line is the design)
+@study.range.month   6.0
+@study.range.year    6.0

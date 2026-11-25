@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The languages of the app, for the per-app language of Android 13 and later (Settings > Apps > yomerune > Language). The screens follow it
+     while the LANGUAGE page of the app is on "기기 언어 따르기" (Tr.resolve). -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="ko" />
+    <locale android:name="ja" />
+    <locale android:name="en" />
+</locale-config>

@@ -1,0 +1,30 @@
+# Metadata for https://gitlab.com/fdroid/fdroiddata (metadata/io.github.zustuser.yomerune.yml). The texts, icon and changelogs come from fastlane/ in this repository.
+Categories:
+  - Science & Education
+License: Apache-2.0
+AuthorName: zustuser
+WebSite: https://github.com/zustuser/yomerune-fdroid
+SourceCode: https://github.com/zustuser/yomerune-fdroid
+IssueTracker: https://github.com/zustuser/yomerune-fdroid/issues
+
+AutoName: yomerune
+
+RepoType: git
+Repo: https://github.com/zustuser/yomerune-fdroid.git
+
+Builds:
+  - versionName: 0.19.7-kt
+    versionCode: 71
+    commit: v0.19.7-kt
+    subdir: app
+    sudo:
+      - apt-get update || apt-get update
+      - apt-get install -y python3
+    gradle:
+      - yes
+    prebuild: bash ../tools/fdroid_prebuild.sh
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.19.7-kt
+CurrentVersionCode: 71

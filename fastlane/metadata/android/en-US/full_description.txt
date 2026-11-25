@@ -1,0 +1,34 @@
+yomerune is a Japanese study app: save the words you do not know while you read, and review them later with quizzes. Type a sentence, or select Japanese text in another app, and furigana (the reading) appears above the kanji, with the reading, meaning and per-kanji reading of each word. Saved words are kept in a vocabulary list together with their example sentences. Made by zustuser.
+
+Works without the accessibility service
+• Sentence input: type a Japanese sentence to see furigana and word meanings, and tap the star to save a word.
+• Text selection: select Japanese text in another app and choose "yomerune" in the selection menu (or Share). Only the text you selected is received and analyzed.
+• Vocabulary list and quizzes: saved words are reviewed with the FSRS scheduler. You pick don't know, unsure or know, and the next review date follows. The number of new cards and reviews per day can be set.
+• Typing practice: practice typing Japanese with your saved sentences.
+• Study record: the home screen shows how much you studied each day as colored squares.
+• Meanings in other languages: English is the default. You can download dictionaries for Korean, Chinese, Japanese, French, German, Spanish and more (the internet is used only when you download).
+• Export and backup: export the list as CSV or Anki files, and keep or restore it with a backup file.
+• The app is shown in Korean, Japanese or English, following the language of the device.
+
+With the accessibility service (optional)
+If you turn the accessibility service on yourself, yomerune adds furigana and word meanings to the speech bubbles of LINE chats. If you enable them in the settings, it can also be used on Discord chat screens and X posts and DMs, but in these two apps it does not add furigana: it only gathers the Japanese sentences and words you see into a panel so that you can save them to your vocabulary list.
+• This app is a Japanese study tool, not an assistive technology tool.
+• The service can be turned on only after you read the in-app notice and agree, and you can withdraw your consent at any time in the settings.
+• It only reads the text on the screen. It does not send messages, tap or operate the screen, or change the screen of another app.
+• Screens of apps that are not supported are not read.
+
+Privacy
+• Text that is read and words that are saved never leave the device. No data is collected and no data is shared.
+• No ads and no usage tracking.
+• The app connects to GitHub only when you tap "Download" to get a dictionary file.
+
+Good to know
+• This is an unofficial app, not related to LINE, LY Corporation, Discord or X.
+• If a supported app changes its screen layout, furigana may not appear or sentences may not be read. X is still in a trial stage, so its reading rules may be wrong.
+• While Advanced Protection mode of Android 17 is on, the accessibility service cannot be turned on, so adding furigana to chat apps does not work. Sentence input, text selection, vocabulary list, quizzes and typing practice still work.
+• Dictionaries translated by AI in the community (Korean, Chinese) may contain mistakes. They are marked in the list of downloaded dictionaries.
+
+Author and sources
+• Author: zustuser (zustuser@proton.me)
+• Dictionary data: JMdict and KANJIDIC2 (EDRDG, CC BY-SA 4.0), dictionaries based on Wiktionary (CC BY-SA 4.0). Reading analysis: Kuromoji and IPADIC (Apache License 2.0). The code of the app is under the Apache License 2.0.
+• Privacy policy: https://zustuser.github.io/yomerune-privacy/

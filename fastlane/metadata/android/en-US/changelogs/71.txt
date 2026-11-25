@@ -1,0 +1,3 @@
+• A quiz now gives all the cards of today at once. With 40 reviews you get 40, not 30 at a time.
+• The quiz button on the vocabulary list shows only the total number of cards of today.
+• "Cards per session" in the settings is "No limit" by default; set a number to cap it (a 30 stored by an older version becomes no limit).

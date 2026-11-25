@@ -1,0 +1,103 @@
+# Korean texts exactly as the app composes them at run time (numbers and names filled in). tools/lang_check.py --samples and LogicCheck
+# translate each one to Japanese and English and fail when a Hangul letter is left. One text per line, `\n` is a line break.
+# Add a line here when you add a composed text to the code (a text with a number or a name in it).
+
+# backup and restore
+이 백업은 더 새로운 버전의 앱(백업 형식 2)에서 만들어졌습니다. 앱을 최신 버전으로 업데이트하세요.
+백업 파일을 저장했습니다 (12.3 KB)
+백업하지 못했습니다: disk full
+복원하지 못했습니다: 백업 파일을 읽지 못했습니다. 파일이 손상되었거나 yomerune 백업 파일이 아닙니다.
+만든 때 2026-11-14 10:00 · 앱 0.9.6-kt
+만든 때 2026-11-14 10:00
+단어 12개 · 문장 8개 · 예문 9개
+\n지금의 단어장과 설정은 이 백업의 내용으로 바뀌고, 복원이 끝나면 앱이 다시 열립니다. 되돌릴 수 없으니 필요하면 먼저 지금의 백업을 만들어 두세요.
+# bubble style, export
+말풍선 5개 중 4개에서 글자 위치를 받았습니다 · 11/10/26, 3:12 PM
+Anki 노트 12개를 저장했습니다.
+CSV 30행을 저장했습니다.
+내보내지 못했습니다: permission denied
+필드: Sentence, WordFurigana, Meaning, OtherExamples
+앞면
+뒷면
+# service snack bars
+저장하지 못했습니다: disk full
+‘学校’ 저장 해제됨
+‘学校’ 이 예문을 뺐습니다
+예문을 추가했습니다 · 学校 (예문 3개)
+저장했습니다 · 学校(がっこう)
+# home
+오늘 45%
+저장한 단어 12개 · 오늘 복습 6장
+오늘 7문장
+저장한 문장으로 연습 · 연습할 문장 30개
+접근성 서비스 켜짐
+접근성 서비스 꺼짐
+# overlay panel
+저장한 단어 12개 ›
+学校 예문 추가
+学校 저장
+예문 3개
+문장 속 형태 持っ(もっ)
+한자별 읽기  学=がく  校=こう
+# quiz
+저장소를 열지 못했습니다: disk full
+진도를 저장하지 못했습니다: disk full
+되돌리지 못했습니다: disk full
+수고하셨습니다!\n\n오늘 복습 7번 · 알았음 6번\n내일 복습 예정 6장 · 아직 안 본 새 카드 12장
+문장 속 형태: 持っ(もっ)
+다른 예문 2 ▾
+다른 예문 2 ▴
+# database
+이 데이터베이스는 더 새로운 버전의 앱(데이터베이스 v4)에서 만들어졌습니다. 앱을 최신 버전으로 업데이트하세요.
+# card intervals
+3일 뒤
+1개월 뒤
+2개월 뒤
+<10분
+25분
+<1시간
+5시간
+4일
+1개월
+<2개월
+# settings
+접근성이 켜져 있거나 저장한 단어가 있을 때. 그 밖에는 홈 화면이 첫 화면입니다
+읽기 사전: 준비됨 · 영어 뜻 사전(JMdict): 준비됨
+준비 중: 읽기 사전
+준비 오류: disk full
+접근성 서비스: 켜짐\n저장한 단어: 12개
+오늘의 학습일: 11월 14일
+다시 보지 않는 단어 (3개)
+모두 다시 보기 (3개)
+모두 다시 사용 (3개)
+# start time
+오전 4시
+오후 11시 30분
+오전 4시 05분
+# study stats
+저장한 단어 12개 중 3개(25%)가 30일 이상 간격으로 기억되고 있습니다.
+저장한 단어가 없습니다.
+최근 12개월에 8개를 추가했고, 그중 3개(38%)가 지금 30일 이상 간격입니다.
+3 / 10장
+7문장
+목표 10문장
+5일
+11월
+평균 12
+# typing
+문장 3개를 끝냈습니다
+문장 2 / 30
+# words
+단어 6 · 문장 8 · 예문 9
+퀴즈 (오늘 6장)
+저장소를 열지 못했습니다: disk full
+‘学校’ 삭제됨
+예문 3개
+문장 속 형태 持っ(もっ)
+# other-language dictionaries
+뜻 12개 · 사전 날짜 2026-11-09
+약 3.3 MB
+사전을 만드는 중… 항목 4000개
+사전 2개를 가져왔습니다: Français, Deutsch
+사전을 가져오지 못했습니다
+JMdict 파일을 읽지 못했습니다. 파일이 손상되었거나 JMdict 파일이 아닙니다.

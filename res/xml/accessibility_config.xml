@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This service is not declared as an accessibility tool (android:isAccessibilityTool): the app is a Japanese learning tool, not an assistive one
+     (docs/PLAY_STORE.md section 1). That is why the app has the disclosure and the consent (ConsentUi.kt) and why Advanced Protection blocks it.
+     No android:packageNames filter on purpose: the service must also notice when the user leaves LINE so the
+     overlay disappears. Events from other apps are dropped immediately in onAccessibilityEvent. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/service_desc"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeViewScrolled|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews|flagRequestFilterKeyEvents"
+    android:canRetrieveWindowContent="true"
+    android:canRequestFilterKeyEvents="true"
+    android:notificationTimeout="100"
+    android:settingsActivity="io.github.zustuser.yomerune.MainActivity" />

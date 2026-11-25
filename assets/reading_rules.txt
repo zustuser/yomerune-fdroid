@@ -1,0 +1,47 @@
+# Reading rules for words that Kuromoji (IPADIC) reads wrongly (docs/READING_RULES.md). One rule per line, '#' starts a comment line.
+#
+#   word <surface> <reading>
+#       The reading of a whole token, always (IPADIC has a rare reading first).
+#
+#   ctx <word> <from>><to> [base=<dictionary form>] [min=<n>] <clue>...
+#       <word> is the surface or the dictionary form of a token. When the reading the analysis gave starts with <from>, the sentence
+#       decides whether that start is replaced by <to>. A clue is  <kind>:<word>,<word>,...  with kind
+#           near+ / near-   a word of the same sentence (one point each)
+#           prev+ / prev-   the token just before   (two points)
+#           next+ / next-   the token just after    (two points)
+#       Points of the + clues minus points of the - clues must reach min (default 1), or the reading stays as the analysis gave it.
+#       base=<form> also changes the dictionary form of the word (行っ is 行う here, not 行く).
+#       A sentence ends at 。！？!? or a line break. A word is matched by its surface or its dictionary form.
+
+word 日本 にほん
+word 出口 でぐち
+
+# 辛い: からい (spicy) or つらい (painful). IPADIC always says つらい; alone in chat it is mostly the feeling.
+ctx 辛い つら>から near+:食べ物,食,食事,食品,味,料理,カレー,ラーメン,麺,鍋,スープ,汁,キムチ,唐辛子,とうがらし,トウガラシ,香辛料,スパイス,ソース,タレ,たれ,わさび,ワサビ,胡椒,コショウ,ラー油,チリ,ハバネロ,激辛,お酒,日本酒,酒,口,舌,飯,ご飯,おかず,具,メニュー,ピリ,ピリピリ,ヒリヒリ,ひりひり,一口,食べる,食べ,食べれる,辛口,からし,カラシ next+:もの,物,味,やつ,カレー,ラーメン,ソース,スープ,料理 near-:思い,毎日,日々,時,経験,現実,仕事,立場,気持ち,別れ,過去,人生,練習,状況,失恋,病気,勉強,試練,気分,心,胸,つらい,しんどい,悲しい,苦しい,泣,我慢,耐える,耐え,死,孤独,寂しい,寂しさ,悩み,苦労,辛抱,職場,上司,いじめ,ストレス,疲れ,疲れた,体,つらさ next-:思い,毎日,日々,時,経験,現実,仕事,立場,気持ち,別れ,過去,人生,練習,状況,試練,事,こと,話,目,時期,日
+
+# 角: かど (corner) in a story about streets; かく (angle) otherwise.
+ctx 角 かく>かど near+:曲がる,曲がっ,曲がり,道,交差点,信号,左,右,左折,右折,店,先,手前,ぶつける,ぶつけ,曲がれ,歩く,通り,突き当たり
+
+# 表: おもて (front, outside) or ひょう (table).
+ctx 表 ひょう>おもて near+:出る,出,出て,裏,向き,面,返す,玄関,通り,側,外 near-:作成,一覧,時間,料金,価格,成績,予定,エクセル,Excel,グラフ,データ,スケジュール
+
+# 人気: ひとけ (sign of people) or にんき (popularity).
+ctx 人気 にんき>ひとけ near+:道,路地,夜,暗い,暗く,誰も,静か,廃墟,通り,街,山,森,場所,無人,深夜,夜道 near-:商品,ゲーム,アニメ,ランキング,上がる,高い,高く,ブーム,キャラ,ドラマ,漫画,店,曲,歌,俳優,配信,投稿,動画
+
+# 市場: いちば (market place) or しじょう (market in economics).
+ctx 市場 しじょう>いちば near+:行く,行っ,買い,買う,魚,野菜,朝,青果,屋台,蚤,賑やか,観光,新鮮,八百屋,果物 near-:経済,株,規模,価格,拡大,参入,競争,海外,国内,世界,動向,調査,マーケット,投資,景気,需要,供給
+
+# 方: かた (a person, polite) after あの, その...; ほう (side, direction) otherwise.
+ctx 方 ほう>かた prev+:あの,その,この,どの,お,ご
+
+# 間: あいだ (between, during) after の, その...; ま (gap, pause) otherwise.
+ctx 間 ま>あいだ prev+:の,その,この,あの,長い,短い,しばらく,ずっと,夏休み,休み
+
+# 中: じゅう (all over, throughout) after a time or a place; ちゅう otherwise (the analysis gives ちゅう when the token follows a word like 日).
+ctx 中 ちゅう>じゅう prev+:日,年,夜,世界,国,町,街,家,体,顔,一晩,朝,晩,部屋,学校,日本,全国,今日,毎日,昼
+
+# 者: もの after these words (人気者, 働き者); しゃ otherwise.
+ctx 者 しゃ>もの prev+:人気,働き,怠け,嫌われ,乱暴,臆病,田舎,浮気,愛され,お調子,変わり,慌て,忘れ,偉い,強い,弱い
+
+# 上手: かみて (stage right, upstream) around the stage; じょうず otherwise.
+ctx 上手 じょうず>かみて near+:舞台,下手,客席,登場,退場,川,下流,流れ near-:歌う,料理,絵,字,話す,弾く,描く,泳ぐ,とても,すごく,本当に

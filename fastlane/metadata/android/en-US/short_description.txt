@@ -1,0 +1,1 @@
+Adds furigana and meanings to Japanese text; review saved words with quizzes.

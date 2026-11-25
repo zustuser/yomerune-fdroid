@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「よ」 in the Noto Sans CJK JP Bold font (SIL Open Font License), as the outline of the glyph; made by tools/make_icon.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M51.39 63.57 51.44 65.43C51.44 69 50.22 70.5 46.8 70.5C43.07 70.5 40.35 69.54 40.35 66.93C40.35 64.63 42.86 63.19 47.02 63.19C48.51 63.19 50 63.35 51.39 63.57ZM58.21 31H50.16C50.48 32.33 50.64 34.62 50.75 37.24C50.8 39.53 50.8 42.67 50.8 45.92C50.8 48.75 51.02 53.28 51.17 57.44C50.16 57.33 49.1 57.28 48.03 57.28C38.22 57.28 33.48 61.7 33.48 67.25C33.48 74.49 39.71 77 47.34 77C56.29 77 58.69 72.52 58.69 67.78L58.64 65.91C63.38 68.1 67.38 71.24 70.42 74.28L74.52 67.94C70.84 64.53 65.09 60.8 58.32 58.82C58.05 54.88 57.84 50.62 57.73 47.42C62.05 47.31 68.34 47.04 72.82 46.67L72.6 40.33C68.18 40.86 61.94 41.07 57.68 41.13L57.73 37.24C57.78 35.16 57.94 32.55 58.21 31Z" />
+</vector>

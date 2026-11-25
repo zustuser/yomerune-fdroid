@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppTheme finds these styles by name (Resources.getIdentifier), which the resource shrinker cannot see -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@style/AppLight,@style/AppDark" />

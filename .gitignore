@@ -1,0 +1,11 @@
+lib
+lib/
+build/
+*.keystore
+*.jks
+assets/jmdict_common.db.gz
+assets/jmdict_full.db.gz
+.gradle/
+local.properties
+*.iml
+.kotlin/
