@@ -1,0 +1,43 @@
+# Draws the store screenshots (tools/uitest/.../ScreenshotTest.kt) on an x86_64 runner: Robolectric's native graphics have no build for the
+# arm64 phone the app is developed on. Runs when the branch ci/screenshots is pushed, or by hand; the PNGs come back as an artifact.
+name: screenshots
+on:
+  push:
+    branches: ['ci/screenshots']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK platform 34
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - name: Files that live outside git (the two jars the screen tests use) and the phone-only aapt2 path
+        run: |
+          mkdir -p lib
+          curl -fsSL -o lib/sqlite-jdbc-3.46.1.3.jar https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.46.1.3/sqlite-jdbc-3.46.1.3.jar
+          curl -fsSL -o lib/slf4j-api-1.7.36.jar https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+          sed -i '/aapt2FromMavenOverride/d' gradle.properties
+          sed -i 's/-Xmx1400m/-Xmx3g/' gradle.properties
+      - name: Draw
+        env:
+          YOMERUNE_SCREENSHOTS: ${{ github.workspace }}/shots
+        run: ./gradlew :app:testDebugUnitTest --tests 'io.github.zustuser.yomerune.ScreenshotTest' --no-daemon --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-report
+          path: app/build/reports/tests/

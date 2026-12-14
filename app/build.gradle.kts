@@ -68,7 +68,13 @@ android {
     }
     kotlinOptions { jvmTarget = "11" }
     buildFeatures { compose = true }
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // the store screenshots need Robolectric's native graphics (x86_64 only): they run when YOMERUNE_SCREENSHOTS names a folder (GitHub Actions)
+        unitTests.all {
+            if (System.getenv("YOMERUNE_SCREENSHOTS").isNullOrBlank()) it.exclude("**/ScreenshotTest*") else it.testLogging.showStandardStreams = true
+        }
+    }
     lint { abortOnError = false }
     packaging {
         // the two kuromoji jars both carry these notes; the dictionary files themselves are kept

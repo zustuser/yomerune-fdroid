@@ -1,6 +1,7 @@
-# Metadata for https://gitlab.com/fdroid/fdroiddata (metadata/io.github.zustuser.yomerune.yml). The texts, icon and changelogs come from fastlane/ in this repository.
+# Metadata for https://gitlab.com/fdroid/fdroiddata (metadata/io.github.zustuser.yomerune.yml). The texts, icon, screenshots and changelogs come from
+# fastlane/ in this repository. fdroiddata wants the full commit hash, not the tag: tools/fdroid_mr_yml.py prints this file that way.
 Categories:
-  - Science & Education
+  - Translation & Dictionary
 License: Apache-2.0
 AuthorName: zustuser
 WebSite: https://github.com/zustuser/yomerune-fdroid

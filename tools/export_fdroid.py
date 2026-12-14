@@ -94,13 +94,19 @@ for loc, (fn, keys) in SECTIONS.items():
     (d / "changelogs" / f"{code}.txt").write_text(cl + "\n", encoding="utf-8")
     shutil.copy2(ROOT / "docs/store/icon-512.png", d / "images/icon.png")
     shutil.copy2(ROOT / "docs/store/feature-graphic-1024x500.png", d / "images/featureGraphic.png")
+    shots = ROOT / "docs/store/screenshots" / loc   # drawn by tools/uitest/.../ScreenshotTest.kt (.github/workflows/screenshots.yml)
+    if shots.is_dir():
+        (d / "images/phoneScreenshots").mkdir(exist_ok=True)
+        for png in sorted(shots.glob("*.png")):
+            shutil.copy2(png, d / "images/phoneScreenshots" / png.name)
 
 # ---- the metadata for the F-Droid data repository
 fd = OUT / "docs/fdroid"
 fd.mkdir(parents=True, exist_ok=True)
-(fd / f"{APP_ID}.yml").write_text(f"""# Metadata for https://gitlab.com/fdroid/fdroiddata (metadata/{APP_ID}.yml). The texts, icon and changelogs come from fastlane/ in this repository.
+(fd / f"{APP_ID}.yml").write_text(f"""# Metadata for https://gitlab.com/fdroid/fdroiddata (metadata/{APP_ID}.yml). The texts, icon, screenshots and changelogs come from
+# fastlane/ in this repository. fdroiddata wants the full commit hash, not the tag: tools/fdroid_mr_yml.py prints this file that way.
 Categories:
-  - Science & Education
+  - Translation & Dictionary
 License: Apache-2.0
 AuthorName: zustuser
 WebSite: {REPO}
