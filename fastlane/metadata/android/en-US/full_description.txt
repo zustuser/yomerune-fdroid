@@ -11,7 +11,7 @@ Works without the accessibility service
 • The app is shown in Korean, Japanese or English, following the language of the device.
 
 With the accessibility service (optional)
-If you turn the accessibility service on yourself, yomerune adds furigana and word meanings to the speech bubbles of LINE chats. If you enable them in the settings, it can also be used on Discord chat screens and X posts and DMs, but in these two apps it does not add furigana: it only gathers the Japanese sentences and words you see into a panel so that you can save them to your vocabulary list.
+If you turn the accessibility service on yourself, yomerune adds furigana and word meanings to the speech bubbles of LINE chats. If you enable them in the settings, it can also be used on Discord chat screens, X posts and DMs, and WeChat chat screens (experimental), but in these three apps it does not add furigana: it only gathers the Japanese sentences and words you see into a panel so that you can save them to your vocabulary list.
 • This app is a Japanese study tool, not an assistive technology tool.
 • The service can be turned on only after you read the in-app notice and agree, and you can withdraw your consent at any time in the settings.
 • It only reads the text on the screen. It does not send messages, tap or operate the screen, or change the screen of another app.
@@ -23,7 +23,7 @@ Privacy
 • The app connects to GitHub only when you tap "Download" to get a dictionary file.
 
 Good to know
-• This is an unofficial app, not related to LINE, LY Corporation, Discord or X.
+• This is an unofficial app, not related to LINE, LY Corporation, Discord, X or WeChat.
 • If a supported app changes its screen layout, furigana may not appear or sentences may not be read. X is still in a trial stage, so its reading rules may be wrong.
 • While Advanced Protection mode of Android 17 is on, the accessibility service cannot be turned on, so adding furigana to chat apps does not work. Sentence input, text selection, vocabulary list, quizzes and typing practice still work.
 • Dictionaries translated by AI in the community (Korean, Chinese) may contain mistakes. They are marked in the list of downloaded dictionaries.

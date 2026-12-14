@@ -23,7 +23,7 @@ object ChatNodes {
     class Node @JvmOverloads constructor(
         @JvmField val text: String?, @JvmField val desc: String?, @JvmField val cls: String?, @JvmField val editable: Boolean, @JvmField val leaf: Boolean,
         @JvmField val depth: Int, @JvmField val left: Int, @JvmField val top: Int, @JvmField val right: Int, @JvmField val bottom: Int,
-        @JvmField val parentCls: String? = null, @JvmField val grandCls: String? = null
+        @JvmField val parentCls: String? = null, @JvmField val grandCls: String? = null, @JvmField val viewId: String? = null
     ) {
         /** The body of a message the way Discord builds it: leaf TextView in a RecyclerView in a RelativeLayout (the row). */
         fun isMessageBody(): Boolean =
@@ -31,6 +31,36 @@ object ChatNodes {
 
         fun area(): Long = (right - left).toLong() * (bottom - top).toLong()
         fun contains(o: Node): Boolean = left <= o.left && top <= o.top && right >= o.right && bottom >= o.bottom
+    }
+
+    /** What a measurement of one screen found (the developer page): the time to read it, its size, what would be read, the most frequent view ids. */
+    class Measure(
+        @JvmField val pkg: String, @JvmField val readMs: Long, @JvmField val pickMs: Long, @JvmField val nodes: Int, @JvmField val depth: Int,
+        @JvmField val japanese: Int, @JvmField val picked: Int, @JvmField val topIds: List<Pair<String, Int>>, @JvmField val dump: String
+    ) {
+        /** The text that is copied or saved: the numbers, then the structure (with some text of the screen). */
+        fun report(at: String): String = buildString {
+            append("yomerune screen measurement · ").append(pkg).append(" · ").append(at).append('\n')
+            append("read ").append(readMs).append(" ms · pick ").append(pickMs).append(" ms · nodes ").append(nodes).append(" · depth ").append(depth).append('\n')
+            append("japanese nodes ").append(japanese).append(" · picked ").append(picked).append('\n')
+            append("view ids ").append(topIds.joinToString(" · ") { it.first + " x" + it.second }).append("\n\n")
+            append(dump)
+        }
+    }
+
+    /** The name of a view id without its package ("jp.naver.line.android:id/chat_ui_message_text" → "chat_ui_message_text"). */
+    private fun shortId(id: String?): String = if (id.isNullOrEmpty()) "(no id)" else id.substringAfter(":id/")
+
+    /** Measures a screen that was read into [nodes] in [readMs]; [picked] message texts were found in [pickMs]. */
+    @JvmStatic
+    fun measure(pkg: String, nodes: List<Node>, readMs: Long, pickMs: Long, picked: Int, strict: Boolean, xApp: Boolean): Measure {
+        val ids = HashMap<String, Int>()
+        for (n in nodes) ids.merge(shortId(n.viewId), 1, Int::plus)
+        val top = ids.entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key }).take(5).map { it.key to it.value }
+        return Measure(
+            pkg, readMs, pickMs, nodes.size, (nodes.maxOfOrNull { it.depth } ?: -1) + 1, nodes.count { hasJapanese(it.text ?: "") }, picked, top,
+            dump(pkg, nodes, 400, strict, xApp)
+        )
     }
 
     /** One message text with the rectangle it is on. */

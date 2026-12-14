@@ -1,7 +1,7 @@
 THIRD-PARTY NOTICES (yomerune)
 =========================================
 
-This app is an unofficial personal tool. It is not affiliated with, endorsed by or sponsored by LINE / LY Corporation, Discord or X.
+This app is an unofficial personal tool. It is not affiliated with, endorsed by or sponsored by LINE / LY Corporation, Discord, X or WeChat.
 The code of this app is licensed under the Apache License, Version 2.0 (full text: LICENSE-Apache-2.0.txt, bundled with this app).
 The app has the INTERNET permission only to download dictionary files from GitHub when you tap a download button. The text it reads from other
 apps is processed on the device only and is never sent anywhere.

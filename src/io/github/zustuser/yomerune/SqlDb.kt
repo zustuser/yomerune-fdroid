@@ -14,4 +14,10 @@ interface SqlDb {
     fun commit()
 
     fun rollback()
+
+    /** Releases the database (a pack opened for one search, for instance). */
+    fun close() {}
 }
+
+/** A LIKE pattern that finds [text] anywhere; `\\`, `%` and `_` are escaped with `\\` (use it with ESCAPE '\\'). */
+fun likeContains(text: String): String = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"

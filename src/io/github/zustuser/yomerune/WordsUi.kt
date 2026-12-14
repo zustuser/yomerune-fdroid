@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,7 +33,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.ui.graphics.SolidColor
@@ -45,10 +49,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private class WordsData(val rows: List<SavedStore.Vocab>, val sentences: SavedStore.SentenceHits = SavedStore.SentenceHits(emptyList(), 0))
-
-/** How many found sentences the list shows (then "외 N개"). */
-private const val SENTENCE_RESULTS = 30
+private class WordsData(
+    val rows: List<SavedStore.Vocab>,
+    /** the sentence tab: the saved sentences (those of the search) */
+    val sentences: List<SavedStore.SentenceRow> = emptyList(),
+    /** the words found through the meaning in another language: JMdict entry -> (language, that meaning) */
+    val hits: Map<Long, Pair<String, String>> = emptyMap()
+)
 
 /** A sentence with ruby: the existing custom view, shown inside Compose. */
 @Composable
@@ -75,10 +82,12 @@ fun RubyText(text: String, rubyJson: String, from: Int, to: Int, rubyOn: Boolean
 fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, onQuiz: () -> Unit, onAdd: () -> Unit = { }, onOpenSentence: (Long) -> Unit = { }) {
     var query by remember { mutableStateOf("") }
     var kana by remember { mutableStateOf(settings.kanaOrder()) }
+    var tab by remember { mutableIntStateOf(settings.wordsTab()) } // 0 words, 1 sentences
     var rubyOn by remember { mutableStateOf(settings.rubyOn()) }
     var ids by remember { mutableStateOf(settings.idView()) }
     var tick by remember { mutableIntStateOf(0) }
     var data by remember { mutableStateOf<WordsData?>(null) }
+    val app = LocalContext.current.applicationContext
     var error by remember { mutableStateOf<String?>(null) }
     var stats by remember { mutableStateOf<Triple<IntArray, Int, Int>?>(null) } // {words, sentences, examples}, the cards of the next session and what is left for today
     val expanded = remember { mutableStateListOf<Long>() }
@@ -108,7 +117,8 @@ fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, 
                 val deck = settings.deckOptions()
                 val day = Scheduler.today(deck)
                 val out = settings.quizExcluded()
-                Triple(s.counts(), Scheduler.dueCount(s, deck, day, out), Scheduler.leftCount(s, deck, day, out))
+                val used = settings.newCardsUsed(s, day)
+                Triple(s.counts(), Scheduler.dueCount(s, deck, day, out, used), Scheduler.leftCount(s, deck, day, out, used))
             } catch (e: Exception) {
                 null
             }
@@ -119,7 +129,11 @@ fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, 
         val r = withContext(Dispatchers.IO) {
             try {
                 Services.ensureSaved()
-                WordsData(Services.saved!!.list(query, kana), Services.saved!!.sentencesLike(query, SENTENCE_RESULTS))
+                val s = Services.saved!!
+                // a meaning in another language: the installed dictionaries are read for the saved words' entries (Settings.meaningSearch says which)
+                val langs = if (query.isBlank()) emptyList() else DictLangs.searchLangs(app, settings.meaningSearch(), settings.glossLang())
+                val hits = if (langs.isEmpty()) emptyMap() else DictLangs.searchMeanings(app, query, langs, s.jmdictIds())
+                WordsData(s.list(query, kana, hits.keys), s.sentences(query, kana), hits)
             } catch (e: Exception) {
                 error = e.message
                 null
@@ -160,8 +174,16 @@ fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, 
                     .background(Ui.card, RoundedCornerShape(10.dp)).border(1.dp, Ui.line, RoundedCornerShape(10.dp)).clickable(onClick = onAdd),
                 contentAlignment = Alignment.Center
             ) { TText("＋ 문장으로 단어 추가", 15f, Ui.accent, bold = true) }
+            // two tabs: the words (word, reading, meaning) and the sentences; while searching both say how many they found
+            Segmented(
+                listOf(if (d == null) "단어" else "단어 ${d.rows.size}", if (d == null) "문장" else "문장 ${d.sentences.size}"), tab,
+                Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+            ) {
+                tab = it
+                settings.setWordsTab(it)
+            }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                SearchField(query, Modifier.weight(1f)) { query = it }
+                SearchField(query, Modifier.weight(1f), if (tab == 1) "문장 검색 (글자·읽기)" else "단어·읽기·뜻 검색") { query = it }
                 Chip(if (kana) "가나순" else "최근순", modifier = Modifier.padding(start = 8.dp)) {
                     kana = !kana
                     settings.setKanaOrder(kana)
@@ -169,18 +191,16 @@ fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, 
             }
             if (error != null && d == null) {
                 TText("저장소를 열지 못했습니다: $error", 13f, Ui.danger, modifier = Modifier.padding(24.dp))
-            } else if (d != null && d.rows.isEmpty() && d.sentences.rows.isEmpty()) {
+            } else if (d != null && tab == 1) {
+                SentenceList(d.sentences, query, rubyOn, ids, onOpenSentence)
+            } else if (d != null && d.rows.isEmpty()) {
                 TText(
                     if (query.isBlank()) "저장한 단어가 없습니다.\nLINE에서 오버레이 패널의 단어 탭에서 ☆를 누르거나, 위의 「문장으로 단어 추가」로 저장하세요." else "검색 결과가 없습니다.",
                     14f, Ui.muted,
-                    modifier = Modifier.fillMaxWidth().padding(24.dp, 40.dp), align = androidx.compose.ui.text.style.TextAlign.Center
+                    modifier = Modifier.fillMaxWidth().padding(24.dp, 40.dp), align = TextAlign.Center
                 )
             } else if (d != null) {
                 LazyColumn(Modifier.fillMaxSize().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // the sentences that hold the search (a word of such a sentence does not have to be saved)
-                    if (d.sentences.rows.isNotEmpty()) {
-                        item(key = "sentences") { SentenceResults(d.sentences, query.trim(), rubyOn, onOpenSentence) }
-                    }
                     items(d.rows, key = { it.id }) { v ->
                         val open = expanded.contains(v.id)
                         // one way to delete (the button of the open card and the swipe to the left): the word and its examples go, and a sentence
@@ -202,7 +222,7 @@ fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, 
                         }
                         SwipeCard(leftLabel = "삭제", onLeft = delete, modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp), shape = RoundedCornerShape(12.dp)) {
                             VocabCard(
-                                v, open, ids, rubyOn, confirm == v.id,
+                                v, open, ids, rubyOn, confirm == v.id, foundIn(v, query, d.hits),
                                 onToggle = {
                                     if (!expanded.remove(v.id)) expanded.add(v.id)
                                     confirm = -1L
@@ -239,20 +259,39 @@ fun WordsScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit, 
     }
 }
 
-/** The saved sentences that hold the search: the found part is marked, a tap opens the page where words of the sentence are added. */
+/**
+ * The sentence tab: every saved sentence as a card, as big as the word of a word card (furigana with 「예문 후리가나」), the words saved from it under it.
+ * The found part is marked; a tap opens the page where more words of the sentence are added.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SentenceResults(hits: SavedStore.SentenceHits, query: String, rubyOn: Boolean, onOpen: (Long) -> Unit) {
+private fun SentenceList(rows: List<SavedStore.SentenceRow>, query: String, rubyOn: Boolean, ids: Boolean, onOpen: (Long) -> Unit) {
+    if (rows.isEmpty()) {
+        TText(
+            if (query.isBlank()) "저장한 문장이 없습니다. 단어를 저장하면 그 문장도 여기에 모입니다." else "검색 결과가 없습니다.",
+            14f, Ui.muted, modifier = Modifier.fillMaxWidth().padding(24.dp, 40.dp), align = TextAlign.Center
+        )
+        return
+    }
+    val q = query.trim()
     val shape = RoundedCornerShape(12.dp)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp).background(Ui.card, shape).border(1.dp, Ui.line, shape).padding(12.dp, 8.dp, 12.dp, 10.dp)) {
-        TText("검색된 문장 ${hits.total}개", 12.5f, Ui.accent, bold = true)
-        for (s in hits.rows) {
-            val at = s.text.indexOf(query, ignoreCase = true) // a match in the reading only has nothing to mark in the text
-            Box(Modifier.fillMaxWidth().testTag("sentence-result").clickable { onOpen(s.id) }.padding(vertical = 4.dp)) {
-                RubyText(s.text, s.rubyJson, at, if (at < 0) -1 else at + query.length, rubyOn)
+    LazyColumn(Modifier.fillMaxSize().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item(key = "hint") { TText("문장을 누르면 그 문장으로 단어를 더 추가할 수 있습니다", 11.5f, Ui.muted, modifier = Modifier.padding(horizontal = 16.dp)) }
+        items(rows, key = { it.id }) { s ->
+            val at = if (q.isEmpty()) -1 else s.text.indexOf(q, ignoreCase = true) // a match in the reading only has nothing to mark in the text
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 10.dp).background(Ui.card, shape).border(1.dp, Ui.line, shape).testTag("sentence-result")
+                    .clickable { onOpen(s.id) }.padding(12.dp, 8.dp, 12.dp, 10.dp)
+            ) {
+                RubyText(s.text, s.rubyJson, at, if (at < 0) -1 else at + q.length, rubyOn, sizeSp = 18f)
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    for (w in s.words) Pill(w, 12f)
+                    if (ids) TText("s#" + s.id, 11f, Ui.muted)
+                }
             }
         }
-        if (hits.total > hits.rows.size) TText("외 ${hits.total - hits.rows.size}개", 11.5f, Ui.muted)
-        TText("문장을 누르면 그 문장으로 단어를 더 추가할 수 있습니다", 11.5f, Ui.muted, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
@@ -264,14 +303,28 @@ private fun MiniCheck(label: String, on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
+/** A small label on the soft accent ground (the words of a sentence, the language a word was found in). */
 @Composable
-private fun SearchField(value: String, modifier: Modifier, onChange: (String) -> Unit) {
+private fun Pill(text: String, size: Float, bold: Boolean = false) =
+    TText(text, size, Ui.accent, bold = bold, modifier = Modifier.background(Ui.soft, RoundedCornerShape(9.dp)).padding(horizontal = 7.dp, vertical = 1.dp))
+
+/** The language a word was found in when the search did not match its word, reading or shown meaning (null: nothing to say). */
+private fun foundIn(v: SavedStore.Vocab, query: String, hits: Map<Long, Pair<String, String>>): Pair<String, String>? {
+    val q = query.trim()
+    if (q.isEmpty()) return null
+    val hit = hits[v.jmdictId] ?: return null
+    if (listOf(v.baseForm, v.reading, v.meaning, Services.meaningOf(v)).any { it.contains(q, ignoreCase = true) }) return null
+    return hit
+}
+
+@Composable
+private fun SearchField(value: String, modifier: Modifier, hint: String, onChange: (String) -> Unit) {
     BasicTextField(
         value = value, onValueChange = onChange, singleLine = true, modifier = modifier,
         textStyle = TextStyle(color = Ui.ink, fontSize = 14.sp), cursorBrush = SolidColor(Ui.accent),
         decorationBox = { inner ->
             Box(Modifier.fillMaxWidth().border(1.dp, Ui.line, RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 10.dp)) {
-                if (value.isEmpty()) TText("단어·읽기·뜻·문장 검색", 14f, Ui.muted)
+                if (value.isEmpty()) TText(hint, 14f, Ui.muted)
                 inner()
             }
         }
@@ -280,7 +333,7 @@ private fun SearchField(value: String, modifier: Modifier, onChange: (String) ->
 
 @Composable
 private fun VocabCard(
-    v: SavedStore.Vocab, open: Boolean, ids: Boolean, rubyOn: Boolean, confirming: Boolean,
+    v: SavedStore.Vocab, open: Boolean, ids: Boolean, rubyOn: Boolean, confirming: Boolean, hit: Pair<String, String>?,
     onToggle: () -> Unit, onAskDelete: () -> Unit, onDelete: () -> Unit, onOpenSentence: (Long) -> Unit
 ) {
     val shape = RoundedCornerShape(12.dp)
@@ -288,7 +341,15 @@ private fun VocabCard(
         Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(12.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 TText(v.baseForm + "   " + v.reading + (if (ids) "   v#" + v.id else ""), 17f, bold = true)
-                TText(Services.meaningOf(v), 12.5f, Ui.muted, maxLines = 1)
+                if (hit == null) {
+                    TText(Services.meaningOf(v), 12.5f, Ui.muted, maxLines = 1)
+                } else {
+                    // found through the meaning in another language: that language and that meaning
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Pill(GlossPack.nameOf(hit.first), 11f, bold = true)
+                        TText(hit.second, 12.5f, Ui.muted, maxLines = 1, modifier = Modifier.padding(start = 6.dp))
+                    }
+                }
             }
             TText("예문 " + v.exampleCount, 11f, Ui.accent)
         }

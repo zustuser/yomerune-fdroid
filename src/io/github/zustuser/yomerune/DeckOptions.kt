@@ -18,6 +18,9 @@ class DeckOptions {
     @JvmField var newOrder = NEW_SAVED
     @JvmField var reviewOrder = REVIEW_DUE
 
+    /** Where the new cards of a session stand among its reviews: [NEW_AFTER] (default), [NEW_MIXED] (spread evenly), [NEW_BEFORE]. Kept in a preference of its own. */
+    @JvmField var newPlace = NEW_AFTER
+
     /** The study day starts at this hour (0 = midnight): before it, it is still yesterday. */
     @JvmField var dayStart = 4
 
@@ -62,7 +65,10 @@ class DeckOptions {
         }
     }
 
-    fun copy(): DeckOptions = decode(encode()).also { it.applyExtra(encodeExtra()) }
+    fun copy(): DeckOptions = decode(encode()).also {
+        it.applyExtra(encodeExtra())
+        it.newPlace = newPlace
+    }
 
     companion object {
         /** New cards: in the order they were saved / in an order that is random but the same all day. */
@@ -71,6 +77,11 @@ class DeckOptions {
 
         /** Review cards: the most overdue first / random (the same all day). */
         const val REVIEW_DUE = 0
+
+        /** [newPlace]: after the reviews, spread evenly between them, before them. */
+        const val NEW_AFTER = 0
+        const val NEW_MIXED = 1
+        const val NEW_BEFORE = 2
         const val REVIEW_RANDOM = 1
 
         /** {min, max, step} of the numbers the settings screen changes with - and +. */

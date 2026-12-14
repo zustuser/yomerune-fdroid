@@ -18,7 +18,7 @@
   --dev-nav: #0E1013; --dev-nav-fg: #D7DBE0; --dev-rt: #1B3F8F; --nav: 40px;
   --dev-star: #FFC83D; --dev-btn: #3B82F6; --dev-off: #6B7280;
   --app-bg: #F4F6F9; --app-card: #FFFFFF; --app-ink: #1C2127; --app-muted: #5E6773; --app-line: #DCE1E8; --app-accent: #1A56DB; --app-danger: #C0332D;
-  --hig-seg: #DCE1E8; --hig-seg-on: #FFFFFF; --ty-busy: #FFE27A; --ty-done: #BBD6FF; --ty-bad: #FFC2BD; --ty-erase: #CDD2DA;
+  --hig-seg: #DCE1E8; --hig-seg-on: #FFFFFF; --ty-busy: #FFE27A; --ty-done: #BBD6FF; --ty-bad: #FFC2BD; --ty-erase: #CDD2DA; --ty-busy-fg: inherit; --ty-done-fg: inherit; --ty-bad-fg: inherit;
   --app-hover: #EDF0F4; --app-soft: #E8EEFC; --app-soft2: #FAFBFC; --app-field: #F7F8FA; --app-sample-bg: #FFF1C2; --app-sample-fg: #6A5200; --app-mark: #FFE9A8;
   --app-danger-line: #EFC9C7; --app-ok: #1E7D3C; --app-switch-off: #B8C0CB; --app-g0: #C0332D; --app-g1: #B26A00; --app-g2: #1E7F3F; --app-on-accent: #FFFFFF;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -30,12 +30,12 @@
 
 /* ===== settings screen after Apple's Human Interface Guidelines: large title, inset grouped lists, 44+ pt rows, iOS switch and stepper,
    segmented controls, footers under groups, system colours. (The font stays the app's; iOS uses SF.) ===== */
-:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add) .appbar { background: var(--app-bg); border-bottom: 0; padding: 4px 0; min-height: 56px; gap: 0; }
-:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add) .appbar h2 { text-align: center; font-size: 17px; font-weight: 600; }
-:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add) .appbar h2:last-child { padding-right: 56px; }   /* no button on the right: the title still stands in the middle */
-:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add) .appbar .ibtn { width: 56px; height: 48px; border-radius: 0; }
-:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add) .appbar .back { position: relative; font-size: 0; color: transparent; }
-:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add) .appbar .back::before { content: ""; position: absolute; left: 26px; top: 14px; width: 11px; height: 11px; border-left: 2.6px solid var(--app-accent); border-bottom: 2.6px solid var(--app-accent); border-radius: 1px; transform: rotate(45deg); }
+:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add, #s-kana, #s-kdeck) .appbar { background: var(--app-bg); border-bottom: 0; padding: 4px 0; min-height: 56px; gap: 0; }
+:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add, #s-kana, #s-kdeck) .appbar h2 { text-align: center; font-size: 17px; font-weight: 600; }
+:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add, #s-kana, #s-kdeck) .appbar h2:last-child { padding-right: 56px; }   /* no button on the right: the title still stands in the middle */
+:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add, #s-kana, #s-kdeck) .appbar .ibtn { width: 56px; height: 48px; border-radius: 0; }
+:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add, #s-kana, #s-kdeck) .appbar .back { position: relative; font-size: 0; color: transparent; }
+:is(#s-settings, #s-parts, #s-words, #s-typing, #s-stats, #s-add, #s-kana, #s-kdeck) .appbar .back::before { content: ""; position: absolute; left: 26px; top: 14px; width: 11px; height: 11px; border-left: 2.6px solid var(--app-accent); border-bottom: 2.6px solid var(--app-accent); border-radius: 1px; transform: rotate(45deg); }
 
 :is(#s-settings, #s-parts) .abody { padding: 0 16px 36px; }
 :is(#s-settings, #s-parts) .ltitle { margin: 0 4px 12px; font-size: 26px; line-height: 1.25; font-weight: 700; }
@@ -84,6 +84,37 @@
 .hbanner { margin: 0 0 14px; padding: 14px 16px; border-radius: 14px; background: var(--app-soft); color: var(--app-ink); font-size: 14px; line-height: 1.5; }
 .hbanner b { display: block; margin-bottom: 2px; }
 .hbanner button { margin-top: 8px; border: 0; background: none; padding: 6px 0; color: var(--app-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.hcard .hic.kana { font-size: 26px; font-weight: 300; font-family: inherit; line-height: 1; }
+.krate { margin: 0 0 12px; padding: 16px; border-radius: 16px; background: var(--app-card); color: var(--app-ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.krate .kpct { display: flex; align-items: baseline; gap: 8px; }
+.krate .kpct b { font-size: 30px; line-height: 1.1; }
+.krate .kpct span { color: var(--app-muted); font-size: 13px; }
+.kbar { height: 8px; margin: 10px 0 8px; border-radius: 4px; background: var(--app-bg); overflow: hidden; }
+.kbar i { display: block; height: 100%; border-radius: 4px; background: #2E8B57; }
+.krate small { display: block; color: var(--app-muted); font-size: 12.5px; line-height: 1.45; }
+.kgo { width: 100%; margin: 0 0 14px; padding: 14px; font-size: 16px; }
+.klegend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 2px 12px; font-size: 12px; color: var(--app-muted); }
+.klegend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; border: 1px solid var(--app-line); }
+.khead { display: flex; align-items: baseline; gap: 8px; margin: 14px 4px 8px; font-size: 14px; font-weight: 700; color: var(--app-ink); }
+.khead span { font-weight: 400; font-size: 12.5px; color: var(--app-muted); }
+.kgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.kgrid.c3 { grid-template-columns: repeat(3, 1fr); }
+.kcell { min-width: 0; padding: 7px 0 5px; border: 1px solid var(--app-line); border-radius: 10px; background: var(--app-card); color: var(--app-ink); font: inherit; text-align: center; cursor: pointer; }
+.kcell b { display: block; font-size: 21px; line-height: 1.2; font-weight: 600; }
+.kcell small { display: block; font-size: 10.5px; color: var(--app-muted); }
+.kcell.learn, .klegend i.learn { background: rgba(245, 176, 0, .22); border-color: rgba(245, 176, 0, .5); }
+.kcell.review, .klegend i.review { background: rgba(46, 139, 87, .18); border-color: rgba(46, 139, 87, .45); }
+.kcell.long, .klegend i.long { background: #2E8B57; border-color: #2E8B57; color: #fff; }
+.kcell.long small { color: rgba(255,255,255,.85); }
+.kgap { visibility: hidden; }
+.kdemo { margin-top: 18px; display: grid; gap: 8px; }
+.kdemo .btn { width: 100%; padding: 11px; }
+.kqch { font-size: 88px; line-height: 1.15; text-align: center; font-weight: 600; color: var(--app-ink); }
+.kqch.yo { font-size: 72px; }
+.kqans { text-align: center; }
+.kqans b { display: block; font-size: 30px; letter-spacing: .02em; }
+.kqans span { display: block; margin-top: 2px; font-size: 18px; color: var(--app-muted); }
+.kqans p { margin: 10px 0 0; font-size: 14px; color: var(--app-muted); }
 .hstate { margin: 4px 4px 0; font-size: 12.5px; color: var(--app-muted); }
 .hbanner.warn { background: #FFF1D6; color: #5B3A00; }
 :root[data-app="dark"] .hbanner.warn, .device[data-app="dark"] .hbanner.warn { background: #4A3A14; color: #FFE7B3; }
@@ -334,9 +365,11 @@
 .tysent { font-size: 20px; line-height: 2.5; overflow-wrap: anywhere; }
 .tysent ruby rt { font-size: .55em; line-height: 1; font-weight: 700; padding: 0 2px; border-radius: 3px; }
 .tyu { border-radius: 6px; padding: 2px 0; transition: background .12s; }
-.tyu.busy { background: var(--ty-busy); }
-.tyu.done { background: var(--ty-done); }
-.tyu.bad { background: var(--ty-bad); }
+.tyu.busy { background: var(--ty-busy); color: var(--ty-busy-fg); }
+.tyu.done { background: var(--ty-done); color: var(--ty-done-fg); }
+.tyu.bad { background: var(--ty-bad); color: var(--ty-bad-fg); }
+/* the furigana of a unit that is lit: the unit's own text colour in the dark theme (the blue of the furigana vanished on the blue of a done unit) */
+.tyu.busy rt, .tyu.done rt, .tyu.bad rt { color: var(--ty-rt-on, inherit); }
 .tyhead .sel.mini.tymode, .wthead .sel.mini.tymode { width: auto; flex: none; min-height: 34px; padding: 5px 28px 5px 12px; font-size: 13.5px; font-weight: 600; }
 /* the text to type: as small as the furigana, light grey, right under the sentence (like the romanization under a translation) */
 .tytarget { margin-top: -2px; font-family: var(--font); font-size: 11px; line-height: 1.6; letter-spacing: .02em; color: var(--app-muted); opacity: .85; overflow-wrap: anywhere; }
@@ -373,7 +406,7 @@
 /* the dark theme of the app screens (settings, words, quiz); the overlay over LINE and the bubble panel have their own colours */
 .device[data-app="dark"] {
   --app-bg: #12161B; --app-card: #1B2128; --app-ink: #E6EAF0; --app-muted: #9AA5B4; --app-line: #2E3640; --app-accent: #7EA6FF; --app-danger: #FF8A84;
-  --hig-seg: #2E3640; --hig-seg-on: #3D4856; --ty-busy: #6B5A12; --ty-done: #25457F; --ty-bad: #7A3030; --ty-erase: #4B5563;
+  --hig-seg: #2E3640; --hig-seg-on: #3D4856; --ty-busy: #3F3510; --ty-done: #1B2F55; --ty-bad: #4A1F1F; --ty-erase: #4B5563; --ty-busy-fg: #FFE58A; --ty-done-fg: #A9C8FF; --ty-bad-fg: #FFB3AB; --ty-rt-on: currentColor;
   --app-hover: #262D35; --app-soft: #24324F; --app-soft2: #20262D; --app-field: #161B21; --app-sample-bg: #4A3B00; --app-sample-fg: #F3E3A4; --app-mark: #5C4A10;
   --app-danger-line: #6A3532; --app-ok: #6BD08A; --app-switch-off: #4A525C; --app-g0: #FF8A84; --app-g1: #F0B35A; --app-g2: #6BD08A; --app-on-accent: #0F1620; color-scheme: dark;
 }
@@ -467,6 +500,9 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
 .ptop { touch-action: none; }
 .xbtn { flex: none; width: 36px; height: 36px; border: 0; background: transparent; color: var(--dev-sub); font-size: 19px; line-height: 1; border-radius: 50%; cursor: pointer; }
 .xbtn:hover { color: #fff; }
+.pbtn.auto { font-weight: 800; letter-spacing: .04em; }
+.pbtn.auto[aria-pressed="true"] { background: #1E7F3F; border-color: #1E7F3F; color: #fff; }
+.fab.auto::before { content: "A"; position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; border-radius: 9px; background: #1E7F3F; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px #fff; }
 .pbtn.primary { background: var(--dev-btn); border-color: var(--dev-btn); color: #fff; font-weight: 700; }
 .tabs { flex: none; display: flex; gap: 4px; padding: 4px 10px 0; border-bottom: 1px solid var(--dev-panel-line); }
 .tabs button { flex: 1; border: 0; background: transparent; color: var(--dev-sub); padding: 8px 4px; font-size: 13.5px; border-bottom: 2px solid transparent; cursor: pointer; }
@@ -525,6 +561,18 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
 .vmain .t b { font-size: 18px; }
 .vmain .t span { color: var(--app-accent); font-size: 13.5px; }
 .vmain p { margin: 2px 0 0; font-size: 12.5px; color: var(--app-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.packhit, .newbadge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--app-soft); color: var(--app-accent); }
+.packhit { margin-right: 2px; }
+.devres { gap: 6px; }
+.devres span, .dldetail .ok { font-size: 12px; font-weight: 700; }
+.devres span { padding: 2px 7px; border-radius: 999px; background: var(--app-soft); }
+.devres .ok { color: var(--app-accent); }
+.devres .bad { color: var(--app-danger, #d93025); }
+.dldetail { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 16px 14px; background: var(--app-soft); font-size: 13px; color: var(--app-muted); }
+.dldetail .dlnew { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 0 2px; color: var(--app-ink); }
+.dldetail .ok { color: var(--app-accent); }
+.newbadge { align-self: center; margin-left: 8px; }
+.vmain mark { background: var(--app-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
 .badge { flex: none; font-size: 11px; background: var(--app-soft); color: var(--app-accent); border-radius: 999px; padding: 1px 8px; font-family: var(--mono); }
 .sample { font-size: 10px; background: var(--app-sample-bg); color: var(--app-sample-fg); border-radius: 4px; padding: 0 5px; margin-left: 4px; }
 .vex { border-top: 1px solid var(--app-line); padding: 8px 12px 10px; background: var(--app-soft2); }
@@ -536,6 +584,17 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
 .ex mark { background: var(--app-mark); color: inherit; border-radius: 3px; padding: 0 1px; }
 .ex.tap { cursor: pointer; }
 .exhint { margin: 0 0 4px; font-size: 11.5px; color: var(--app-muted); }
+.wtabs { display: flex; gap: 0; padding: 2px; margin: 0 0 10px; background: var(--hig-seg); border-radius: 9px; }
+.wtabs button { flex: 1; min-height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--app-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.wtabs button[aria-pressed="true"] { background: var(--hig-seg-on); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.scard { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px 11px; font: inherit; color: var(--app-ink); cursor: pointer; }
+.scard .stext { font-size: 18px; line-height: 2.3; }
+.scard.norb .stext { line-height: 1.6; }
+.scard ruby { ruby-position: over; ruby-align: center; }
+.scard rt { font-size: .55em; line-height: 1; font-weight: 500; color: var(--app-accent); }
+.scard mark { background: var(--app-mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+.scard .swords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 12px; }
+.scard .swords span { background: var(--app-soft); color: var(--app-accent); border-radius: 999px; padding: 1px 8px; }
 .sres { margin: 4px 0 10px; padding: 8px 12px 10px; background: var(--app-card); border: 1px solid var(--app-line); border-radius: 12px; }
 .sreshead { font-size: 12.5px; font-weight: 700; color: var(--app-accent); margin-bottom: 2px; }
 .srow { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px dashed var(--app-line); padding: 4px 0 6px; font: inherit; font-size: 15px; line-height: 2.6; color: var(--app-ink); cursor: pointer; overflow-wrap: anywhere; }
@@ -775,6 +834,23 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
         <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
         <div class="abody home" id="hbody"></div>
       </section>
+      <!-- 기초문자 (docs/KANA_PLAN.md): the choice of the two scripts, the deck of one script, its quiz -->
+      <section class="screen app" id="s-kana" aria-label="기초문자">
+        <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="appbar"><button class="ibtn back" type="button" data-go="home" aria-label="뒤로"></button><h2>기초문자</h2></div>
+        <div class="abody home" id="kbody"></div>
+      </section>
+      <section class="screen app" id="s-kdeck" aria-label="가나 단어장">
+        <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="appbar"><button class="ibtn back" type="button" data-go="kana" aria-label="뒤로"></button><h2 id="kd-title">히라가나 단어장</h2></div>
+        <div class="abody" id="kdbody"></div>
+      </section>
+      <section class="screen app" id="s-kquiz" aria-label="가나 퀴즈">
+        <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="appbar"><button class="ibtn" type="button" data-go="kdeck" aria-label="퀴즈 닫기">✕</button><h2 id="kq-prog">퀴즈</h2></div>
+        <div class="qbody" id="kqbody"></div>
+        <div class="qbar" id="kqbar"></div>
+      </section>
       <section class="screen app" id="s-typing" aria-label="타자연습">
         <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
         <div class="appbar"><button class="ibtn back" type="button" data-go="home" aria-label="뒤로"></button><h2>타자연습</h2><button class="ibtn" type="button" id="ty-gear" aria-label="타자연습 설정">⚙</button></div>
@@ -828,6 +904,7 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
         <div class="phandle" id="p-handle" aria-hidden="true"></div>
         <div class="ptop">
           <div class="sw"><button class="switch" id="sw-labels" type="button" role="switch" aria-checked="true" aria-label="후리가나 표시"></button><span>후리가나</span></div>
+          <button class="pbtn auto" type="button" id="p-auto" aria-pressed="false" title="자동 추가: 누르면 켜기/끄기">AUTO</button>
           <button class="pbtn primary" type="button" id="p-words">단어장</button>
           <button class="xbtn" type="button" id="p-close" aria-label="닫기">✕</button>
         </div>
@@ -942,7 +1019,11 @@ var DICT_MEAN = {
   '傘': { jpn: '日光、雨雪などを防ぐために柄の部分を持って広げ頭上に差しかざすもの。', eng: 'umbrella', fre: 'parapluie', ger: 'Regenschirm', spa: 'paraguas', rus: 'зонт', dut: 'paraplu', kor: '우산', chi: '雨伞, 遮阳伞' },   // hun, swe and slv have no gloss: English is shown
   'メガロ': { eng: 'megalo', kor: '메갈로', chi: '大' }
 };
-var DICT = lsGet('yome.dict', { active: 'eng', have: {} });
+/* active: the language of the meanings; have: installed packs; rec: version and dates of each installed one; chk: what 「새 버전 확인」 of a dictionary found
+   (the newest version, its upload date, when it was checked); search: which packs a meaning search reads (all | active | eng). Nothing is checked by itself */
+var DICT = Object.assign({ active: 'eng', have: {}, rec: {}, chk: {}, search: 'all' }, lsGet('yome.dict', {}));
+var DICT_TODAY = '2026-11-25';
+S.wtab = lsGet('yome.wtab', 'word');   // the tab of the word list: word | sent   // the day of the prototype's demo data
    // min, max, step (maxReviews 0 = no limit)
 S.deck = Object.assign({}, D_DEFAULT, lsGet('yome.deck', {}));
 S.setTab = 'app';
@@ -1363,6 +1444,7 @@ function cardHtml(c, i, b, agg, count, preview) {
 function savedCount(b) { return b.cards.filter(function (c) { return starState(c, b) === 'here'; }).length; }
 function renderPanel() {
   $('#sw-labels').setAttribute('aria-checked', String(S.labelsOn));
+  $('#p-auto').hidden = !S.autoCfg.btn; $('#p-auto').setAttribute('aria-pressed', String(S.autoOn));
   panel.classList.toggle('tall', S.tall);
   $('#t-list').setAttribute('aria-selected', String(S.tab === 'list'));
   $('#t-words').setAttribute('aria-selected', String(S.tab === 'words'));
@@ -1431,6 +1513,7 @@ function snack(t, snap) {
   clearTimeout(snackT); snackT = setTimeout(function () { $('#snack').classList.remove('on'); undoSnap = null; }, 5000);
 }
 $('#snack-undo').addEventListener('click', function () {
+  if (undoSnap && undoSnap.whole) { Store = undoSnap.whole; storeSave(); undoSnap = null; setAutoState(false); toast('자동 추가 꺼짐'); }   // an AUTO batch: everything it saved goes at once, and AUTO stops (a tap by mistake)
   if (undoSnap) { restore(undoSnap); undoSnap = null; }
   $('#snack').classList.remove('on'); renderPanel(); renderWords(); if (S.screen === 'add') renderAdd();
 });
@@ -1541,26 +1624,45 @@ function sentenceResultsHtml(q) {
   }).join('') + (found.length > SENT_RESULTS ? '<div class="sresmore">외 ' + (found.length - SENT_RESULTS) + '개</div>' : '') +
     '<p class="sreshint">문장을 누르면 그 문장으로 단어를 더 추가할 수 있습니다</p></div>';
 }
+/* the meaning line of a word row: the English meaning, or, when the search found the word through another language, that meaning with the name of the language */
+function wordMeaningHtml(v, q) {
+  var ph = q && (v.base + ' ' + v.reading + ' ' + v.meaning).toLowerCase().indexOf(q) < 0 ? packHit(v.base, q) : null;
+  if (!ph) return esc(v.meaning);
+  var m = DICT_MEAN[v.base][ph], i = m.toLowerCase().indexOf(q);
+  return '<span class="packhit">' + esc(dictName(ph)) + '</span> ' + esc(m.slice(0, i)) + '<mark>' + esc(m.slice(i, i + q.length)) + '</mark>' + esc(m.slice(i + q.length));
+}
+/* 단어 tab: the word, its reading and its meaning (also in the downloaded dictionaries); 문장 tab: the saved sentences, as big as a word row */
+function wordMatches(v, q) { return (v.base + ' ' + v.reading + ' ' + v.meaning).toLowerCase().indexOf(q) > -1 || !!packHit(v.base, q); }
+function sentenceReading(s) { return (s.ruby || [[s.text, '']]).map(function (g) { return g[1] || g[0]; }).join(''); }
+function sentenceListHtml(q) {
+  var list = Store.sentences.filter(function (s) { return !q || sentenceMatches(s, q); });
+  list.sort(S.sort === 'recent' ? function (a, b) { return b.id - a.id; } : function (a, b) { var x = sentenceReading(a), y = sentenceReading(b); return x < y ? -1 : x > y ? 1 : 0; });
+  if (!list.length) return '<div class="empty" style="color:var(--app-muted)">' + (Store.sentences.length ? '검색 결과가 없습니다.' : '저장한 문장이 없습니다. 단어를 저장하면 그 문장도 여기에 모입니다.') + '</div>';
+  return '<p class="sreshint" style="margin:0 0 8px">문장을 누르면 그 문장으로 빠뜨린 단어를 추가할 수 있습니다</p>' + list.map(function (s) {
+    var words = Store.examples.filter(function (e) { return e.sid === s.id; }).map(function (e) { return Store.vocab.filter(function (v) { return v.id === e.vid; })[0]; }).filter(Boolean);
+    return '<div class="vcard"><button type="button" class="scard' + (S.ruby ? '' : ' norb') + '" data-sent="' + s.id + '"><div class="stext">' + rubyHtml(s.ruby || [[s.text, '']], q, S.ruby) + '</div>' +
+      '<div class="swords">' + words.map(function (v) { return '<span>' + esc(v.base) + '</span>'; }).join('') + (S.idView ? '<span class="ids">s#' + s.id + '</span>' : '') + '</div></button></div>';
+  }).join('');
+}
 function wordsHtml() {
-  var q = S.q.trim().toLowerCase();
-  var list = Store.vocab.filter(function (v) {
-    if (!q) return true;
-    var ex = Store.examples.filter(function (e) { return e.vid === v.id; }).map(function (e) { return (Store.sentences.filter(function (s) { return s.id === e.sid; })[0] || {}).text || ''; }).join(' ');
-    return (v.base + ' ' + v.reading + ' ' + v.meaning + ' ' + ex).toLowerCase().indexOf(q) > -1;
-  });
+  var q = S.q.trim().toLowerCase(), sentTab = S.wtab === 'sent';
+  var list = Store.vocab.filter(function (v) { return !q || wordMatches(v, q); });
+  var sentCount = Store.sentences.filter(function (s) { return !q || sentenceMatches(s, q); }).length;
   list.sort(S.sort === 'recent' ? function (a, b) { return b.at - a.at; } : function (a, b) { return a.reading < b.reading ? -1 : a.reading > b.reading ? 1 : 0; });
   var h = '<div class="qstart"><button type="button" class="btn primary" data-go="quiz" id="btn-quiz"' + (Store.vocab.length ? '' : ' disabled') + '>' + quizLabel() + '</button></div>' +
     '<div class="qstart"><button type="button" class="btn" data-go="add" id="btn-add">＋ 문장으로 단어 추가</button></div>' +
     '<div class="stats"><span>단어 ' + Store.vocab.length + '</span><span>문장 ' + Store.sentences.length + '</span><span>예문 ' + Store.examples.length + '</span>' +
     '<span class="opts"><label><input type="checkbox" id="rbv"' + (S.ruby ? ' checked' : '') + '> 예문 후리가나</label><label><input type="checkbox" id="idv"' + (S.idView ? ' checked' : '') + '> ID 보기</label></span></div>' +
-    '<div class="tools"><input id="wq" type="search" placeholder="단어·읽기·뜻·문장 검색" value="' + esc(S.q) + '"><select id="wsort" aria-label="정렬"><option value="recent"' + (S.sort === 'recent' ? ' selected' : '') + '>최근순</option><option value="kana"' + (S.sort === 'kana' ? ' selected' : '') + '>가나순</option></select></div>';
-  var sres = q ? sentenceResultsHtml(q) : '';
-  h += sres;
-  if (!list.length && !sres) h += '<div class="empty" style="color:var(--app-muted)">' + (Store.vocab.length ? '검색 결과가 없습니다.' : '저장한 단어가 없습니다. 패널의 단어 탭에서 ☆를 눌러 저장하세요.') + '</div>';
+    '<div class="wtabs" role="tablist">' + [['word', '단어 ' + list.length], ['sent', '문장 ' + sentCount]].map(function (x) {
+      return '<button type="button" role="tab" data-wtab="' + x[0] + '" aria-pressed="' + ((S.wtab || 'word') === x[0]) + '">' + x[1] + '</button>';
+    }).join('') + '</div>' +
+    '<div class="tools"><input id="wq" type="search" placeholder="' + (sentTab ? '문장 검색 (글자·읽기)' : '단어·읽기·뜻 검색') + '" value="' + esc(S.q) + '"><select id="wsort" aria-label="정렬"><option value="recent"' + (S.sort === 'recent' ? ' selected' : '') + '>최근순</option><option value="kana"' + (S.sort === 'kana' ? ' selected' : '') + '>가나순</option></select></div>';
+  if (sentTab) return h + sentenceListHtml(q);
+  if (!list.length) h += '<div class="empty" style="color:var(--app-muted)">' + (Store.vocab.length ? '검색 결과가 없습니다.' : '저장한 단어가 없습니다. 패널의 단어 탭에서 ☆를 눌러 저장하세요.') + '</div>';
   list.forEach(function (v) {
     var exs = Store.examples.filter(function (e) { return e.vid === v.id; }), open = !!S.exp['v' + v.id];
     h += '<div class="tyswipe vswipe"><div class="tyback l"><span class="tylab"><span class="ic">✕</span><span>삭제</span></span></div><div class="vcard"><button class="vhead" type="button" data-v="' + v.id + '"><div class="vmain"><div class="t"><b>' + esc(v.base) + '</b><span>' + esc(v.reading) + '</span>' + (v.sample ? '<em class="sample">예시</em>' : '') +
-      (S.idView ? '<span class="ids">v#' + v.id + '</span>' : '') + '</div><p>' + esc(v.meaning) + '</p></div><span class="badge">예문 ' + exs.length + '</span></button>';
+      (S.idView ? '<span class="ids">v#' + v.id + '</span>' : '') + '</div><p>' + wordMeaningHtml(v, q) + '</p></div><span class="badge">예문 ' + exs.length + '</span></button>';
     if (open) {
       h += '<div class="vex">' + (exs.length ? '<p class="exhint">예문을 누르면 그 문장으로 빠뜨린 단어를 추가할 수 있습니다</p>' : '');
       exs.forEach(function (e) {
@@ -1592,6 +1694,8 @@ $('#ws-close').addEventListener('click', closeWordsSheet);
 $('#ws-app').addEventListener('click', function () { closeWordsSheet(); go('words'); });
 $('#wsbody').addEventListener('click', function (e) {
   if (wsSwiped && wsSwiped()) return;
+  var tb = e.target.closest('[data-wtab]');
+  if (tb) { S.wtab = tb.dataset.wtab; lsSet('yome.wtab', S.wtab); renderWords(); return; }
   var se = e.target.closest('[data-sent]');
   if (se) { openSentenceAdd(+se.dataset.sent); return; }
   var v = e.target.closest('[data-v]'), ask = e.target.closest('[data-ask]'), del = e.target.closest('[data-del]');
@@ -1607,6 +1711,8 @@ $('#wsbody').addEventListener('change', function (e) {
 });
 $('#wbody').addEventListener('click', function (e) {
   if (wbSwiped && wbSwiped()) return;
+  var tb = e.target.closest('[data-wtab]');
+  if (tb) { S.wtab = tb.dataset.wtab; lsSet('yome.wtab', S.wtab); renderWords(); return; }
   var se = e.target.closest('[data-sent]');
   if (se) { openSentenceAdd(+se.dataset.sent); return; }
   var v = e.target.closest('[data-v]'), ask = e.target.closest('[data-ask]'), del = e.target.closest('[data-del]');
@@ -1658,8 +1764,9 @@ function mainSettingsHtml() {
     linkRow('mode', '말풍선 패널 방식', MODE_NAMES[S.mode], '말풍선에 붙는 후리가나를 보여 주는 방법과 색') +
     linkRow('bracket', '단어 표시 괄호', BRACKETS[S.bracket][2], '퀴즈와 Anki 앞면에서 저장한 단어를 감쌈') +
     '</div>' +
+    otherAppsHtml() + autoSettingsHtml() +
     '<div class="set">' + linkRow('privacy', '개인정보와 접근성', consentLabel(), '접근성 서비스가 읽는 것, 동의 상태, 개인정보처리방침') +
-    linkRow('dict', '다른 언어 사전', DICT.active === 'eng' ? 'English' : dictName(DICT.active), '단어의 뜻을 영어 대신 다른 나라 말로 보기 (JMdict)') +
+    linkRow('dict', '다른 언어 사전', dictOutdated().length ? '새 버전 ' + dictOutdated().length + '개' : DICT.active === 'eng' ? 'English' : dictName(DICT.active), '단어의 뜻을 다른 나라 말로 보기, 사전 업데이트 (JMdict)') +
     linkRow('backup', '백업 · 복원', '', '저장한 단어와 앱 설정을 압축한 파일로 보관하고 되돌립니다') + '</div>' +
     '<div class="set">' + linkRow('about', '정보 · 라이선스', '0.18.5', 'zustuser가 만든 앱 · 코드 Apache-2.0 · 사전 CC BY-SA 4.0') + '</div>';
 }
@@ -1848,6 +1955,7 @@ function renderSettings() {
   else if (S.sp === 'backup') { title.textContent = '백업 · 복원'; $('#sbody').innerHTML = backupPageHtml(); }
   else if (S.sp === 'privacy') { title.textContent = '개인정보와 접근성'; $('#sbody').innerHTML = privacyPageHtml(); }
   else if (S.sp === 'about') { title.textContent = '정보 · 라이선스'; $('#sbody').innerHTML = aboutPageHtml(); }
+  else if (S.sp === 'dev') { title.textContent = '개발자'; $('#sbody').innerHTML = devPageHtml(); }
   else { var big = S.setTab === 'deck' ? '단어장 설정' : (S.setTab === 'typing' ? '타자연습 설정' : '기본 앱 설정'); title.textContent = '설정'; $('#sbody').innerHTML = '<h1 class="ltitle">' + big + '</h1>' + settingsTabsHtml() + (S.setTab === 'deck' ? deckSettingsHtml() : (S.setTab === 'typing' ? typingSettingsHtml() : mainSettingsHtml())); }
   $('#sbody').scrollTop = keep;
   fitPreview();
@@ -2403,6 +2511,42 @@ var LANG_CHOICE = lsGet('yome.langchoice', lsGet('yome.lang', 'auto'));
 var LANG = langResolve(LANG_CHOICE);
 // [Korean, Japanese, English]; looked up by the whole trimmed text of a text node or of an aria-label / title / placeholder
 var I18N_LIST = [
+  ['기초문자', '基礎文字', 'Basic characters'],
+  ['히라가나', 'ひらがな', 'Hiragana'], ['가타카나', 'カタカナ', 'Katakana'],
+  ['히라가나 단어장', 'ひらがな単語帳', 'Hiragana deck'], ['가타카나 단어장', 'カタカナ単語帳', 'Katakana deck'],
+  ['가나 단어장', 'かな単語帳', 'Kana deck'], ['가나 퀴즈', 'かなクイズ', 'Kana quiz'],
+  ['학습률', '習得率', 'Learned'],
+  ['학습률은 복습 간격이 14일 이상이 된 글자의 비율입니다. 가나 단어장은 저장한 단어의 단어장과 따로 기록됩니다.', '習得率は、復習の間隔が14日以上になった文字の割合です。かな単語帳は、保存した単語の単語帳とは別に記録されます。', 'Learned is the share of characters whose review interval has reached 14 days. The kana decks are kept apart from the word list.'],
+  ['오늘 할 카드 없음', '今日のカードなし', 'Nothing due today'], ['오늘 할 카드가 없습니다', '今日のカードはありません', 'Nothing due today'],
+  ['새 글자', '新しい文字', 'New'], ['배우는 중', '学習中', 'Learning'], ['복습 중', '復習中', 'Reviewing'], ['14일 이상', '14日以上', '14 days or more'],
+  ['청음', '清音', 'Basic'], ['탁음 · 반탁음', '濁音・半濁音', 'Voiced'], ['요음', '拗音', 'Combined'],
+  ['시연용: 청음을 14일 간격으로 채우기', 'デモ: 清音を14日間隔で埋める', 'Demo: put the basic set at a 14-day interval'],
+  ['시연용: 이 단어장 기록 지우기', 'デモ: この単語帳の記録を消す', 'Demo: clear this deck'],
+  ['카드를 누르면 읽는 법이 나옵니다', 'カードをタップすると読み方が出ます', 'Tap the card to see how it is read'],
+  ['다시', 'もう一度', 'Again'],
+  ['시연용: 청음 46자를 14일 이상 간격으로 채웠습니다', 'デモ: 清音46文字を14日以上の間隔にしました', 'Demo: the 46 basic characters are at 14 days or more'],
+  ['시연용: 기록을 지웠습니다', 'デモ: 記録を消しました', 'Demo: cleared'],
+  ['자동 추가', '自動追加', 'Auto add'],
+  ['오버레이 패널의 AUTO 버튼', 'オーバーレイパネルのAUTOボタン', 'The AUTO button of the overlay panel'],
+  ['자동 추가: 누르면 켜기/끄기', '自動追加: タップでオン/オフ', 'Auto add: tap to turn on or off'],
+  ['오버레이 패널에 AUTO 버튼 보이기', 'オーバーレイパネルにAUTOボタンを表示', 'Show the AUTO button in the overlay panel'],
+  ['누르면 그때부터 패널에 나오는 단어를 ☆를 누르지 않아도 단어장에 저장합니다. 다시 누르면 멈춥니다', 'タップすると、それ以降パネルに出る単語を☆を押さなくても単語帳に保存します。もう一度タップすると止まります', 'Once tapped, the words in the panel are saved to your list without the star. Tap again to stop'],
+  ['추가할 단어', '追加する単語', 'Words to add'],
+  ['이미 저장한 단어를 만났을 때 이 문장을 예문으로 더할지 정합니다', '保存済みの単語が出たとき、この文を例文として加えるかを決めます', 'Whether a word you already saved gets this sentence as one more example'],
+  ['예문도 더하기', '例文も追加', 'Add examples too'],
+  ['새 단어만', '新しい単語のみ', 'New words only'],
+  ['품사', '品詞', 'Part of speech'],
+  ['고른 품사의 단어만 저장합니다 (여러 개 고를 수 있음)', '選んだ品詞の単語だけを保存します(複数選択可)', 'Only words of the chosen parts of speech are saved (choose any)'],
+  ['명사', '名詞', 'Nouns'], ['동사', '動詞', 'Verbs'], ['형용사', '形容詞', 'Adjectives'], ['부사', '副詞', 'Adverbs'], ['그 외', 'その他', 'Others'],
+  ['뜻이 없는 단어 빼기', '意味のない単語を除く', 'Skip words without a meaning'],
+  ['사전에 뜻이 없는 단어(이름, 드문 말)는 저장하지 않습니다', '辞書に意味がない単語(名前、まれな語)は保存しません', 'Words the dictionary has no meaning for (names, rare words) are not saved'],
+  ['내가 보낸 말풍선 빼기', '自分の吹き出しを除く', 'Skip my own bubbles'],
+  ['상대가 보낸 말풍선의 단어만 저장합니다', '相手の吹き出しの単語だけを保存します', 'Only words from the other person\'s bubbles are saved'],
+  ['지금 화면 기준', '今の画面では', 'On this screen'],
+  ['AUTO를 누르면 이만큼 저장됩니다 (예시 채팅)', 'AUTOを押すとこれだけ保存されます(例のチャット)', 'What AUTO would save now (sample chat)'],
+  ['AUTO가 켜져 있으면 오버레이 버튼에 A 표시가 붙고, 켜 둔 동안 새로 나오는 말풍선의 단어도 저장합니다. 저장할 때마다 패널 아래에 「실행 취소」가 나옵니다. 자동으로 저장한 단어도 이 기기 안에만 남습니다.', 'AUTOがオンのあいだはオーバーレイボタンにAの印が付き、新しく出た吹き出しの単語も保存します。保存するたびにパネルの下に「元に戻す」が出ます。自動で保存した単語もこの端末の中にだけ残ります。', 'While AUTO is on, the overlay button shows an A and the words of new bubbles are saved too. Each time, Undo appears under the panel. Words saved automatically stay on this device only.'],
+  ['자동 추가 꺼짐', '自動追加オフ', 'Auto add off'],
+  ['자동 추가 켜짐 · 지금 저장할 단어 없음', '自動追加オン · 今保存する単語なし', 'Auto add on · nothing to save now'],
   ['적용 기준', '適用の基準', 'How it is applied'],
   ['사전 파일 형식', '辞書ファイルの形式', 'Dictionary file format'],
   ['꼭 있어야 하는 구조', '必要な構造', 'The structure it must have'],
@@ -2707,6 +2851,66 @@ var I18N_LIST = [
   ['이전 방식 (Leitner 상자)', '以前の方式 (ライトナー箱)', 'Previous scheme (Leitner boxes)'],
   ['버전 정보가 없는 옛 백업입니다. 파일 안의 단어장 데이터에서 버전을 확인했습니다', 'バージョン情報のない古いバックアップです。ファイル内の単語帳データからバージョンを確認しました', 'This is an old backup without version information. The version was read from the word list data inside the file'],
   ['다른 언어 사전', '他の言語の辞書', 'Other-language dictionaries'],
+  ['단어의 뜻을 다른 나라 말로 보기, 사전 업데이트 (JMdict)', '単語の意味を他の言語で表示、辞書の更新 (JMdict)', 'Show word meanings in another language, dictionary updates (JMdict)'],
+  ['뜻 검색', '意味の検索', 'Meaning search'],
+  ['개발자', '開発者', 'Developer'],
+  ['타입 방식에 실패가 있습니다', '型方式に失敗があります', 'The typed way has failures'], ['타입 방식은 모두 OK입니다', '型方式はすべてOKです', 'The typed way passes everything'],
+  ['앱이 쓰는 방식입니다. 이 결과를 복사해 보내 주세요', 'アプリが使う方式です。この結果をコピーして送ってください', 'This is the way the app uses. Copy this result and send it'], ['앱은 타입 방식을 씁니다', 'アプリは型方式を使います', 'The app uses the typed way'],
+  ['휴대폰의 SQLite에서 조회 값을 넘기는 두 방식(글자 방식: 모두 글자로, 타입 방식: 숫자는 숫자로)을 시험합니다. 앱은 0.20.4부터 타입 방식을 씁니다. 임시 메모리 DB만 쓰고 저장한 단어는 건드리지 않습니다',
+   'スマートフォンのSQLiteで、検索の値を渡す2つの方式(文字方式: すべて文字で、型方式: 数値は数値で)を試します。アプリは0.20.4から型方式を使います。一時的なメモリDBだけを使い、保存した単語には触れません',
+   'Tests the two ways of passing query values to the phone\'s SQLite (text: everything as text; typed: numbers as numbers). The app uses the typed way since 0.20.4. Only a temporary in-memory database is used; your saved words are not touched'], ['개발자 페이지', '開発者ページ', 'Developer page'], ['DB 자가 진단', 'DB自己診断', 'DB self-check'], ['진단 실행', '診断を実行', 'Run the check'], ['진단 중…', '診断中…', 'Checking…'],
+  ['열과 숫자 비교', '列と数値の比較', 'Column vs number'], ['식과 숫자 비교', '式と数値の比較', 'Expression vs number'], ['개수 제한', '件数の制限', 'Row limit'], ['빈 값', '空の値', 'Null value'],
+  ['일본어 글자', '日本語の文字', 'Japanese text'], ['큰 정수', '大きな整数', 'Large integer'], ['LIKE 이스케이프', 'LIKEのエスケープ', 'LIKE escaping'], ['실수 계산', '小数の計算', 'Decimal arithmetic'],
+  ['새 방식에 실패가 있습니다', '新方式に失敗があります', 'The new way has failures'], ['새 방식은 모두 OK입니다', '新方式はすべてOKです', 'The new way passes everything'],
+  ['이 결과를 복사해 보내 주세요', 'この結果をコピーして送ってください', 'Copy this result and send it'], ['다음 버전에서 새 방식으로 바꿔도 됩니다', '次のバージョンで新方式に切り替えられます', 'The next version can switch to the new way'],
+  ['결과 복사', '結果をコピー', 'Copy result'], ['복사', 'コピー', 'Copy'], ['파일로 저장', 'ファイルに保存', 'Save to a file'], ['결과', '結果', 'Result'],
+  ['휴대폰의 SQLite에서 조회 값을 넘기는 두 방식(지금: 모두 글자로, 새 방식: 숫자는 숫자로)을 시험합니다. 임시 메모리 DB만 쓰고 저장한 단어는 건드리지 않습니다',
+   'スマートフォンのSQLiteで、検索の値を渡す2つの方式(現在: すべて文字で、新方式: 数値は数値で)を試します。一時的なメモリDBだけを使い、保存した単語には触れません',
+   'Tests the two ways of passing query values to the phone\'s SQLite (now: everything as text; new: numbers as numbers). Only a temporary in-memory database is used; your saved words are not touched'],
+  ['검색 시간 측정', '検索時間の測定', 'Search timing'], ['측정 중…', '測定中…', 'Measuring…'], ['측정 (검색어 「の」, 5번 평균)', '測定 (検索語「の」、5回の平均)', 'Measure (query 「の」, average of 5)'],
+  ['단어 검색', '単語の検索', 'Word search'], ['문장 검색', '文の検索', 'Sentence search'], ['사전 뜻 검색', '辞書の意味の検索', 'Dictionary meaning search'], ['합계', '合計', 'Total'],
+  ['단어장에서 글자를 칠 때마다 하는 일(단어·문장·받은 사전의 뜻)을 지금 저장된 단어로 재어 봅니다. 합계가 50 ms보다 길면 다음 버전에서 미리 읽어 두는 방식으로 바꿉니다',
+   '単語帳で文字を入力するたびに行う処理(単語・文・取得した辞書の意味)を、今保存されている単語で測ります。合計が50 msより長ければ、次のバージョンで先に読み込んでおく方式に変えます',
+   'Measures what the word list does on every typed letter (words, sentences, meanings of downloaded dictionaries) with your saved words. Over 50 ms in total, the next version reads ahead instead'],
+  ['앱 화면 측정', 'アプリ画面の測定', 'App screen measurement'], ['측정할 앱', '測定するアプリ', 'App to measure'], ['설정에서 켜 둔 앱만 잴 수 있습니다', '設定でオンにしたアプリだけ測定できます', 'Only apps switched on in the settings can be measured'],
+  ['측정 시작', '測定を開始', 'Start measuring'], ['측정 대기 중… 앱을 열어 보세요', '測定待ち… アプリを開いてください', 'Waiting… open the app'], ['앱', 'アプリ', 'App'], ['화면 읽기', '画面の読み取り', 'Reading the screen'],
+  ['자주 나온 view id', 'よく出たview id', 'Most frequent view ids'], ['위 숫자와 화면 구조(글자 일부 포함)', '上の数値と画面の構造(文字の一部を含む)', 'The numbers above and the screen structure (with some text)'],
+  ['「측정 시작」을 누른 뒤 고른 앱에서 읽을 화면(채팅, 게시물)을 잠깐 보여 주고 돌아오면, 접근성 서비스가 그 화면을 한 번 읽는 데 걸린 시간과 구조를 보여 줍니다. 결과에는 그 화면의 글자 일부가 들어 있어서 보내기 전에 한 번 읽어 보세요. 휴대폰 밖으로는 직접 복사하거나 저장할 때만 나갑니다. 새 앱(WeChat 등)의 읽는 규칙을 맞출 때 씁니다',
+   '「測定を開始」を押したあと、選んだアプリで読み取る画面(チャット、投稿)を少し表示して戻ると、アクセシビリティサービスがその画面を1回読むのにかかった時間と構造を表示します。結果にはその画面の文字の一部が含まれるので、送る前に一度確認してください。スマートフォンの外には、自分でコピーや保存をしたときだけ出ます。新しいアプリ(WeChatなど)の読み取りルールを合わせるときに使います',
+   'Tap 「Start measuring」, show the screen to read (a chat, posts) in the chosen app for a moment and come back: the time the accessibility service took to read it once and its structure are shown. The result contains some text of that screen, so read it before sending it. It leaves the phone only when you copy or save it. Used to fit the reading rules of a new app (WeChat and others)'],
+  ['다른 채팅 앱', '他のチャットアプリ', 'Other chat apps'], ['Discord에서도 오버레이 패널 쓰기', 'Discordでもオーバーレイパネルを使う', 'Use the overlay panel in Discord too'],
+  ['Discord 채팅의 일본어 문장을 패널에 모아 단어장을 만듭니다', 'Discordのチャットの日本語の文をパネルに集めて単語帳を作ります', 'Collects the Japanese sentences of Discord chats in the panel for your word list'],
+  ['X에서도 오버레이 패널 쓰기', 'Xでもオーバーレイパネルを使う', 'Use the overlay panel in X too'], ['X의 게시물과 DM의 일본어 문장을 패널에 모읍니다 (시험 단계)', 'Xの投稿とDMの日本語の文をパネルに集めます (試験段階)', 'Collects the Japanese sentences of X posts and DMs in the panel (experimental)'],
+  ['WeChat에서도 오버레이 패널 쓰기', 'WeChatでもオーバーレイパネルを使う', 'Use the overlay panel in WeChat too'], ['WeChat 채팅의 일본어 문장을 패널에 모읍니다 (시험 단계)', 'WeChatのチャットの日本語の文をパネルに集めます (試験段階)', 'Collects the Japanese sentences of WeChat chats in the panel (experimental)'],
+  ['말풍선 아래 후리가나는 LINE에서만 나오고, 다른 앱에서는 읽은 문장과 단어를 패널에 보여 줍니다. 켠 앱의 화면만 읽습니다. 읽는 앱이 늘어나므로 켜기 전에 「개인정보와 접근성」의 안내를 확인하세요',
+   '吹き出しの下のふりがなはLINEだけで表示され、他のアプリでは読み取った文と単語をパネルに表示します。オンにしたアプリの画面だけを読みます。読むアプリが増えるので、オンにする前に「プライバシーとアクセシビリティ」の案内を確認してください',
+   'Furigana under the bubbles appear only in LINE; in other apps the sentences and words read are shown in the panel. Only the screens of the apps you switch on are read. More apps are read, so check 「Privacy & accessibility」 before switching one on'],
+  ['단어·읽기·뜻 검색', '単語・読み・意味を検索', 'Search words, readings, meanings'], ['문장 검색 (글자·읽기)', '文を検索 (文字・読み)', 'Search sentences (text, reading)'],
+  ['저장한 문장이 없습니다. 단어를 저장하면 그 문장도 여기에 모입니다.', '保存した文がありません。単語を保存すると、その文もここに集まります。', 'No saved sentences. When you save a word, its sentence is kept here.'], ['설치한 모든 사전', 'インストールした全辞書', 'All installed dictionaries'], ['뜻 표시 언어만', '表示言語のみ', 'Display language only'], ['영어만', '英語のみ', 'English only'],
+  ['단어장에서 뜻으로 찾을 때', '単語帳で意味から探すとき', 'When searching meanings in the word list'],
+  ['단어는 영어 뜻으로 저장되지만, 받아 둔 사전의 뜻으로도 찾을 수 있습니다. 다른 언어로 찾은 단어에는 그 언어 이름이 붙습니다',
+   '単語は英語の意味で保存されますが、取得済みの辞書の意味でも探せます。別の言語で見つかった単語には、その言語名が付きます',
+   'Words are saved with their English meaning, but you can also search by the meaning in the dictionaries you downloaded. A word found through another language shows that language\'s name'],
+  ['예: 한국어 사전을 받았다면 단어장에서 「계획」을 검색해 「予定」을 찾습니다. 영어 뜻은 어느 쪽을 골라도 늘 함께 찾습니다',
+   '例: 韓国語の辞書を取得していれば、韓国語の意味で検索して「予定」が見つかります。英語の意味はどれを選んでも常に一緒に検索します',
+   'Example: with the Korean dictionary downloaded, searching a Korean meaning in the word list finds 「予定」. The English meaning is always searched too, whichever you choose'],
+  ['사전 업데이트', '辞書の更新', 'Dictionary updates'],
+  ['새 버전이 있습니다', '新しいバージョンがあります', 'A new version is available'], ['최신 버전입니다', '最新バージョンです', 'This is the latest version'],
+  ['앱에 들어 있음', 'アプリに内蔵', 'Built into the app'], ['확인 중…', '確認中…', 'Checking…'],
+  ['받은 사전을 누르면 버전과 날짜가 펼쳐지고, 「새 버전 확인」을 누르면 그 사전에 새 버전이 올라왔는지 확인합니다',
+   '取得した辞書をタップするとバージョンと日付が開き、「新しいバージョンを確認」を押すと、その辞書に新しいバージョンが公開されたか確認します',
+   'Tap a downloaded dictionary to see its version and dates; 「Check for new versions」 checks whether a newer file of that dictionary was published'], ['새 버전', '新バージョン', 'New version'], ['업데이트', '更新', 'Update'],
+  ['모든 사전이 최신 버전입니다', 'すべての辞書が最新です', 'All dictionaries are up to date'], ['영어 기본 사전(JMdict)도 포함입니다', '英語の基本辞書(JMdict)も含みます', 'The built-in English dictionary (JMdict) is included'],
+  ['영어 기본 사전 (JMdict)', '英語の基本辞書 (JMdict)', 'Built-in English dictionary (JMdict)'], ['새 버전 확인', '新しいバージョンを確認', 'Check for new versions'],
+  ['아직 확인하지 않았습니다', 'まだ確認していません', 'Not checked yet'],
+  ['자동 업데이트', '自動更新', 'Automatic updates'], ['새 사전 파일이 올라왔을 때', '新しい辞書ファイルが公開されたとき', 'When a newer dictionary file is published'],
+  ['끄기', 'オフ', 'Off'], ['알려 주기', 'お知らせ', 'Notify me'], ['자동으로 받기', '自動で取得', 'Download automatically'],
+  ['받는 네트워크', 'ダウンロードするネットワーク', 'Network for downloads'], ['사전은 3~37 MB입니다', '辞書は3〜37 MBです', 'A dictionary is 3 to 37 MB'],
+  ['Wi-Fi에서만', 'Wi-Fiのみ', 'Wi-Fi only'], ['모든 네트워크', 'すべてのネットワーク', 'Any network'],
+  ['「끄기」는 직접 「새 버전 확인」을 누를 때만 확인합니다. 「알려 주기」는 앱을 열 때 하루 한 번 사전 목록만 확인하고, 새 버전이 있으면 이 화면과 설정에 표시합니다. 「자동으로 받기」는 새 버전 파일까지 받아 바꿔 넣고, 크기와 SHA-256이 목록과 같을 때만 바꿉니다. 영어 기본 사전도 같은 방식으로 최신 JMdict로 바뀝니다. 업데이트해도 저장한 단어와 복습 기록은 그대로입니다',
+   '「オフ」は「新しいバージョンを確認」を押したときだけ確認します。「お知らせ」はアプリを開くとき1日1回だけ辞書の一覧を確認し、新しいバージョンがあればこの画面と設定に表示します。「自動で取得」は新しいファイルまで取得して入れ替え、サイズとSHA-256が一覧と同じときだけ入れ替えます。英語の基本辞書も同じ方法で最新のJMdictに入れ替わります。更新しても保存した単語と復習記録はそのままです',
+   '"Off" checks only when you tap "Check for new versions". "Notify me" reads only the dictionary list once a day when the app opens, and shows a new version on this screen and in the settings. "Download automatically" also downloads the new file and swaps it in, only when its size and SHA-256 match the list. The built-in English dictionary is replaced by the latest JMdict the same way. Updating keeps your saved words and review history'],
+
   ['단어의 뜻을 영어 대신 다른 나라 말로 보기 (JMdict)', '単語の意味を英語の代わりに他の言語で表示 (JMdict)', 'Show word meanings in another language instead of English (JMdict)'],
   ['뜻 표시 언어', '意味の表示言語', 'Language of meanings'],
   ['앱에 들어 있는 기본 사전', 'アプリに入っている標準の辞書', 'The standard dictionary built into the app'],
@@ -2715,9 +2919,9 @@ var I18N_LIST = [
   ['zip 파일에서 가져오기', 'zipファイルから取り込む', 'Import from a zip file'],
   ['받으러 가기', 'ダウンロードしに行く', 'Go to download'],
   ["접근성 서비스 사용 안내", "アクセシビリティサービスの利用について", "About the accessibility service"],
-  ["yomerune은 안드로이드 접근성 서비스로 채팅 화면의 글자를 읽습니다. LINE에서는 후리가나를 보여 주고, 설정에서 켜는 Discord · X에서는 문장과 단어를 모아 단어장을 만들게 해 줍니다. 켜기 전에 아래 내용을 확인하고 동의해 주세요.", "yomeruneはAndroidのアクセシビリティサービスでチャット画面の文字を読み取ります。LINEではふりがなを表示し、設定でオンにするDiscord・Xでは、文と単語を集めて単語帳づくりに使えるようにします。オンにする前に、以下の内容を確認して同意してください。", "yomerune uses the Android accessibility service to read the text on the chat screen. In LINE it shows furigana; in Discord and X (which you turn on in the settings) it gathers the sentences and words so that you can build a vocabulary list. Please read the following and agree before you turn it on."],
+  ["yomerune은 안드로이드 접근성 서비스로 채팅 화면의 글자를 읽습니다. LINE에서는 후리가나를 보여 주고, 설정에서 켜는 Discord · X · WeChat에서는 문장과 단어를 모아 단어장을 만들게 해 줍니다. 켜기 전에 아래 내용을 확인하고 동의해 주세요.", "yomeruneはAndroidのアクセシビリティサービスでチャット画面の文字を読み取ります。LINEではふりがなを表示し、設定でオンにするDiscord・X・WeChatでは、文と単語を集めて単語帳づくりに使えるようにします。オンにする前に、以下の内容を確認して同意してください。", "yomerune uses the Android accessibility service to read the text on the chat screen. In LINE it shows furigana; in Discord, X and WeChat (which you turn on in the settings) it gathers the sentences and words so that you can build a vocabulary list. Please read the following and agree before you turn it on."],
   ["안드로이드는 접근성 서비스를 켤 때 「화면의 내용을 볼 수 있음」이라고 경고합니다. 위 내용이 이 앱이 하는 전부입니다. 이 앱은 장애인 보조 도구가 아니라 일본어 학습 도구입니다.", "Androidはアクセシビリティサービスをオンにするとき「画面の内容を表示できます」と警告します。上の内容がこのアプリのすべてです。このアプリは障害のある方向けの支援ツールではなく、日本語学習のツールです。", "Android warns 「can see what is on the screen」 when you turn on an accessibility service. What is written above is everything this app does. It is a Japanese learning tool, not an assistive tool for people with disabilities."],
-  ["LINE · LY Corporation · Discord · X와 무관한 비공식 앱입니다.", "LINE・LY Corporation・Discord・Xとは関係のない非公式アプリです。", "This is an unofficial app, not related to LINE, LY Corporation, Discord or X."],
+  ["LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 앱입니다.", "LINE・LY Corporation・Discord・X・WeChatとは関係のない非公式アプリです。", "This is an unofficial app, not related to LINE, LY Corporation, Discord, X or WeChat."],
   ["동의하고 계속", "同意して続ける", "Agree and continue"],
   ["동의하지 않음 (단어장만 사용)", "同意しない (単語帳のみ使用)", "Do not agree (word list only)"],
   ["개인정보처리방침 보기", "プライバシーポリシーを見る", "View the privacy policy"],
@@ -2752,7 +2956,7 @@ var I18N_LIST = [
   ["꺼짐 (예시)", "オフ (例)", "Off (example)"],
   ["고급 보호 모드가 켜져 있으면 안드로이드가 접근성 서비스를 막아 후리가나를 표시할 수 없습니다. 이 앱의 문제가 아니라 안드로이드의 제한입니다.", "高度な保護モードがオンの間は、Androidがアクセシビリティサービスをブロックするため、ふりがなを表示できません。このアプリの問題ではなくAndroidの制限です。", "While Advanced Protection is on, Android blocks accessibility services, so furigana cannot be shown. This is a limit of Android, not a problem of the app."],
   ["비공식 앱", "非公式アプリ", "Unofficial app"],
-  ["LINE · LY Corporation · Discord · X와 무관한 비공식 도구입니다. 대상 앱을 바꾸거나 조작하지 않고, 별도의 창으로 그 위에 덧그립니다.", "LINE・LY Corporation・Discord・Xとは関係のない非公式ツールです。対象アプリを変更・操作せず、別のウィンドウでその上に重ねて描きます。", "This is an unofficial tool, not related to LINE, LY Corporation, Discord or X. It does not change or operate the target app; it draws on top of it in a separate window."],
+  ["LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 도구입니다. 대상 앱을 바꾸거나 조작하지 않고, 별도의 창으로 그 위에 덧그립니다.", "LINE・LY Corporation・Discord・X・WeChatとは関係のない非公式ツールです。対象アプリを変更・操作せず、別のウィンドウでその上に重ねて描きます。", "This is an unofficial tool, not related to LINE, LY Corporation, Discord, X or WeChat. It does not change or operate the target app; it draws on top of it in a separate window."],
   ["동의했습니다", "同意しました", "You agreed"],
   ["동의하지 않았습니다. 단어장·퀴즈·타자연습만 사용합니다", "同意しませんでした。単語帳・クイズ・タイピング練習のみ使用します", "You did not agree. Only the word list, quiz and typing practice are used"],
   ["동의를 철회했습니다. 접근성 서비스는 아무것도 읽지 않습니다", "同意を撤回しました。アクセシビリティサービスは何も読み取りません", "Consent withdrawn. The accessibility service reads nothing"],
@@ -2786,11 +2990,11 @@ var I18N_LIST = [
   ["비공식", "非公式", "Unofficial"],
   ["AI 번역", "AI翻訳", "AI translation"],
   ["커뮤니티가 JMdict로 만든 사전입니다. 공식 사전이 아니라서 내용을 보증하지 않습니다. AI가 번역한 사전은 목록에 「AI」 표시가 붙습니다. 같은 언어의 공식 사전이 있으면 새로 가져온 사전으로 바뀝니다", "コミュニティがJMdictから作った辞書です。公式の辞書ではないため、内容は保証されません。AIが翻訳した辞書には一覧に「AI」の表示が付きます。同じ言語の公式辞書がある場合は、新しく取り込んだ辞書に置き換わります", "These are dictionaries that the community made from JMdict. They are not official, so their content is not guaranteed. A dictionary translated by an AI has an “AI” label in the list. If the same language has an official dictionary, the one you import replaces it"],
-  ['「받기」를 누르면 GitHub에서 그 사전 파일을 받고, 크기와 SHA-256이 목록과 같을 때만 가져옵니다. 인터넷은 「받기」와 「목록 새로고침」을 눌렀을 때만 쓰고, 연결하는 곳은 GitHub뿐이며, 채팅이나 화면에서 읽은 글자는 보내지 않습니다. 「목록 새로고침」은 사전 목록(zustuser/yomerune-dicts)을 새로 받습니다. 직접 받은 파일은 「zip 파일에서 가져오기」로 가져오고, jmdict-all 파일을 가져오면 모든 언어가 한 번에 들어옵니다. 공식 사전은 JMdict(EDRDG, CC BY-SA 4.0)입니다', '「ダウンロード」を押すとGitHubからその辞書ファイルを取得し、サイズとSHA-256がリストと同じ場合だけ取り込みます。インターネットは「ダウンロード」と「リストを更新」を押したときだけ使い、接続先はGitHubだけで、チャットや画面から読み取った文字は送りません。「リストを更新」は辞書リスト(zustuser/yomerune-dicts)を新しく取得します。自分で取得したファイルは「zipファイルから取り込む」で取り込み、jmdict-allファイルを取り込むとすべての言語が一度に入ります。公式辞書はJMdict(EDRDG、CC BY-SA 4.0)です', '「Download」 gets that dictionary file from GitHub and imports it only when its size and SHA-256 are the ones in the list. The internet is used only when you tap 「Download」 or 「Refresh the list」, the only place it connects to is GitHub, and no text read from a chat or the screen is sent. 「Refresh the list」 gets the dictionary list (zustuser/yomerune-dicts) anew. A file you got yourself is imported with 「Import from a zip file」, and a jmdict-all file brings every language at once. The official dictionaries are JMdict (EDRDG, CC BY-SA 4.0)'],
+  ['「받기」를 누르면 GitHub에서 그 사전 파일을 받고, 크기와 SHA-256이 목록과 같을 때만 가져옵니다. 인터넷은 「받기」·「업데이트」·「새 버전 확인」을 눌렀을 때만 쓰고, 연결하는 곳은 GitHub뿐이며, 채팅이나 화면에서 읽은 글자는 보내지 않습니다. 「새 버전 확인」은 사전 목록(zustuser/yomerune-dicts)을 새로 받습니다. 직접 받은 파일은 「zip 파일에서 가져오기」로 가져오고, jmdict-all 파일을 가져오면 모든 언어가 한 번에 들어옵니다. 공식 사전은 JMdict(EDRDG, CC BY-SA 4.0)입니다', '「ダウンロード」を押すとGitHubからその辞書ファイルを取得し、サイズとSHA-256がリストと同じ場合だけ取り込みます。インターネットは「ダウンロード」「更新」「新しいバージョンを確認」を押したときだけ使い、接続先はGitHubだけで、チャットや画面から読み取った文字は送りません。「新しいバージョンを確認」は辞書リスト(zustuser/yomerune-dicts)を新しく取得します。自分で取得したファイルは「zipファイルから取り込む」で取り込み、jmdict-allファイルを取り込むとすべての言語が一度に入ります。公式辞書はJMdict(EDRDG、CC BY-SA 4.0)です', '「Download」 gets that dictionary file from GitHub and imports it only when its size and SHA-256 are the ones in the list. The internet is used only when you tap 「Download」, 「Update」 or 「Check for new versions」, the only place it connects to is GitHub, and no text read from a chat or the screen is sent. 「Check for new versions」 gets the dictionary list (zustuser/yomerune-dicts) anew. A file you got yourself is imported with 「Import from a zip file」, and a jmdict-all file brings every language at once. The official dictionaries are JMdict (EDRDG, CC BY-SA 4.0)'],
   ["이 앱의 권한", "このアプリの権限", "What this app is allowed to do"],
   ["앱이 사용자에게 하지 않는 것", "アプリがユーザーに対してしないこと", "What the app does not do to you"],
-  ["접근성 서비스: LINE 채팅방 화면에 보이는 말풍선의 글자와 그 위치를 읽습니다. 설정에서 Discord를 켜면 Discord 채팅 화면, X(트위터)를 켜면 X의 게시물과 DM 화면도 읽습니다.", "アクセシビリティサービス: LINEのトーク画面に表示されている吹き出しの文字とその位置を読み取ります。設定でDiscordをオンにするとDiscordのチャット画面、X(Twitter)をオンにするとXの投稿とDMの画面も読み取ります。", "Accessibility service: reads the text of the bubbles shown in LINE chats and their position. If you turn Discord on in the settings it also reads the Discord chat screen, and if you turn X (Twitter) on, the posts and DMs of X."],
-  ["화면 위에 덧그리기: LINE에서는 후리가나와 단어 뜻을 대상 앱 위의 별도 창에 표시하고, Discord · X에서는 읽은 문장과 단어를 패널에 보여 줍니다. 읽은 글자는 이를 보여 주고 단어장을 만드는 데만 씁니다.", "画面への重ね描き: LINEではふりがなと単語の意味を対象アプリの上の別のウィンドウに表示し、Discord・Xでは読み取った文と単語をパネルに表示します。読み取った文字は、これらを表示して単語帳を作るためだけに使います。", "Drawing over the screen: in LINE it shows the furigana and the word meanings in a separate window above the target app; in Discord and X it shows the sentences and words it read in a panel. The text it reads is used only to show these and to build the vocabulary list."],
+  ["접근성 서비스: LINE 채팅방 화면에 보이는 말풍선의 글자와 그 위치를 읽습니다. 설정에서 Discord를 켜면 Discord 채팅 화면, X(트위터)를 켜면 X의 게시물과 DM 화면, WeChat을 켜면 WeChat 채팅 화면도 읽습니다.", "アクセシビリティサービス: LINEのトーク画面に表示されている吹き出しの文字とその位置を読み取ります。設定でDiscordをオンにするとDiscordのチャット画面、X(Twitter)をオンにするとXの投稿とDMの画面、WeChatをオンにするとWeChatのチャット画面も読み取ります。", "Accessibility service: reads the text of the bubbles shown in LINE chats and their position. If you turn Discord on in the settings it also reads the Discord chat screen, if you turn X (Twitter) on, the posts and DMs of X, and if you turn WeChat on, the WeChat chat screen."],
+  ["화면 위에 덧그리기: LINE에서는 후리가나와 단어 뜻을 대상 앱 위의 별도 창에 표시하고, Discord · X · WeChat에서는 읽은 문장과 단어를 패널에 보여 줍니다. 읽은 글자는 이를 보여 주고 단어장을 만드는 데만 씁니다.", "画面への重ね描き: LINEではふりがなと単語の意味を対象アプリの上の別のウィンドウに表示し、Discord・X・WeChatでは読み取った文と単語をパネルに表示します。読み取った文字は、これらを表示して単語帳を作るためだけに使います。", "Drawing over the screen: in LINE it shows the furigana and the word meanings in a separate window above the target app; in Discord, X and WeChat it shows the sentences and words it read in a panel. The text it reads is used only to show these and to build the vocabulary list."],
   ["이 기기에 저장: ★로 저장한 단어와 문장, 복습 기록, 앱 설정만 이 기기에 저장됩니다.", "この端末への保存: ★で保存した単語と文、復習の記録、アプリの設定だけがこの端末に保存されます。", "Stored on this device: only the words and sentences you save with ★, the review history and the app settings are stored on this device."],
   ["인터넷: 사용자가 「받기」를 눌렀을 때 사전 파일을 받는 데만 쓰고, GitHub에만 연결합니다. 그때 보내는 것은 받을 파일의 주소뿐입니다.", "インターネット: ユーザーが「ダウンロード」を押したときに辞書ファイルを取得するためだけに使い、接続先はGitHubだけです。そのとき送るのは取得するファイルのアドレスだけです。", "Internet: used only to download a dictionary file when you tap “Download”, and it connects only to GitHub. All it sends then is the address of the file."],
   ["읽은 글자를 개발자나 제3자에게 보내지 않습니다.", "読み取った文字を開発者や第三者に送りません。", "It does not send the text it reads to the developer or to any third party."],
@@ -2817,7 +3021,7 @@ var I18N_LIST = [
   ["버전", "バージョン", "Version"],
   ["라이선스", "ライセンス", "Licence"],
   ["앱의 코드는 Apache License 2.0, 사전 데이터는 CC BY-SA 4.0입니다", "アプリのコードはApache License 2.0、辞書データはCC BY-SA 4.0です", "The code of the app is under the Apache License 2.0, the dictionary data under CC BY-SA 4.0"],
-  ["LINE · LY Corporation · Discord · X와 무관한 비공식 개인용 도구입니다.", "LINE・LY Corporation・Discord・Xとは無関係の非公式な個人用ツールです。", "An unofficial personal tool, not related to LINE, LY Corporation, Discord or X."],
+  ["LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 개인용 도구입니다.", "LINE・LY Corporation・Discord・X・WeChatとは無関係の非公式な個人用ツールです。", "An unofficial personal tool, not related to LINE, LY Corporation, Discord, X or WeChat."],
   ["사용한 자료", "使用した資料", "Materials used"],
   ["JMdict · KANJIDIC2: Electronic Dictionary Research and Development Group(EDRDG), CC BY-SA 4.0. 앱 안의 영어 뜻과 한자 읽기 표는 이 파일에서 만든 파생물입니다.", "JMdict・KANJIDIC2: Electronic Dictionary Research and Development Group(EDRDG)、CC BY-SA 4.0。アプリ内の英語の意味と漢字の読み表はこのファイルから作った派生物です。", "JMdict and KANJIDIC2: Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0. The English meanings and the kanji reading table in the app are derived from these files."],
   ["Kuromoji와 IPADIC 사전: Atilika · NAIST, Apache License 2.0과 IPADIC 고지문.", "KuromojiとIPADIC辞書: Atilika・NAIST、Apache License 2.0とIPADICの告知文。", "Kuromoji and the IPADIC dictionary: Atilika and NAIST, Apache License 2.0 and the IPADIC notice."],
@@ -2832,11 +3036,47 @@ var I18N_LIST = [
 var I18N = {};
 I18N_LIST.forEach(function (r) { I18N[r[0]] = [r[1], r[2]]; });
 var I18N_RX = [
+  [/^학습률 (\d+)%$/, '習得率 $1%', 'Learned $1%'],
+  [/^오늘 (\d+)장$/, '今日 $1枚', '$1 today'],
+  [/^(\d+)일$/, function (m, L) { return L === 'ja' ? m[1] + '日' : m[1] + (m[1] === '1' ? ' day' : ' days'); }],
+  [/^(<?)(\d+)개월$/, '$1$2か月', '$1$2 mo'],
+  [/^히라가나 (\d+)% · 가타카나 (\d+)%$/, 'ひらがな $1% · カタカナ $2%', 'Hiragana $1% · Katakana $2%'],
+  [/^(\d+)자 · 오늘 (\d+)장$/, '$1文字 · 今日 $2枚', '$1 characters · $2 due today'],
+  [/^(\d+)자 · 오늘 할 카드 없음$/, '$1文字 · 今日のカードなし', '$1 characters · nothing due today'],
+  [/^(\d+)자$/, '$1文字', '$1'],
+  [/^14일 이상 간격 (\d+) \/ (\d+)자$/, '14日以上の間隔 $1 / $2文字', '14-day interval or more: $1 / $2'],
+  [/^오늘 복습 (\d+) · 새 글자 (\d+)$/, '今日の復習 $1 · 新しい文字 $2', 'Reviews today $1 · new $2'],
+  [/^퀴즈 시작 \((\d+)장\)$/, 'クイズを始める ($1枚)', 'Start the quiz ($1)'],
+  [/^새 글자 더 하기 \((\d+)장\)$/, '新しい文字を追加 ($1枚)', '$1 more new characters'],
+  [/^(히라가나|가타카나) · (\d+) \/ (\d+)$/, function (m, L) { var n = m[1] === '히라가나' ? (L === 'ja' ? 'ひらがな' : 'Hiragana') : (L === 'ja' ? 'カタカナ' : 'Katakana'); return n + ' · ' + m[2] + ' / ' + m[3]; }],
+  [/^(히라가나|가타카나) (.+)$/, function (m, L) { var n = m[1] === '히라가나' ? (L === 'ja' ? 'ひらがな' : 'Hiragana') : (L === 'ja' ? 'カタカナ' : 'Katakana'); return n + ' ' + m[2]; }],
+  [/^학습률 (\d+)% \(14일 이상 간격 (\d+) \/ (\d+)자\)$/, '習得率 $1% (14日以上の間隔 $2 / $3文字)', 'Learned $1% (14-day interval or more: $2 / $3)'],
+  [/^(.+) (\S+) · 복습 간격 (\d+)일$/, '$1 $2 · 復習の間隔 $3日', '$1 $2 · review interval $3 days'],
+  [/^(자동 추가: )?새 단어 (\d+)개 · 예문 (\d+)개$/, function (m, L) {
+    var w = +m[2], x = +m[3];
+    if (L === 'ja') return (m[1] ? '自動追加: ' : '') + '新しい単語 ' + w + '個 · 例文 ' + x + '個';
+    return (m[1] ? 'Auto add: ' : '') + w + ' new word' + (w === 1 ? '' : 's') + ' · ' + x + ' example' + (x === 1 ? '' : 's');
+  }],
   [/^동의한 때 (.+)$/, '同意した日 $1', 'Agreed on $1'],
   [/^선택 (\d+)글자 · 문장 (\d+)개 · 단어 (\d+)개$/, function (m, L) { var a = +m[1], s = +m[2], w = +m[3]; return L === 'ja' ? a + '文字を選択 · 文 ' + s + '個 · 単語 ' + w + '個' : a + (a === 1 ? ' character' : ' characters') + ' selected · ' + s + (s === 1 ? ' sentence' : ' sentences') + ' · ' + w + (w === 1 ? ' word' : ' words'); }],
   [/^브라우저에서 프로젝트 페이지가 열립니다\. 릴리스의 zip 파일\((.+)\)을 받은 뒤 「zip 파일에서 가져오기」로 가져오세요$/, 'ブラウザでプロジェクトのページが開きます。リリースのzipファイル($1)をダウンロードしたあと「zipファイルから取り込む」で取り込んでください', 'The project page opens in the browser. After you download the zip file of the release ($1), use 「Import from a zip file」'],
   [/^사전을 가져오지 못했습니다: (.+)$/, function (m, L) { var r = I18N[m[1]]; var tail = r ? r[L === 'ja' ? 0 : 1] : m[1]; return (L === 'ja' ? '辞書を取り込めませんでした: ' : 'Could not import the dictionary: ') + tail; }],
-  [/^뜻 ([\d,]+)개 · 사전 날짜 (.+)$/, '意味 $1件 · 辞書の日付 $2', '$1 meanings · dictionary date $2'], [/^약 (.+) MB$/, '約 $1 MB', 'About $1 MB'],
+  [/^뜻 ([\d,]+)개 · 사전 날짜 (.+)$/, '意味 $1件 · 辞書の日付 $2', '$1 meanings · dictionary date $2'],
+  [/^뜻 ([\d,]+)개$/, '意味 $1件', '$1 meanings'], [/^버전 (.+)$/, 'バージョン $1', 'Version $1'], [/^올린 날짜 (.+)$/, 'アップロード日 $1', 'Uploaded $1'], [/^받은 날짜 (.*)$/, '取得日 $1', 'Downloaded $1'],
+  [/^→ 새 버전 (.+)$/, '→ 新バージョン $1', '→ New version $1'],
+  [/^지금 버전 (.+)$/, '現在のバージョン $1', 'Installed version $1'],
+  [/^지금 (OK|실패)$/, function (m, L) { var ok = m[1] === 'OK'; return L === 'ja' ? '現在 ' + (ok ? 'OK' : '失敗') : 'Now ' + (ok ? 'OK' : 'failed'); }],
+  [/^글자 방식 (OK|실패)$/, function (m, L) { var ok = m[1] === 'OK'; return L === 'ja' ? '文字方式 ' + (ok ? 'OK' : '失敗') : 'Text ' + (ok ? 'OK' : 'failed'); }],
+  [/^타입 방식 (OK|실패)$/, function (m, L) { var ok = m[1] === 'OK'; return L === 'ja' ? '型方式 ' + (ok ? 'OK' : '失敗') : 'Typed ' + (ok ? 'OK' : 'failed'); }],
+  [/^새 방식 (OK|실패)$/, function (m, L) { var ok = m[1] === 'OK'; return L === 'ja' ? '新方式 ' + (ok ? 'OK' : '失敗') : 'New ' + (ok ? 'OK' : 'failed'); }],
+  [/^단어 ([\d,]+)개$/, '単語 $1個', '$1 words'], [/^문장 ([\d,]+)개$/, '文 $1個', '$1 sentences'], [/^사전 (\d+)개$/, '辞書 $1個', '$1 dictionaries'], [/^50 ms보다 깁니다$/, '50 msより長いです', 'Longer than 50 ms'],
+  [/^(\d+) ms · 노드 (\d+)개 · 깊이 (\d+)$/, '$1 ms · ノード $2個 · 深さ $3', '$1 ms · $2 nodes · depth $3'], [/^노드 (\d+)개 · 고른 문장 (\d+)개$/, 'ノード $1個 · 選んだ文 $2個', '$1 nodes · $2 sentences picked'],
+  [/^(.+) \(꺼짐\)$/, '$1 (オフ)', '$1 (off)'], [/^(.+)을\(를\) 열어 읽을 화면을 잠깐 보여 준 뒤 돌아오세요$/, '$1を開いて、読み取る画面を少し表示してから戻ってください', 'Open $1, show the screen to read for a moment, then come back'],
+  [/^저장했습니다: (.+)$/, '保存しました: $1', 'Saved: $1'],
+  [/^단어 (\d+)$/, '単語 $1', 'Words $1'], [/^문장 (\d+)$/, '文 $1', 'Sentences $1'], [/^확인 (\d{4}-\d\d-\d\d .+)$/, '確認 $1', 'Checked $1'],
+  [/^(.+): 새 버전이 있습니다 \((.+)\)$/, '$1: 新しいバージョンがあります ($2)', '$1: a new version is available ($2)'], [/^(.+): 최신 버전입니다$/, '$1: 最新バージョンです', '$1: this is the latest version'], [/^새 버전 모두 받기 \((\d+)개\)$/, '新しいバージョンをすべて取得 ($1件)', 'Update all ($1)'], [/^새 버전 (\d+)개( ›)?$/, function (m, L) { var n = +m[1], tail = m[2] || ''; return (L === 'ja' ? '新バージョン ' + n + '件' : n + (n === 1 ? ' new version' : ' new versions')) + tail; }],
+  [/^마지막 확인: (.+)$/, '最終確認: $1', 'Last checked: $1'], [/^새 버전이 있는 사전 (\d+)개를 찾았습니다$/, '新しいバージョンの辞書が$1件あります', 'Found $1 dictionaries with a new version'],
+  [/^(.+) 사전을 업데이트했습니다 \((.+)\)$/, '$1の辞書を更新しました ($2)', 'Updated the $1 dictionary ($2)'], [/^사전 (\d+)개를 업데이트했습니다: (.+)$/, '辞書$1件を更新しました: $2', 'Updated $1 dictionaries: $2'], [/^약 (.+) MB$/, '約 $1 MB', 'About $1 MB'],
   [/^사전을 만드는 중… 항목 ([\d,]+)개$/, '辞書を作成中… $1件', 'Building the dictionary… $1 entries'],
   [/^사전 (\d+)개를 가져왔습니다: (.+)$/, '辞書$1件を取り込みました: $2', 'Imported $1 dictionaries: $2'],
   [/^(.+) 사전을 삭제했습니다$/, '$1の辞書を削除しました', 'Deleted the $1 dictionary'],
@@ -3056,17 +3296,17 @@ $('#seltool').addEventListener('click', function (e) {
 
 /* ---------- 접근성 공개·동의 화면과 「개인정보와 접근성」 (docs/PLAY_STORE.md 2, 4, 9; docs/PLAY_UI_PROTOTYPE.md) ---------- */
 function renderConsent() {
-  $('#cbody').innerHTML = '<h1>접근성 서비스 사용 안내</h1><p class="clead">yomerune은 안드로이드 접근성 서비스로 채팅 화면의 글자를 읽습니다. LINE에서는 후리가나를 보여 주고, 설정에서 켜는 Discord · X에서는 문장과 단어를 모아 단어장을 만들게 해 줍니다. 켜기 전에 아래 내용을 확인하고 동의해 주세요.</p>' +
+  $('#cbody').innerHTML = '<h1>접근성 서비스 사용 안내</h1><p class="clead">yomerune은 안드로이드 접근성 서비스로 채팅 화면의 글자를 읽습니다. LINE에서는 후리가나를 보여 주고, 설정에서 켜는 Discord · X · WeChat에서는 문장과 단어를 모아 단어장을 만들게 해 줍니다. 켜기 전에 아래 내용을 확인하고 동의해 주세요.</p>' +
     consentBlocks() +
-    '<p class="cnote">안드로이드는 접근성 서비스를 켤 때 「화면의 내용을 볼 수 있음」이라고 경고합니다. 위 내용이 이 앱이 하는 전부입니다. 이 앱은 장애인 보조 도구가 아니라 일본어 학습 도구입니다.</p><p class="cnote">LINE · LY Corporation · Discord · X와 무관한 비공식 앱입니다.</p>' +
+    '<p class="cnote">안드로이드는 접근성 서비스를 켤 때 「화면의 내용을 볼 수 있음」이라고 경고합니다. 위 내용이 이 앱이 하는 전부입니다. 이 앱은 장애인 보조 도구가 아니라 일본어 학습 도구입니다.</p><p class="cnote">LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 앱입니다.</p>' +
     '<div class="cbtns"><button type="button" class="cbtn primary" id="c-agree">동의하고 계속</button><button type="button" class="cbtn" id="c-decline">동의하지 않음 (단어장만 사용)</button></div>' +
     '<button type="button" class="clink" id="c-policy">개인정보처리방침 보기</button><p class="cfoot">동의하지 않아도 됩니다. 접근성 서비스를 켜는 버튼만 막히고, 문장을 입력하거나 다른 앱에서 글자를 골라(선택 메뉴 · 공유) 단어장을 만들고 퀴즈·타자연습을 쓸 수 있습니다. 동의는 「기본 앱 설정 › 개인정보와 접근성」에서 언제든 철회할 수 있습니다.</p>';
   $('#cbody').scrollTop = 0;
 }
 /* the two blocks of the page: what the app is allowed to do, and what it does not do to the user (every sentence is already in the privacy policy) */
 var CONSENT_PERMS = [
-  '접근성 서비스: LINE 채팅방 화면에 보이는 말풍선의 글자와 그 위치를 읽습니다. 설정에서 Discord를 켜면 Discord 채팅 화면, X(트위터)를 켜면 X의 게시물과 DM 화면도 읽습니다.',
-  '화면 위에 덧그리기: LINE에서는 후리가나와 단어 뜻을 대상 앱 위의 별도 창에 표시하고, Discord · X에서는 읽은 문장과 단어를 패널에 보여 줍니다. 읽은 글자는 이를 보여 주고 단어장을 만드는 데만 씁니다.',
+  '접근성 서비스: LINE 채팅방 화면에 보이는 말풍선의 글자와 그 위치를 읽습니다. 설정에서 Discord를 켜면 Discord 채팅 화면, X(트위터)를 켜면 X의 게시물과 DM 화면, WeChat을 켜면 WeChat 채팅 화면도 읽습니다.',
+  '화면 위에 덧그리기: LINE에서는 후리가나와 단어 뜻을 대상 앱 위의 별도 창에 표시하고, Discord · X · WeChat에서는 읽은 문장과 단어를 패널에 보여 줍니다. 읽은 글자는 이를 보여 주고 단어장을 만드는 데만 씁니다.',
   '이 기기에 저장: ★로 저장한 단어와 문장, 복습 기록, 앱 설정만 이 기기에 저장됩니다.',
   '인터넷: 사용자가 「받기」를 눌렀을 때 사전 파일을 받는 데만 쓰고, GitHub에만 연결합니다. 그때 보내는 것은 받을 파일의 주소뿐입니다.'
 ];
@@ -3099,11 +3339,122 @@ var ABOUT_CREDITS = [
   '화면은 Jetpack Compose 같은 Apache License 2.0 라이브러리로 만들었습니다.',
   '받을 수 있는 사전: JMdict 번역(EDRDG), JMdict-ko(kongchu2), Jitendex 日中辞典(greyindex), WTY(Wiktionary). 모두 CC BY-SA 4.0이며 각 제작자의 것입니다.'
 ];
+/* 개발자 페이지 (docs/CLEANUP_PLAN.md 1·3, 앱 화면 측정): the probes of the phone's SQLite, the time of a search, and a measurement of what the service reads in
+   a chat app. The prototype fakes the numbers; the app measures them */
+var DEV_PROBES = [
+  ['열과 숫자 비교', 'x = ?', true, true], ['식과 숫자 비교', 'MIN(x) = ?', false, true], ['개수 제한', 'LIMIT ?', true, true], ['빈 값', 's IS ? (null)', false, true],
+  ['일본어 글자', "s = '学校'", true, true], ['큰 정수', 'x = 2⁴⁰', true, true], ['LIKE 이스케이프', "'100%' 찾기", true, true], ['실수 계산', '? + 0.5', true, true]
+];
+var DEV_APPS = [['line', 'LINE', 'jp.naver.line.android'], ['discord', 'Discord', 'com.discord'], ['x', 'X', 'com.twitter.android'], ['wechat', 'WeChat', 'com.tencent.mm']];
+S.apps = lsGet('yome.apps', { discord: true, x: false, wechat: false });
+/* ---------- 자동 추가 (docs/AUTO_ADD_PLAN.md): the AUTO button of the overlay panel saves the words of the panel without the star ---------- */
+var AUTO_DEFAULT = { btn: true, target: 'all', pos: { noun: true, verb: true, adj: true, adv: true, other: true }, needMeaning: true, skipMine: true };
+S.autoCfg = Object.assign({}, AUTO_DEFAULT, lsGet('yome.autocfg', {}));
+S.autoCfg.pos = Object.assign({}, AUTO_DEFAULT.pos, S.autoCfg.pos);
+S.autoOn = lsGet('yome.autoon', false) && S.autoCfg.btn;
+var AUTO_POS = [['noun', '명사'], ['verb', '동사'], ['adj', '형용사'], ['adv', '부사'], ['other', '그 외']];
+function autoCfgSave() { lsSet('yome.autocfg', S.autoCfg); }
+function autoPosGroup(c) {
+  var p = c.meaning ? c.meaning.pos || '' : '';
+  return /동사/.test(p) ? 'verb' : /형용/.test(p) ? 'adj' : /부사/.test(p) ? 'adv' : /명사|수사/.test(p) && !/접[두미]사/.test(p) ? 'noun' : 'other';
+}
+/* the words of one bubble that AUTO saves, by the settings: not a word whose sentence is already its example */
+function autoPick(b) {
+  var g = S.autoCfg;
+  if (g.skipMine && b.mine) return [];
+  return b.cards.filter(function (c) {
+    if (g.needMeaning && !c.meaning) return false;
+    if (!g.pos[autoPosGroup(c)]) return false;
+    var v = vocabByKey(c.key);
+    return g.target === 'new' ? !v : starState(c, b) !== 'here';
+  });
+}
+function autoBubbles() { return DATA.bubbles.filter(function (b) { return b.label !== b.text && (S.showMine || !b.mine); }); }   // what the panel lists
+function autoCount(list) {
+  var seen = {}, w = 0, ex = 0;
+  list.forEach(function (b) { autoPick(b).forEach(function (c) { if (vocabByKey(c.key) || seen[c.key]) ex++; else { seen[c.key] = 1; w++; } }); });
+  return { w: w, ex: ex };
+}
+function autoRun(list) {
+  var copy = JSON.parse(JSON.stringify(Store)), n = autoCount(list);
+  list.forEach(function (b) { autoPick(b).forEach(function (c) { saveCard(c, b); }); });
+  return { w: n.w, ex: n.ex, copy: copy };
+}
+function setAutoState(on) { S.autoOn = on; lsSet('yome.autoon', on); fab.classList.toggle('auto', on); }
+function setAuto(on) {
+  setAutoState(on);
+  if (on) {
+    var r = autoRun(autoBubbles());
+    if (r.w + r.ex) snack('자동 추가: 새 단어 ' + r.w + '개 · 예문 ' + r.ex + '개', { whole: r.copy });
+    else toast('자동 추가 켜짐 · 지금 저장할 단어 없음');
+  } else toast('자동 추가 꺼짐');
+  renderPanel(); renderWords();
+}
+$('#p-auto').addEventListener('click', function () { setAuto(!S.autoOn); });
+fab.classList.toggle('auto', S.autoOn);
+function autoSettingsHtml() {
+  var g = S.autoCfg, h = '<div class="sechead">자동 추가<small>오버레이 패널의 AUTO 버튼</small></div><div class="set">' +
+    switchRow('auto-btn', '오버레이 패널에 AUTO 버튼 보이기', '누르면 그때부터 패널에 나오는 단어를 ☆를 누르지 않아도 단어장에 저장합니다. 다시 누르면 멈춥니다', g.btn);
+  if (g.btn) {
+    var n = autoCount(autoBubbles());
+    h += '<div class="setrow" style="display:block"><div>추가할 단어<small>이미 저장한 단어를 만났을 때 이 문장을 예문으로 더할지 정합니다</small></div><div class="chips seg">' +
+      [['all', '예문도 더하기'], ['new', '새 단어만']].map(function (o) { return '<button type="button" data-autot="' + o[0] + '" aria-pressed="' + (g.target === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="setrow" style="display:block"><div>품사<small>고른 품사의 단어만 저장합니다 (여러 개 고를 수 있음)</small></div><div class="chips">' +
+      AUTO_POS.map(function (o) { return '<button type="button" data-autop="' + o[0] + '" aria-pressed="' + !!g.pos[o[0]] + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      switchRow('auto-mean', '뜻이 없는 단어 빼기', '사전에 뜻이 없는 단어(이름, 드문 말)는 저장하지 않습니다', g.needMeaning) +
+      switchRow('auto-mine', '내가 보낸 말풍선 빼기', '상대가 보낸 말풍선의 단어만 저장합니다', g.skipMine) +
+      '<div class="setrow"><div>지금 화면 기준<small>AUTO를 누르면 이만큼 저장됩니다 (예시 채팅)</small></div><span class="val">새 단어 ' + n.w + '개 · 예문 ' + n.ex + '개</span></div>';
+  }
+  return h + '</div><p class="foot">AUTO가 켜져 있으면 오버레이 버튼에 A 표시가 붙고, 켜 둔 동안 새로 나오는 말풍선의 단어도 저장합니다. 저장할 때마다 패널 아래에 「실행 취소」가 나옵니다. 자동으로 저장한 단어도 이 기기 안에만 남습니다.</p>';
+}
+S.devApp = 'line';
+function appOn(k) { return k === 'line' || !!S.apps[k]; }
+function devPageHtml() {
+  var h = '<div class="sechead">DB 자가 진단</div><div class="set"><button class="setrow action" type="button" id="dev-db"' + (S.devDb === 'run' ? ' disabled' : '') + '>' + (S.devDb === 'run' ? '진단 중…' : '진단 실행') + '</button>';
+  if (S.devDb === 'done') {
+    var bad = DEV_PROBES.filter(function (x) { return !x[3]; }).length;
+    h += DEV_PROBES.map(function (x) {
+      return '<div class="setrow"><div>' + x[0] + '<small>' + esc(x[1]) + '</small></div><div class="exact devres"><span class="' + (x[2] ? 'ok' : 'bad') + '">글자 방식 ' + (x[2] ? 'OK' : '실패') + '</span><span class="' + (x[3] ? 'ok' : 'bad') + '">타입 방식 ' + (x[3] ? 'OK' : '실패') + '</span></div></div>';
+    }).join('') + '<div class="setrow"><div><b>' + (bad ? '타입 방식에 실패가 있습니다' : '타입 방식은 모두 OK입니다') + '</b><small>' + (bad ? '앱이 쓰는 방식입니다. 이 결과를 복사해 보내 주세요' : '앱은 타입 방식을 씁니다') + '</small></div><button class="btn" type="button" id="dev-db-copy">결과 복사</button></div>';
+  }
+  h += '</div><p class="foot">휴대폰의 SQLite에서 조회 값을 넘기는 두 방식(글자 방식: 모두 글자로, 타입 방식: 숫자는 숫자로)을 시험합니다. 앱은 0.20.4부터 타입 방식을 씁니다. 임시 메모리 DB만 쓰고 저장한 단어는 건드리지 않습니다</p>';
+
+  h += '<div class="sechead">검색 시간 측정</div><div class="set"><button class="setrow action" type="button" id="dev-time"' + (S.devTime === 'run' ? ' disabled' : '') + '>' + (S.devTime === 'run' ? '측정 중…' : '측정 (검색어 「の」, 5번 평균)') + '</button>';
+  if (S.devTime === 'done') {
+    h += [['단어 검색', '12 ms', '단어 1,024개'], ['문장 검색', '38 ms', '문장 812개'], ['사전 뜻 검색', '21 ms', '사전 2개'], ['합계', '71 ms', '50 ms보다 깁니다']].map(function (x) {
+      return '<div class="setrow"><div>' + x[0] + '<small>' + x[2] + '</small></div><div class="exact"><b>' + x[1] + '</b></div></div>';
+    }).join('');
+  }
+  h += '</div><p class="foot">단어장에서 글자를 칠 때마다 하는 일(단어·문장·받은 사전의 뜻)을 지금 저장된 단어로 재어 봅니다. 합계가 50 ms보다 길면 다음 버전에서 미리 읽어 두는 방식으로 바꿉니다</p>';
+
+  h += '<div class="sechead">앱 화면 측정</div><div class="set"><div class="setrow" style="display:block"><div>측정할 앱<small>설정에서 켜 둔 앱만 잴 수 있습니다</small></div><div class="chips seg">' +
+    DEV_APPS.map(function (a) { return '<button type="button" data-devapp="' + a[0] + '" aria-pressed="' + (S.devApp === a[0]) + '"' + (appOn(a[0]) ? '' : ' disabled') + '>' + a[1] + (appOn(a[0]) ? '' : ' (꺼짐)') + '</button>'; }).join('') + '</div></div>' +
+    '<button class="setrow action" type="button" id="dev-measure"' + (S.devMeasure === 'wait' ? ' disabled' : '') + '>' + (S.devMeasure === 'wait' ? '측정 대기 중… 앱을 열어 보세요' : '측정 시작') + '</button>';
+  if (S.devMeasure === 'done') {
+    var a = DEV_APPS.filter(function (x) { return x[0] === S.devApp; })[0];
+    var ids = { line: ['chat_ui_message_text ×9', 'chat_ui_row_balloon ×9', 'chathistory_row_sender ×4'], discord: ['(no id) ×188', 'chat_list ×1', 'text_input ×1'],
+      x: ['tweet_text ×6', 'row ×12', '(no id) ×140'], wechat: ['(no id) ×201', 'bkl ×8', 'b4m ×8'] }[S.devApp];
+    h += [['앱', a[2] + ' · ' + dictNow()], ['화면 읽기', '18 ms · 노드 214개 · 깊이 23'], ['일본어 글자', '노드 12개 · 고른 문장 9개'], ['자주 나온 view id', ids.join(' · ')]].map(function (x) {
+      return '<div class="setrow"><div>' + x[0] + '<small>' + esc(x[1]) + '</small></div></div>';
+    }).join('') + '<div class="setrow"><div>결과<small>위 숫자와 화면 구조(글자 일부 포함)</small></div><div class="exact"><button class="btn" type="button" id="dev-m-copy">복사</button><button class="btn" type="button" id="dev-m-save">파일로 저장</button></div></div>';
+  }
+  h += '</div><p class="foot">「측정 시작」을 누른 뒤 고른 앱에서 읽을 화면(채팅, 게시물)을 잠깐 보여 주고 돌아오면, 접근성 서비스가 그 화면을 한 번 읽는 데 걸린 시간과 구조를 보여 줍니다. 결과에는 그 화면의 글자 일부가 들어 있어서 보내기 전에 한 번 읽어 보세요. 휴대폰 밖으로는 직접 복사하거나 저장할 때만 나갑니다. 새 앱(WeChat 등)의 읽는 규칙을 맞출 때 씁니다</p>';
+  return h;
+}
+function otherAppsHtml() {
+  var rows = [['discord', 'Discord에서도 오버레이 패널 쓰기', 'Discord 채팅의 일본어 문장을 패널에 모아 단어장을 만듭니다'],
+    ['x', 'X에서도 오버레이 패널 쓰기', 'X의 게시물과 DM의 일본어 문장을 패널에 모읍니다 (시험 단계)'],
+    ['wechat', 'WeChat에서도 오버레이 패널 쓰기', 'WeChat 채팅의 일본어 문장을 패널에 모읍니다 (시험 단계)']];
+  return '<div class="sechead">다른 채팅 앱</div><div class="set">' + rows.map(function (r) {
+    return '<div class="setrow"><div>' + r[1] + '<small>' + r[2] + '</small></div><button class="switch" type="button" role="checkbox" data-appsw="' + r[0] + '" aria-checked="' + !!S.apps[r[0]] + '" aria-label="' + r[1] + '"></button></div>';
+  }).join('') + '</div><p class="foot">말풍선 아래 후리가나는 LINE에서만 나오고, 다른 앱에서는 읽은 문장과 단어를 패널에 보여 줍니다. 켠 앱의 화면만 읽습니다. 읽는 앱이 늘어나므로 켜기 전에 「개인정보와 접근성」의 안내를 확인하세요</p>';
+}
 function aboutPageHtml() {
   function row(t, d) { return '<div class="setrow"><div>' + t + '<small>' + d + '</small></div></div>'; }
-  return '<div class="sechead">yomerune</div><div class="set">' + row('만든 사람', 'zustuser · zustuser@proton.me') + row('버전', '0.18.5') +
+  return '<div class="sechead">yomerune</div><div class="set">' + row('만든 사람', 'zustuser · zustuser@proton.me') +
+    '<div class="setrow" id="about-ver" title="길게 누르면 개발자 페이지"><div>버전<small>0.18.5</small></div></div>' +
     row('라이선스', '앱의 코드는 Apache License 2.0, 사전 데이터는 CC BY-SA 4.0입니다') + '</div>' +
-    '<p class="foot">LINE · LY Corporation · Discord · X와 무관한 비공식 개인용 도구입니다.</p>' +
+    '<p class="foot">LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 개인용 도구입니다.</p>' +
     '<div class="sechead">사용한 자료</div><div class="set"><div class="setbul"><ul>' + ABOUT_CREDITS.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></div>' +
     '<p class="foot">제3자 고지문의 전문(영어)은 앱의 이 화면 아래쪽에 이어서 나옵니다.</p>';
 }
@@ -3117,7 +3468,7 @@ function privacyPageHtml() {
     '<p class="foot">동의를 철회하면 접근성 서비스는 아무 글자도 읽지 않고 후리가나도 뜨지 않습니다. 완전히 끄려면 안드로이드 설정의 접근성에서 yomerune을 끄세요. 이 앱의 권한과 하지 않는 것은 「안내 다시 보기」에서 볼 수 있습니다.</p>' +
     '<div class="sechead">개인정보처리방침</div><div class="set">' + row('개인정보처리방침', 'https://zustuser.github.io/yomerune-privacy/', '<div class="exact"><button class="btn" type="button" id="pv-policy">열기</button></div>') + '</div>' +
     '<div class="sechead">고급 보호 모드 (Android 17)</div><div class="set">' + row('지금 상태', '', '<span class="' + (S.adv ? 'off' : 'ok') + '">' + (S.adv ? '켜짐 (예시)' : '꺼짐 (예시)') + '</span>') + '</div><p class="foot">고급 보호 모드가 켜져 있으면 안드로이드가 접근성 서비스를 막아 후리가나를 표시할 수 없습니다. 이 앱의 문제가 아니라 안드로이드의 제한입니다.</p>' +
-    '<div class="sechead">비공식 앱</div><p class="foot">LINE · LY Corporation · Discord · X와 무관한 비공식 도구입니다. 대상 앱을 바꾸거나 조작하지 않고, 별도의 창으로 그 위에 덧그립니다.</p>';
+    '<div class="sechead">비공식 앱</div><p class="foot">LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 도구입니다. 대상 앱을 바꾸거나 조작하지 않고, 별도의 창으로 그 위에 덧그립니다.</p>';
 }
 $('#sbody').addEventListener('click', function (e) {
   if (S.sp !== 'privacy') return;
@@ -3131,10 +3482,44 @@ $('#sbody').addEventListener('click', function (e) {
 
 /* ---------- 다른 언어 사전 (docs/JMDICT_LANGS_PLAN.md): the meanings of JMdict in another language; the app cannot go online, so the zip is downloaded in the browser ---------- */
 function dictSave() { lsSet('yome.dict', DICT); }
-function dictName(c) { var l = DICT_ALL.filter(function (x) { return x[0] === c; })[0]; return l ? l[1] : c; }
+function dictName(c) { if (c === 'eng') return 'English'; var l = DICT_ALL.filter(function (x) { return x[0] === c; })[0]; return l ? l[1] : c; }
+/* what the catalog (catalog.json of zustuser/yomerune-dicts) says is the newest file of each dictionary: its version and the day the file was put on GitHub.
+   English is the dictionary that comes with the app; the demo has a newer one for it and for German, so the update rows can be seen */
+var DICT_FRESH = '3.6.2+20261123204455';
+function dictLatest(code) {
+  if (code === 'eng') return { ver: DICT_FRESH, up: '2026-11-23', mb: 11.9 };
+  if (code === 'ger') return { ver: DICT_FRESH, up: '2026-11-23', mb: 7.1 };
+  var s = DICT_SRC.filter(function (x) { return x[0] === code; })[0];
+  if (!s) return { ver: '3.6.2+20261116213322', up: '2026-11-16' };
+  return { ver: { kor: 'v2026.11.10.1451', chi: 'v2026.08.11-zh.4' }[code] || 'wty-2026.10.22', up: s[7] };
+}
+/* what is installed: the version and upload date of the file it came from, and the day it was got (English: the one in the app, so no day) */
+function dictRec(code) {
+  var r = DICT.rec[code];
+  if (r) return r;
+  if (code === 'eng') return { ver: '3.6.2+20261102210542', up: '2026-11-02', got: '' };
+  var L = dictLatest(code);
+  return code === 'ger' ? { ver: '3.6.2+20261116213322', up: '2026-11-16', got: '2026-11-09' } : { ver: L.ver, up: L.up, got: '2026-11-09' };
+}
+function dictNewer(code) { var c = DICT.chk[code]; return !!c && c.ver !== dictRec(code).ver; }
+function dictOutdated() { return ['eng'].concat(Object.keys(DICT.have).filter(function (c) { return DICT.have[c]; })).filter(dictNewer); }
+function dictVerHtml(code) { var r = dictRec(code); return '<span>버전 ' + r.ver + '</span> · <span>올린 날짜 ' + r.up + '</span>'; }
+function dictLatestHtml(code) { var r = dictLatest(code); return '<span>버전 ' + r.ver + '</span> · <span>올린 날짜 ' + r.up + '</span>'; }
+/* the packs a meaning search reads besides the English meaning every saved word keeps */
+function dictSearchLangs() {
+  if (DICT.search === 'eng') return [];
+  if (DICT.search === 'active') return DICT.active === 'eng' ? [] : [DICT.active];
+  return Object.keys(DICT.have).filter(function (c) { return DICT.have[c]; });
+}
+function packHit(base, q) {   // the language whose meaning of this word has the text (the pack in use first); null when none
+  var m = DICT_MEAN[base]; if (!m) return null;
+  var langs = dictSearchLangs().sort(function (a, b) { return (b === DICT.active) - (a === DICT.active); });
+  for (var i = 0; i < langs.length; i++) { var x = m[langs[i]]; if (x && x.toLowerCase().indexOf(q) > -1) return langs[i]; }
+  return null;
+}
 /* the line under an installed pack: what is in it, and for an unofficial one its project, what it is and its license (one span each, so each part is translated) */
 function dictInfo(l) {
-  var base = '<span>뜻 ' + l[3].toLocaleString('ko-KR') + '개 · 사전 날짜 ' + (l[4] ? l[7] : '2026-11-09') + '</span>';
+  var base = '<span>뜻 ' + l[3].toLocaleString('ko-KR') + '개</span> · ' + dictVerHtml(l[0]) + ' · <span>받은 날짜 ' + dictRec(l[0]).got + '</span>';
   if (!l[4]) return base;
   return '<span>' + l[4] + '</span> · ' + base + ' · <span>' + (l[6] ? 'AI 번역' : '비공식') + '</span> · <span>' + l[5] + '</span>';
 }
@@ -3153,41 +3538,87 @@ var DICT_FORMAT = [
   '가져오지 않는 파일: words가 없는 파일(한자 사전 등), 영어 풀이뿐인 파일, 깨졌거나 중간에 끝난 JSON입니다. 이유를 보여 주고, 이미 깔린 사전은 그대로입니다.',
   '앱 안의 저장 모양: 언어마다 작은 데이터베이스 파일 하나(항목 번호 → 풀이)로 바꿔 저장하고, 원본 zip은 보관하지 않습니다.'
 ];
+/* 뜻 검색: which dictionaries a meaning search in the word list reads */
+/* the English dictionary of the app as the first row of 사전 받기 (it cannot be deleted; its details are opened like those of the others) */
+function dictBaseRowHtml() {
+  return '<div class="setrow" data-dlopen="eng" role="button" aria-expanded="' + (S.dlOpen === 'eng') + '"><div><b>English (JMdict)</b><small><span>앱에 들어 있는 기본 사전</span> · ' + dictVerHtml('eng') + '</small></div>' +
+    '<div class="exact">' + (dictNewer('eng') ? '<span class="newbadge">새 버전</span>' : '') + '<span class="v">' + (S.dlOpen === 'eng' ? '▴' : '▾') + '</span></div></div>' + (S.dlOpen === 'eng' ? dictDetailHtml('eng') : '');
+}
+/* the details of an installed dictionary: what is installed, what its own check found, the update, and the check itself */
+function dictDetailHtml(code) {
+  var r = dictRec(code), c = DICT.chk[code], L = dictLatest(code), busy = S.dlChecking === code;
+  var h = '<div class="dldetail"><div class="dlline"><span>지금 버전 ' + r.ver + '</span></div>' +
+    '<div class="dlline"><span>올린 날짜 ' + r.up + '</span> · ' + (r.got ? '<span>받은 날짜 ' + r.got + '</span>' : '<span>앱에 들어 있음</span>') + '</div>';
+  if (c && c.ver !== r.ver) {
+    h += '<div class="dlnew"><b>새 버전이 있습니다</b><div class="dlline"><span>버전 ' + c.ver + '</span> · <span>올린 날짜 ' + c.up + '</span>' + (L.mb ? ' · <span>약 ' + L.mb.toFixed(1) + ' MB</span>' : '') + '</div>' +
+      '<button class="btn primary" type="button" data-dlupd="' + code + '"' + (S.dictBusy ? ' disabled' : '') + '>' + (S.dictBusy || '업데이트') + '</button></div>';
+  } else if (c) h += '<div class="dlline ok"><span>최신 버전입니다</span> · <span>확인 ' + c.at + '</span></div>';
+  return h + '<button class="btn" type="button" data-dlcheck="' + code + '"' + (busy || S.dictBusy ? ' disabled' : '') + '>' + (busy ? '확인 중…' : '새 버전 확인') + '</button></div>';
+}
+function dictSearchHtml() {
+  var opts = [['all', '설치한 모든 사전'], ['active', '뜻 표시 언어만'], ['eng', '영어만']];
+  return '<div class="sechead">뜻 검색</div><div class="set"><div class="setrow" style="display:block"><div>단어장에서 뜻으로 찾을 때<small>단어는 영어 뜻으로 저장되지만, 받아 둔 사전의 뜻으로도 찾을 수 있습니다. 다른 언어로 찾은 단어에는 그 언어 이름이 붙습니다</small></div>' +
+    '<div class="chips seg">' + opts.map(function (o) { return '<button type="button" data-dlsearch="' + o[0] + '" aria-pressed="' + (DICT.search === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>' +
+    '<p class="foot">예: 한국어 사전을 받았다면 단어장에서 「계획」을 검색해 「予定」을 찾습니다. 영어 뜻은 어느 쪽을 골라도 늘 함께 찾습니다</p>';
+}
+/* 사전 업데이트: the dictionaries that have a newer file, a check, and what the app does when it finds one */
+function dictUpdateHtml() {
+  var out = dictOutdated();
+  var h = '<div class="sechead">사전 업데이트</div><div class="set">';
+  if (!out.length) h += '<div class="setrow"><div>모든 사전이 최신 버전입니다<small>영어 기본 사전(JMdict)도 포함입니다</small></div></div>';
+  out.forEach(function (c) {
+    var L = dictLatest(c), mb = L.mb ? '약 ' + L.mb.toFixed(1) + ' MB' : '';
+    h += '<div class="setrow"><div><b>' + (c === 'eng' ? '영어 기본 사전 (JMdict)' : dictName(c)) + '</b><small>' + dictVerHtml(c) + '<br><span>→ 새 버전 ' + L.ver + '</span> · <span>올린 날짜 ' + L.up + '</span>' + (mb ? ' · <span>' + mb + '</span>' : '') + '</small></div>' +
+      '<div class="exact"><button class="btn" type="button" data-dlupd="' + c + '"' + (S.dictBusy ? ' disabled' : '') + '>업데이트</button></div></div>';
+  });
+  if (out.length > 1) h += '<button class="setrow action" type="button" id="dict-updall"' + (S.dictBusy ? ' disabled' : '') + '>새 버전 모두 받기 (' + out.length + '개)</button>';
+  h += '<button class="setrow action" type="button" id="dict-refresh"' + (S.dictBusy ? ' disabled' : '') + '>' + (S.dictBusy ? S.dictBusy : '새 버전 확인') + '</button></div>' +
+    '<p class="foot">' + (DICT.checked ? '마지막 확인: ' + DICT.checked : '아직 확인하지 않았습니다') + '</p>';
+  var autos = [['off', '끄기'], ['notify', '알려 주기'], ['auto', '자동으로 받기']];
+  h += '<div class="set"><div class="setrow" style="display:block"><div>자동 업데이트<small>새 사전 파일이 올라왔을 때</small></div><div class="chips seg">' +
+    autos.map(function (o) { return '<button type="button" data-dlauto="' + o[0] + '" aria-pressed="' + (DICT.auto === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
+  if (DICT.auto === 'auto') h += '<div class="setrow" style="display:block"><div>받는 네트워크<small>사전은 3~37 MB입니다</small></div><div class="chips seg">' +
+    [[true, 'Wi-Fi에서만'], [false, '모든 네트워크']].map(function (o) { return '<button type="button" data-dlwifi="' + o[0] + '" aria-pressed="' + (DICT.wifi === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
+  h += '</div><p class="foot">「끄기」는 직접 「새 버전 확인」을 누를 때만 확인합니다. 「알려 주기」는 앱을 열 때 하루 한 번 사전 목록만 확인하고, 새 버전이 있으면 이 화면과 설정에 표시합니다. 「자동으로 받기」는 새 버전 파일까지 받아 바꿔 넣고, 크기와 SHA-256이 목록과 같을 때만 바꿉니다. 영어 기본 사전도 같은 방식으로 최신 JMdict로 바뀝니다. 업데이트해도 저장한 단어와 복습 기록은 그대로입니다</p>';
+  return h;
+}
 function dictPageHtml() {
   var have = Object.keys(DICT.have), act = DICT.active;
   var h = '<div class="sechead">뜻 표시 언어</div><div class="set">' +
-    '<button type="button" class="setrow pick" data-dlpick="eng" role="radio" aria-checked="' + (act === 'eng') + '"><span class="dot"></span><div><b>English</b><small>앱에 들어 있는 기본 사전</small></div></button>' +
+    '<button type="button" class="setrow pick" data-dlpick="eng" role="radio" aria-checked="' + (act === 'eng') + '"><span class="dot"></span><div><b>English</b><small><span>앱에 들어 있는 기본 사전</span> · ' + dictVerHtml('eng') + '</small></div>' + (dictNewer('eng') ? '<span class="newbadge">새 버전</span>' : '') + '</button>' +
     DICT_ALL.filter(function (l) { return DICT.have[l[0]]; }).map(function (l) {
-      return '<button type="button" class="setrow pick" data-dlpick="' + l[0] + '" role="radio" aria-checked="' + (act === l[0]) + '"><span class="dot"></span><div><b>' + l[1] + '</b><small>' + dictInfo(l) + '</small></div>' + (l[6] ? '<span class="aibadge">AI</span>' : '') + '</button>';
+      return '<button type="button" class="setrow pick" data-dlpick="' + l[0] + '" role="radio" aria-checked="' + (act === l[0]) + '"><span class="dot"></span><div><b>' + l[1] + '</b><small>' + dictInfo(l) + '</small></div>' + (l[6] ? '<span class="aibadge">AI</span>' : '') + (dictNewer(l[0]) ? '<span class="newbadge">새 버전</span>' : '') + '</button>';
     }).join('') + '</div>' +
     '<p class="foot">고른 언어의 뜻이 없는 단어는 영어 뜻으로 보입니다. 오버레이 패널, 단어장, 퀴즈에 적용됩니다. 단어를 저장할 때 적히는 뜻과 내보내기(CSV · Anki)는 늘 영어입니다</p>';
+  h += dictSearchHtml();
   // the preview: how three words read in the chosen language (the last one has no gloss in some languages)
   h += '<div class="sechead">미리보기<small>예시</small></div><div class="set">' + Object.keys(DICT_MEAN).map(function (w) {
     var m = DICT_MEAN[w][act], miss = act !== 'eng' && !m;
     return '<div class="setrow"><div><b>' + w + '</b><small>' + esc(m || DICT_MEAN[w].eng) + (miss ? ' · 영어 (이 언어에 뜻이 없음)' : '') + '</small></div></div>';
   }).join('') + '</div>';
-  h += '<div class="sechead">사전 받기</div><div class="set">' + DICT_LANGS.map(function (l) {
-    var inst = DICT.have[l[0]], info = inst ? '뜻 ' + l[3].toLocaleString('ko-KR') + '개 · 사전 날짜 2026-11-09' : '약 ' + l[2].toFixed(1) + ' MB';
+  h += '<div class="sechead">사전 받기</div><div class="set">' + dictBaseRowHtml() + DICT_LANGS.map(function (l) {
+    var inst = DICT.have[l[0]], info = inst ? dictInfo(l) : '<span>약 ' + l[2].toFixed(1) + ' MB</span> · ' + dictLatestHtml(l[0]);
     var chip = S.dlAsk === l[0] ? '<button class="btn danger" type="button" data-dldel="' + l[0] + '">정말 삭제</button>'
-      : inst ? '<button class="btn danger" type="button" data-dlask="' + l[0] + '">삭제</button>' : '<button class="btn" type="button" data-dlget="' + l[0] + '">받기</button>';
-    var row = '<div class="setrow"><div><b>' + l[1] + '</b><small>' + info + '</small></div><div class="exact">' + chip + '</div></div>';
+      : inst ? '<button class="btn danger" type="button" data-dlask=""' + l[0] + '">삭제</button>' : '<button class="btn" type="button" data-dlget="' + l[0] + '">받기</button>';
+    var row = '<div class="setrow"' + (inst ? ' data-dlopen="' + l[0] + '" role="button" aria-expanded="' + (S.dlOpen === l[0]) + '"' : '') + '><div><b>' + l[1] + '</b><small>' + info + '</small></div><div class="exact">' + (dictNewer(l[0]) ? '<span class="newbadge">새 버전</span>' : '') + chip + '</div></div>';
     // an installed dictionary is deleted by swiping its row to the left, like a word in the word list
-    return inst ? '<div class="tyswipe dswipe"><div class="tyback l"><span class="tylab"><span class="ic">✕</span><span>삭제</span></span></div><div class="dcard" data-dl="' + l[0] + '">' + row + '</div></div>' : row;
-  }).join('') + '</div>';
+    return inst ? '<div class="tyswipe dswipe"><div class="tyback l"><span class="tylab"><span class="ic">✕</span><span>삭제</span></span></div><div class="dcard" data-dl="' + l[0] + '">' + row + '</div></div>' + (S.dlOpen === l[0] ? dictDetailHtml(l[0]) : '') : row;
+  }).join('') + '</div>' +
+    '<p class="foot">받은 사전을 누르면 버전과 날짜가 펼쳐지고, 「새 버전 확인」을 누르면 그 사전에 새 버전이 올라왔는지 확인합니다</p>';
   h += '<div class="sechead">비공식 사전</div><div class="set">' + DICT_SRC.map(function (l) {
-    var inst = DICT.have[l[0]], info = inst ? dictInfo(l) : '<span>' + l[4] + '</span> · ' + (l[6] ? '<span>AI 번역</span> · ' : '') + '<span>' + l[5] + '</span> · <span>약 ' + l[2].toFixed(1) + ' MB</span>';
+    var inst = DICT.have[l[0]], info = inst ? dictInfo(l) : '<span>' + l[4] + '</span> · ' + (l[6] ? '<span>AI 번역</span> · ' : '') + '<span>' + l[5] + '</span> · <span>약 ' + l[2].toFixed(1) + ' MB</span> · ' + dictLatestHtml(l[0]);
     var chip = S.dlAsk === l[0] ? '<button class="btn danger" type="button" data-dldel="' + l[0] + '">정말 삭제</button>'
-      : inst ? '<button class="btn danger" type="button" data-dlask="' + l[0] + '">삭제</button>' : '<button class="btn" type="button" data-dlsrc="' + l[0] + '">받기</button>';
-    var row = '<div class="setrow"><div><b>' + l[1] + '</b><small>' + info + '</small></div><div class="exact">' + (l[6] ? '<span class="aibadge">AI</span>' : '') + chip + '</div></div>';
-    return inst ? '<div class="tyswipe dswipe"><div class="tyback l"><span class="tylab"><span class="ic">✕</span><span>삭제</span></span></div><div class="dcard" data-dl="' + l[0] + '">' + row + '</div></div>' : row;
+      : inst ? '<button class="btn danger" type="button" data-dlask=""' + l[0] + '">삭제</button>' : '<button class="btn" type="button" data-dlsrc="' + l[0] + '">받기</button>';
+    var row = '<div class="setrow"' + (inst ? ' data-dlopen="' + l[0] + '" role="button" aria-expanded="' + (S.dlOpen === l[0]) + '"' : '') + '><div><b>' + l[1] + '</b><small>' + info + '</small></div><div class="exact">' + (dictNewer(l[0]) ? '<span class="newbadge">새 버전</span>' : '') + (l[6] ? '<span class="aibadge">AI</span>' : '') + chip + '</div></div>';
+    return inst ? '<div class="tyswipe dswipe"><div class="tyback l"><span class="tylab"><span class="ic">✕</span><span>삭제</span></span></div><div class="dcard" data-dl="' + l[0] + '">' + row + '</div></div>' + (S.dlOpen === l[0] ? dictDetailHtml(l[0]) : '') : row;
   }).join('') + '</div>' +
     '<p class="foot">커뮤니티가 JMdict로 만든 사전입니다. 공식 사전이 아니라서 내용을 보증하지 않습니다. AI가 번역한 사전은 목록에 「AI」 표시가 붙습니다. 같은 언어의 공식 사전이 있으면 새로 가져온 사전으로 바뀝니다</p>';
-  h += '<div class="set"><button class="setrow action" type="button" id="dict-refresh"' + (S.dictBusy ? ' disabled' : '') + '>목록 새로고침</button>' +
+  h += '<div class="set">' +
     '<button class="setrow action" type="button" id="dict-import"' + (S.dictBusy ? ' disabled' : '') + '>' + (S.dictBusy ? S.dictBusy : 'zip 파일에서 가져오기') + '</button></div>' +
     (S.dictPick ? '<div class="sechead">고를 파일 (프로토타입 예시)</div><div class="set">' + DICT_FILES.map(function (f, i) {
       return '<button type="button" class="setrow link" data-dlfile="' + i + '"><div>' + f[0] + '<small>' + f[1] + '</small></div><span class="v">›</span></button>';
     }).join('') + '</div>' : '') +
-    '<p class="foot">「받기」를 누르면 GitHub에서 그 사전 파일을 받고, 크기와 SHA-256이 목록과 같을 때만 가져옵니다. 인터넷은 「받기」와 「목록 새로고침」을 눌렀을 때만 쓰고, 연결하는 곳은 GitHub뿐이며, 채팅이나 화면에서 읽은 글자는 보내지 않습니다. 「목록 새로고침」은 사전 목록(zustuser/yomerune-dicts)을 새로 받습니다. 직접 받은 파일은 「zip 파일에서 가져오기」로 가져오고, jmdict-all 파일을 가져오면 모든 언어가 한 번에 들어옵니다. 공식 사전은 JMdict(EDRDG, CC BY-SA 4.0)입니다</p>' +
+    '<p class="foot">「받기」를 누르면 GitHub에서 그 사전 파일을 받고, 크기와 SHA-256이 목록과 같을 때만 가져옵니다. 인터넷은 「받기」·「업데이트」·「새 버전 확인」을 눌렀을 때만 쓰고, 연결하는 곳은 GitHub뿐이며, 채팅이나 화면에서 읽은 글자는 보내지 않습니다. 「새 버전 확인」은 사전 목록(zustuser/yomerune-dicts)을 새로 받습니다. 직접 받은 파일은 「zip 파일에서 가져오기」로 가져오고, jmdict-all 파일을 가져오면 모든 언어가 한 번에 들어옵니다. 공식 사전은 JMdict(EDRDG, CC BY-SA 4.0)입니다</p>' +
     '<p class="foot" style="opacity:.7">프로토타입: 받기와 가져오기는 동작을 흉내 냅니다 (실제로는 GitHub에서 받고 SHA-256을 확인합니다. 파일 목록은 예시입니다. 개수는 예시이고, 한국어·중국어 사전의 항목 수와 미리보기의 뜻은 실제 파일을 가져와 확인한 값입니다)</p>';
   function bul(items) { return '<div class="setbul"><ul>' + items.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>'; }
   h += '<div class="sechead">적용 기준</div><div class="set">' + bul(DICT_RULES) + '</div>';
@@ -3210,16 +3641,31 @@ var DICT_FILES = [
   ['jitendex-yomitan-zh-full-review-dedup-20260927.zip', 'Yomitan · Jitendex 日中辞典 (중국어, AI 번역)']
 ];
 function dictDelete(code) {
-  delete DICT.have[code]; S.dlAsk = null;
+  delete DICT.have[code]; delete DICT.rec[code]; delete DICT.chk[code]; S.dlAsk = null; if (S.dlOpen === code) S.dlOpen = null;
   if (DICT.active === code) DICT.active = 'eng';   // the language that was in use is gone: English again
   dictSave(); renderSettings(); toast(dictName(code) + ' 사전을 삭제했습니다');
 }
+function dictStamp(code) { var L = dictLatest(code); DICT.rec[code] = { ver: L.ver, up: L.up, got: code === 'eng' ? '' : DICT_TODAY }; }
+/* 「업데이트」: the newer file of each dictionary in the list replaces the one in use; the saved words stay as they are */
+function dictUpdateFake(codes) {
+  var p = 0; S.dictBusy = '받는 중… 0%'; renderSettings();
+  var iv = setInterval(function () {
+    p += 25;
+    if (p >= 100) {
+      clearInterval(iv); S.dictBusy = ''; codes.forEach(dictStamp); dictSave(); renderSettings();
+      toast(codes.length === 1 ? dictName(codes[0]) + ' 사전을 업데이트했습니다 (' + dictRec(codes[0]).ver + ')' : '사전 ' + codes.length + '개를 업데이트했습니다: ' + codes.map(dictName).join(', '));
+      return;
+    }
+    S.dictBusy = '받는 중… ' + p + '%'; renderSettings();
+  }, 350);
+}
+function dictNow() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return DICT_TODAY + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
 /* 「받기」: the prototype fakes the download (a percent), then the dictionary is there */
 function dictFake(code) {
   var p = 0; S.dictBusy = '받는 중… 0%'; renderSettings();
   var iv = setInterval(function () {
     p += 25;
-    if (p >= 100) { clearInterval(iv); S.dictBusy = ''; DICT.have[code] = true; dictSave(); renderSettings(); toast('사전 1개를 가져왔습니다: ' + dictName(code)); return; }
+    if (p >= 100) { clearInterval(iv); S.dictBusy = ''; DICT.have[code] = true; dictStamp(code); dictSave(); renderSettings(); toast('사전 1개를 가져왔습니다: ' + dictName(code)); return; }
     S.dictBusy = '받는 중… ' + p + '%'; renderSettings();
   }, 350);
 }
@@ -3229,7 +3675,31 @@ function dictClick(e) {
   if (pk) { DICT.active = pk.dataset.dlpick; dictSave(); renderSettings(); return true; }
   var sr = e.target.closest('[data-dlsrc]'), fl = e.target.closest('[data-dlfile]');
   if (sr) { dictFake(sr.dataset.dlsrc); return true; }
-  if (e.target.id === 'dict-refresh') { toast('사전 목록을 새로 받았습니다 (10개 · 2026-11-17)'); return true; }
+  if (e.target.id === 'dict-refresh') {
+    DICT.checked = dictNow(); dictSave(); renderSettings();
+    var n = dictOutdated().length;
+    toast(n ? '새 버전이 있는 사전 ' + n + '개를 찾았습니다' : '모든 사전이 최신 버전입니다');
+    return true;
+  }
+  var ck = e.target.closest('[data-dlcheck]');
+  if (ck) {
+    var cc = ck.dataset.dlcheck; S.dlChecking = cc; renderSettings();
+    setTimeout(function () {   // the app reads the catalog of zustuser/yomerune-dicts and compares this dictionary's version with it
+      var L = dictLatest(cc); DICT.chk[cc] = { ver: L.ver, up: L.up, at: dictNow() }; S.dlChecking = null; dictSave(); renderSettings();
+      toast(dictNewer(cc) ? dictName(cc) + ': 새 버전이 있습니다 (' + L.ver + ')' : dictName(cc) + ': 최신 버전입니다');
+    }, 700);
+    return true;
+  }
+  var up = e.target.closest('[data-dlupd]'), au = e.target.closest('[data-dlauto]'), wf = e.target.closest('[data-dlwifi]'), sc = e.target.closest('[data-dlsearch]');
+  if (up) { dictUpdateFake([up.dataset.dlupd]); return true; }
+  if (e.target.id === 'dict-updall') { dictUpdateFake(dictOutdated()); return true; }
+  if (au) {
+    DICT.auto = au.dataset.dlauto; dictSave(); renderSettings();
+    if (DICT.auto === 'auto' && dictOutdated().length) dictUpdateFake(dictOutdated());   // chosen: what is newer is got now
+    return true;
+  }
+  if (wf) { DICT.wifi = wf.dataset.dlwifi === 'true'; dictSave(); renderSettings(); return true; }
+  if (sc) { DICT.search = sc.dataset.dlsearch; dictSave(); renderSettings(); return true; }
   if (false) { toast('브라우저에서 프로젝트 페이지가 열립니다. 릴리스의 zip 파일(' + (sr.dataset.dlsrc === 'kor' ? 'jmdict-ko.zip' : 'jitendex-yomitan-zh-full-review-dedup-….zip') + ')을 받은 뒤 「zip 파일에서 가져오기」로 가져오세요'); return true; }
   if (fl) {
     var i = +fl.dataset.dlfile; S.dictPick = false;
@@ -3239,7 +3709,7 @@ function dictClick(e) {
       var code = i === 1 ? 'kor' : 'chi', total = i === 1 ? 219040 : 211082, n1 = 0; S.dictBusy = '사전을 만드는 중… 항목 0개'; renderSettings();
       var iv1 = setInterval(function () {
         n1 += 73000; S.dictBusy = '사전을 만드는 중… 항목 ' + Math.min(n1, total).toLocaleString('ko-KR') + '개'; renderSettings();
-        if (n1 >= total) { clearInterval(iv1); S.dictBusy = ''; DICT.have[code] = true; dictSave(); renderSettings(); toast('사전 1개를 가져왔습니다: ' + dictName(code)); }
+        if (n1 >= total) { clearInterval(iv1); S.dictBusy = ''; DICT.have[code] = true; dictStamp(code); dictSave(); renderSettings(); toast('사전 1개를 가져왔습니다: ' + dictName(code)); }
       }, 280);
       return true;
     }
@@ -3247,6 +3717,8 @@ function dictClick(e) {
   if (gt) { dictFake(gt.dataset.dlget); return true; }
   if (ak) { S.dlAsk = ak.dataset.dlask; renderSettings(); return true; }
   if (dl) { dictDelete(dl.dataset.dldel); return true; }
+  var op = e.target.closest('[data-dlopen]');
+  if (op && !e.target.closest('button')) { S.dlOpen = S.dlOpen === op.dataset.dlopen ? null : op.dataset.dlopen; renderSettings(); return true; }
   if (e.target.id === 'dict-import') {
     if (!S.dictPick) { S.dictPick = true; renderSettings(); return true; }
     S.dictPick = false;
@@ -3256,7 +3728,7 @@ function dictClick(e) {
       if (n >= 126000) {
         clearInterval(iv); S.dictBusy = '';
         var added = DICT_LANGS.filter(function (l) { return !DICT.have[l[0]]; });
-        added.forEach(function (l) { DICT.have[l[0]] = true; });
+        added.forEach(function (l) { DICT.have[l[0]] = true; dictStamp(l[0]); });
         dictSave(); renderSettings(); toast('사전 ' + added.length + '개를 가져왔습니다: ' + added.map(function (l) { return l[1]; }).join(', '));
       }
     }, 280);
@@ -3265,6 +3737,42 @@ function dictClick(e) {
   return false;
 }
 $('#sbody').addEventListener('click', function (e) { if (dictClick(e)) e.stopImmediatePropagation(); }, true);
+/* the version row: held for 0.6 seconds it opens the developer page (a tap does nothing, as in the app) */
+var devHold = null;
+$('#sbody').addEventListener('pointerdown', function (e) {
+  if (S.sp !== 'about' || !e.target.closest('#about-ver')) return;
+  devHold = setTimeout(function () { devHold = null; S.sp = 'dev'; renderSettings(); toast('개발자 페이지'); }, 600);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { $('#sbody').addEventListener(ev, function () { if (devHold) { clearTimeout(devHold); devHold = null; } }); });
+$('#sbody').addEventListener('click', function (e) {
+  var at = e.target.closest('[data-autot]'), ap0 = e.target.closest('[data-autop]');
+  if (S.sp === 'main' && (at || ap0 || /^auto-(btn|mean|mine)$/.test(e.target.id))) {
+    var g = S.autoCfg;
+    if (at) g.target = at.dataset.autot;
+    else if (ap0) g.pos[ap0.dataset.autop] = !g.pos[ap0.dataset.autop];
+    else if (e.target.id === 'auto-btn') { g.btn = !g.btn; if (!g.btn && S.autoOn) setAutoState(false); }
+    else if (e.target.id === 'auto-mean') g.needMeaning = !g.needMeaning;
+    else g.skipMine = !g.skipMine;
+    autoCfgSave(); renderSettings(); renderPanel(); e.stopImmediatePropagation(); return;
+  }
+  var sw = e.target.closest('[data-appsw]');
+  if (sw && S.sp === 'main') { var k = sw.dataset.appsw; S.apps[k] = !S.apps[k]; lsSet('yome.apps', S.apps); renderSettings(); e.stopImmediatePropagation(); return; }
+  if (S.sp !== 'dev') return;
+  var ap = e.target.closest('[data-devapp]');
+  if (ap) { S.devApp = ap.dataset.devapp; S.devMeasure = null; renderSettings(); e.stopImmediatePropagation(); return; }
+  if (e.target.id === 'dev-db') { S.devDb = 'run'; renderSettings(); setTimeout(function () { S.devDb = 'done'; renderSettings(); }, 700); }
+  else if (e.target.id === 'dev-time') { S.devTime = 'run'; renderSettings(); setTimeout(function () { S.devTime = 'done'; renderSettings(); }, 900); }
+  else if (e.target.id === 'dev-measure') {
+    S.devMeasure = 'wait'; renderSettings();
+    var name = DEV_APPS.filter(function (x) { return x[0] === S.devApp; })[0][1];
+    toast(name + '을(를) 열어 읽을 화면을 잠깐 보여 준 뒤 돌아오세요');
+    setTimeout(function () { S.devMeasure = 'done'; renderSettings(); }, 1400);
+  }
+  else if (e.target.id === 'dev-db-copy' || e.target.id === 'dev-m-copy') toast('복사했습니다');
+  else if (e.target.id === 'dev-m-save') toast('저장했습니다: yomerune-measure-' + S.devApp + '.txt');
+  else return;
+  e.stopImmediatePropagation();
+}, true);
 
 /* ---------- 백업 · 복원 (docs/PLAN.md 4.19, docs/FSRS_PLAN.md 5): one zip file; the restore dialog says which version the file is ---------- */
 var BK_SAMPLES = {
@@ -3332,7 +3840,7 @@ $('#nav-back').addEventListener('click', function () {
 function go(name) {
   if (name !== 'add' && ADD.locked) ADD = { text: '', done: '', locked: false };   // a locked sentence is left behind with the page
   S.screen = name;
-  ['chat', 'home', 'words', 'typing', 'settings', 'quiz', 'stats', 'parts', 'consent', 'add'].forEach(function (n) { $('#s-' + n).classList.toggle('on', n === name); });
+  ['chat', 'home', 'words', 'typing', 'settings', 'quiz', 'stats', 'parts', 'consent', 'add', 'kana', 'kdeck', 'kquiz'].forEach(function (n) { $('#s-' + n).classList.toggle('on', n === name); });
   document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.go === name)); });
   if (name !== 'chat') { if (S.open) togglePanel(false); fab.hidden = true; } else { fab.hidden = false; layoutLabels(); }
   if (name === 'home') renderHome();
@@ -3343,6 +3851,9 @@ function go(name) {
   if (name === 'stats') renderStats();
   if (name === 'parts') renderParts();
   if (name === 'quiz') startQuiz(0);
+  if (name === 'kana') renderKanaHome();
+  if (name === 'kdeck') renderKDeck();
+  if (name === 'kquiz') startKQuiz();
   if (name === 'settings') { S.sp = 'main'; renderSettings(); }
 }
 document.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (!g) return; if (g.dataset.settab) S.setTab = g.dataset.settab; go(g.dataset.go); });
@@ -3358,9 +3869,176 @@ function renderHome() {
   h += stWidgetHtml(S.stat.range);
   h += '<button class="hcard" type="button" data-go="words"><span class="hic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span class="htx"><b>단어장' + (vp == null ? '' : '<span class="hbadge' + (vp ? ' on' : '') + '">오늘 ' + vp + '%</span>') + '</b><small>' + (n ? '저장한 단어 ' + n + '개 · 오늘 복습 ' + due + '장' : '저장한 단어가 없습니다') + '</small></span><span class="hgo">›</span></button>' +
     '<button class="hcard" type="button" data-go="typing"><span class="hic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9" stroke-linecap="round"/></svg></span><span class="htx"><b>타자연습<span class="hbadge' + (tyCountToday() ? ' on' : '') + '">오늘 ' + tyCountToday() + '문장</span></b><small>' + (pool ? '저장한 문장으로 연습 · 연습할 문장 ' + pool + '개' : '연습할 문장이 없습니다') + '</small></span><span class="hgo">›</span></button>' +
+    kanaHomeCard() +
     '<p class="hstate">' + (S.consent === 'declined' ? '접근성 서비스 사용에 동의하지 않음 · 단어장만 사용 중' : S.a11y ? '접근성 서비스 켜짐 (예시)' : '접근성 서비스 꺼짐 (예시)') + '</p>';
   $('#hbody').innerHTML = h;
 }
+
+/* ---------- 기초문자: hiragana and katakana (docs/KANA_PLAN.md) ----------
+   Two decks of their own, 히라가나 and 가타카나, 104 characters each (청음 46, 탁음·반탁음 25, 요음 33). They are scheduled by the same FSRS as the 단어장
+   (schedGrade) but kept apart from it (yome.kana): they do not count in the 단어장, its quiz or its limits. The 학습률 of a deck is the share of its
+   characters whose review interval has reached 14 days. */
+var KANA_SRC = [
+  // 'hiragana romaji', null = an empty place of the table; groups: 0 청음, 1 탁음·반탁음, 2 요음
+  [0, 'あ a', 'い i', 'う u', 'え e', 'お o'], [0, 'か ka', 'き ki', 'く ku', 'け ke', 'こ ko'],
+  [0, 'さ sa', 'し shi', 'す su', 'せ se', 'そ so'], [0, 'た ta', 'ち chi', 'つ tsu', 'て te', 'と to'],
+  [0, 'な na', 'に ni', 'ぬ nu', 'ね ne', 'の no'], [0, 'は ha', 'ひ hi', 'ふ fu', 'へ he', 'ほ ho'],
+  [0, 'ま ma', 'み mi', 'む mu', 'め me', 'も mo'], [0, 'や ya', null, 'ゆ yu', null, 'よ yo'],
+  [0, 'ら ra', 'り ri', 'る ru', 'れ re', 'ろ ro'], [0, 'わ wa', null, null, null, 'を wo'], [0, 'ん n', null, null, null, null],
+  [1, 'が ga', 'ぎ gi', 'ぐ gu', 'げ ge', 'ご go'], [1, 'ざ za', 'じ ji', 'ず zu', 'ぜ ze', 'ぞ zo'],
+  [1, 'だ da', 'ぢ ji', 'づ zu', 'で de', 'ど do'], [1, 'ば ba', 'び bi', 'ぶ bu', 'べ be', 'ぼ bo'],
+  [1, 'ぱ pa', 'ぴ pi', 'ぷ pu', 'ぺ pe', 'ぽ po'],
+  [2, 'きゃ kya', 'きゅ kyu', 'きょ kyo'], [2, 'しゃ sha', 'しゅ shu', 'しょ sho'], [2, 'ちゃ cha', 'ちゅ chu', 'ちょ cho'],
+  [2, 'にゃ nya', 'にゅ nyu', 'にょ nyo'], [2, 'ひゃ hya', 'ひゅ hyu', 'ひょ hyo'], [2, 'みゃ mya', 'みゅ myu', 'みょ myo'],
+  [2, 'りゃ rya', 'りゅ ryu', 'りょ ryo'], [2, 'ぎゃ gya', 'ぎゅ gyu', 'ぎょ gyo'], [2, 'じゃ ja', 'じゅ ju', 'じょ jo'],
+  [2, 'びゃ bya', 'びゅ byu', 'びょ byo'], [2, 'ぴゃ pya', 'ぴゅ pyu', 'ぴょ pyo']
+];
+var KANA_GROUPS = ['청음', '탁음 · 반탁음', '요음'];
+var KANA_NEW = 5;       // new characters a day (user decision 2026-12-12; the 단어장 limit does not apply)
+var KANA_MORE = 5;      // 「새 글자 더 하기」: this many more at a time once the day's new ones are used up
+var KANA_LONG = 14;     // an interval of this many days counts as learned for the 학습률
+function kataOf(t) { return t.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }); }
+var KANA = { hira: [], kata: [] }, KANA_ROWS = [];
+KANA_SRC.forEach(function (row) {
+  var cells = [];
+  row.slice(1).forEach(function (c) {
+    if (!c) { cells.push(null); return; }
+    var p = c.split(' '), id = KANA.hira.length;
+    KANA.hira.push({ id: id, ch: p[0], other: kataOf(p[0]), ro: p[1], g: row[0] });
+    KANA.kata.push({ id: id, ch: kataOf(p[0]), other: p[0], ro: p[1], g: row[0] });
+    cells.push(id);
+  });
+  KANA_ROWS.push({ g: row[0], cells: cells });
+});
+var KR = lsGet('yome.kana', null) || { hira: { rows: {}, log: [] }, kata: { rows: {}, log: [] } };
+var KS = { kind: lsGet('yome.kana.kind', 'hira') };
+function kSave() { lsSet('yome.kana', KR); }
+function kName(kind) { return kind === 'kata' ? '가타카나' : '히라가나'; }
+function kRow(kind, id) { var rows = KR[kind].rows, r = rows[id]; if (!r) { r = { box: 0, due: 0, reps: 0, lapses: 0, last: -1, stab: 0, diff: 0, fs: 0 }; rows[id] = r; } return r; }
+function kIval(r) { return r.fs === 2 && r.last >= 0 ? r.due - r.last : 0; }
+function kState(kind, id) {
+  var r = KR[kind].rows[id];
+  if (!r || !r.reps) return 'new';
+  if (r.fs !== 2) return 'learn';
+  return kIval(r) >= KANA_LONG ? 'long' : 'review';
+}
+function kRate(kind) {
+  var n = 0, all = KANA[kind].length;
+  KANA[kind].forEach(function (k) { if (kState(kind, k.id) === 'long') n++; });
+  return { n: n, all: all, pct: Math.round(n * 100 / all) };
+}
+/* today's cards: the reviews that are due, then the new characters the day still allows, in the order of the table */
+function kQueue(kind) {
+  var today = todayNo(), due = [], fresh = [], first = {}, newDone = 0;
+  KR[kind].log.forEach(function (l) { if (!(l.id in first) || l.day < first[l.id]) first[l.id] = l.day; });
+  Object.keys(first).forEach(function (k) { if (first[k] === today) newDone++; });
+  KANA[kind].forEach(function (k) { var r = KR[kind].rows[k.id]; if (!r || !r.reps) fresh.push(k.id); else if (r.due <= today) due.push(k.id); });
+  due.sort(function (a, b) { return (KR[kind].rows[a].due - KR[kind].rows[b].due) || (a - b); });
+  return due.concat(fresh.slice(0, Math.max(0, KANA_NEW - newDone)));
+}
+function kMore(kind) { return KANA[kind].filter(function (k) { var r = KR[kind].rows[k.id]; return !r || !r.reps; }).slice(0, KANA_MORE).map(function (k) { return k.id; }); }
+function kCounts(kind) {
+  var q = kQueue(kind), today = todayNo(), rev = 0;
+  q.forEach(function (id) { var r = KR[kind].rows[id]; if (r && r.reps && r.due <= today) rev++; });
+  return { all: q.length, rev: rev, fresh: q.length - rev };
+}
+function kanaHomeCard() {
+  var h = kRate('hira'), k = kRate('kata');   // no 「오늘 N장」 badge on this card (user decision 2026-12-14): the two rates are enough
+  return '<button class="hcard" type="button" data-go="kana"><span class="hic kana">あ</span><span class="htx"><b>기초문자</b>' +
+    '<small>히라가나 ' + h.pct + '% · 가타카나 ' + k.pct + '%</small></span><span class="hgo">›</span></button>';
+}
+function renderKanaHome() {
+  var h = '';
+  ['hira', 'kata'].forEach(function (kind) {
+    var r = kRate(kind), c = kCounts(kind);
+    h += '<button class="hcard" type="button" data-go="kdeck" data-kkind="' + kind + '"><span class="hic kana">' + (kind === 'kata' ? 'ア' : 'あ') + '</span><span class="htx"><b>' + kName(kind) +
+      '<span class="hbadge' + (r.pct ? ' on' : '') + '">학습률 ' + r.pct + '%</span></b><small>' + r.all + '자 · ' + (c.all ? '오늘 ' + c.all + '장' : '오늘 할 카드 없음') + '</small></span><span class="hgo">›</span></button>';
+  });
+  h += '<p class="hstate">학습률은 복습 간격이 14일 이상이 된 글자의 비율입니다. 가나 단어장은 저장한 단어의 단어장과 따로 기록됩니다.</p>';
+  $('#kbody').innerHTML = h;
+}
+document.addEventListener('click', function (e) { var k = e.target.closest('[data-kkind]'); if (k) { KS.kind = k.dataset.kkind; lsSet('yome.kana.kind', KS.kind); } }, true);   // before go() opens the deck
+function renderKDeck() {
+  var kind = KS.kind, r = kRate(kind), c = kCounts(kind), list = KANA[kind];
+  $('#kd-title').textContent = kName(kind) + ' 단어장';
+  var h = '<div class="krate"><div class="kpct"><b>' + r.pct + '%</b><span>학습률</span></div><div class="kbar"><i style="width:' + r.pct + '%"></i></div>' +
+    '<small>14일 이상 간격 ' + r.n + ' / ' + r.all + '자</small><small>오늘 복습 ' + c.rev + ' · 새 글자 ' + c.fresh + '</small></div>';
+  h += c.all ? '<button type="button" class="btn primary kgo" data-go="kquiz">퀴즈 시작 (' + c.all + '장)</button>' : '<button type="button" class="btn kgo" disabled>오늘 할 카드가 없습니다</button>';
+  if (!c.fresh && kMore(kind).length) h += '<button type="button" class="btn kgo" id="kd-more">새 글자 더 하기 (' + kMore(kind).length + '장)</button>';   // the day's new ones are used up
+  h += '<div class="klegend"><span><i></i>새 글자</span><span><i class="learn"></i>배우는 중</span><span><i class="review"></i>복습 중</span><span><i class="long"></i>14일 이상</span></div>';
+  [0, 1, 2].forEach(function (g) {
+    var rows = KANA_ROWS.filter(function (x) { return x.g === g; }), n = list.filter(function (k) { return k.g === g; }).length;
+    h += '<div class="khead">' + KANA_GROUPS[g] + '<span>' + n + '자</span></div><div class="kgrid' + (g === 2 ? ' c3' : '') + '">';
+    rows.forEach(function (row) {
+      row.cells.forEach(function (id) {
+        if (id === null) { h += '<span class="kcell kgap" aria-hidden="true"></span>'; return; }
+        var k = list[id], st = kState(kind, id);
+        h += '<button type="button" class="kcell ' + st + '" data-kcell="' + id + '"><b>' + k.ch + '</b><small>' + k.ro + '</small></button>';
+      });
+    });
+    h += '</div>';
+  });
+  h += '<div class="kdemo"><button type="button" class="btn" id="kd-nextday">시연용: 하루 뒤로 넘기기 (복습 일정 확인)</button><button type="button" class="btn" id="kd-fill">시연용: 청음을 14일 간격으로 채우기</button>' +
+    '<button type="button" class="btn" id="kd-reset">시연용: 이 단어장 기록 지우기</button></div>';
+  $('#kdbody').innerHTML = h;
+}
+function kDayLabel(d) { return d <= 0 ? '다시' : d < 30 ? d + '일' : (d % 30 === 0 ? d / 30 + '개월' : '<' + Math.ceil(d / 30) + '개월'); }
+$('#kdbody').addEventListener('click', function (e) {
+  var kind = KS.kind, cell = e.target.closest('[data-kcell]');
+  if (cell) {
+    var k = KANA[kind][+cell.dataset.kcell], r = KR[kind].rows[k.id], st = kState(kind, k.id);
+    toast(k.ch + ' ' + k.ro + ' · ' + (st === 'new' ? '새 글자' : st === 'learn' ? '배우는 중' : '복습 간격 ' + kIval(r) + '일'));
+    return;
+  }
+  if (e.target.id === 'kd-more') { KS.more = true; go('kquiz'); return; }
+  if (e.target.id === 'kd-nextday') { dayShift++; revSave(); renderKDeck(); toast('시연용: 하루 뒤로 넘겼습니다'); }
+  else if (e.target.id === 'kd-fill') {
+    var today = todayNo();
+    KANA[kind].forEach(function (k) { if (k.g === 0) { KR[kind].rows[k.id] = { box: 4, due: today + 15 + (k.id % 7), reps: 4, lapses: 0, last: today, stab: 20, diff: 5, fs: 2 }; KR[kind].log.push({ id: k.id, day: today - 30, grade: 2 }); } });
+    kSave(); renderKDeck(); toast('시연용: 청음 46자를 14일 이상 간격으로 채웠습니다');
+  } else if (e.target.id === 'kd-reset') { KR[kind] = { rows: {}, log: [] }; kSave(); renderKDeck(); toast('시연용: 기록을 지웠습니다'); }
+});
+var KQ = null;
+function startKQuiz() {
+  var q = KS.more ? kMore(KS.kind) : kQueue(KS.kind);
+  KS.more = false;
+  KQ = { kind: KS.kind, queue: q, total: q.length, done: 0, today: todayNo(), revealed: false };
+  renderKQuiz();
+}
+function renderKQuiz() {
+  var body = $('#kqbody'), bar = $('#kqbar'), kind = KQ.kind;
+  $('#kq-prog').textContent = KQ.queue.length ? kName(kind) + ' · ' + KQ.done + ' / ' + KQ.total : kName(kind);
+  if (!KQ.queue.length) {
+    var r = kRate(kind), left = kCounts(kind).all;
+    body.innerHTML = '<div class="qend"><h3>' + (KQ.total ? '수고하셨습니다!' : '오늘 할 카드가 없습니다.') + '</h3><p>학습률 ' + r.pct + '% (14일 이상 간격 ' + r.n + ' / ' + r.all + '자)' +
+      (left ? '<br>오늘 아직 ' + left + '장이 남아 있습니다' : '') + '</p>' + (!left && kMore(kind).length ? '<button type="button" class="btn" id="kq-more">새 글자 더 하기 (' + kMore(kind).length + '장)</button>' : '') +
+      '<button type="button" class="btn primary" data-go="kdeck">닫기</button></div>';
+    bar.innerHTML = ''; bar.hidden = true; return;
+  }
+  bar.hidden = false;
+  var id = KQ.queue[0], k = KANA[kind][id];
+  var h = '<div class="qcard" id="kq-card"><div class="kqch' + (k.ch.length > 1 ? ' yo' : '') + '">' + k.ch + '</div>';
+  if (!KQ.revealed) h += '<p class="qhint">카드를 누르면 읽는 법이 나옵니다</p>';
+  else h += '<div class="qrule"></div><div class="kqans"><b>' + k.ro + '</b>' + '<p>' + (kind === 'kata' ? '히라가나 ' : '가타카나 ') + k.other + '</p></div>';
+  body.innerHTML = h + '</div>';
+  if (!KQ.revealed) bar.innerHTML = '<button type="button" class="btn primary" id="kq-show">답 보기</button>';
+  else {
+    var st = kRow(kind, id), seed = id + (kind === 'kata' ? 5000 : 3000);
+    bar.innerHTML = ['몰랐음', '애매함', '알았음'].map(function (n, g) { return '<button type="button" class="qg g' + g + '" data-kg="' + g + '">' + n + '<small>' + kDayLabel(schedGrade(st, g, KQ.today, seed).due - KQ.today) + '</small></button>'; }).join('');
+  }
+}
+function kAnswer(g) {
+  var kind = KQ.kind, id = KQ.queue.shift(), prev = JSON.parse(JSON.stringify(kRow(kind, id)));
+  var n = schedGrade(prev, g, KQ.today, id + (kind === 'kata' ? 5000 : 3000));
+  KR[kind].rows[id] = n; KR[kind].log.push({ id: id, day: KQ.today, grade: g });
+  if (n.due <= KQ.today) KQ.queue.splice(Math.min(KQ.queue.length, 3 * (g === 1 ? 2 : 1)), 0, id); else KQ.done++;
+  KQ.revealed = false; kSave(); renderKQuiz();
+}
+$('#kqbody').addEventListener('click', function (e) { if (e.target.id === 'kq-more') { KS.more = true; startKQuiz(); return; } if (e.target.closest('#kq-card') && KQ && KQ.queue.length && !KQ.revealed) { KQ.revealed = true; renderKQuiz(); } });
+$('#kqbar').addEventListener('click', function (e) {
+  if (e.target.id === 'kq-show') { KQ.revealed = true; renderKQuiz(); return; }
+  var g = e.target.closest('[data-kg]'); if (g) kAnswer(+g.dataset.kg);
+});
 
 /* ---------- 타자연습: the sentences saved with the words ---------- */
 var TY_PAIRS = [['(', ')'], ['（', '）'], ['【', '】'], ['[', ']'], ['〔', '〕'], ['<', '>'], ['＜', '＞'], ['{', '}'], ['「', '」'], ['『', '』'], ['〈', '〉'], ['《', '》']];

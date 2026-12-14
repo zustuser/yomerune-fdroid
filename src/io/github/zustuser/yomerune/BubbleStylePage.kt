@@ -139,7 +139,7 @@ fun BubbleStylePage(settings: Settings, onBack: () -> Unit) {
                         TText(BubbleStyle.MODE_NAMES[style.mode], 15f, modifier = Modifier.weight(1f))
                         Text("▾", color = Ui.muted)
                     }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenu(containerColor = Ui.card, expanded = menu, onDismissRequest = { menu = false }) {
                         for (m in modes) DropdownMenuItem(text = { TText(BubbleStyle.MODE_NAMES[m], 15f) }, onClick = { menu = false; if (m != style.mode) { style.mode = m; changed() } })
                     }
                 }

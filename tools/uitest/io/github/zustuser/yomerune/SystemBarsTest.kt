@@ -136,7 +136,8 @@ class SystemBarsTest {
     @Test fun backSettings() = backWorks { s, b -> SettingsScreen(s, 0, { }, { }, b) }
     @Test fun backSettingsDeck() = backWorks { s, b -> SettingsScreen(s, 1, { }, { }, b) }
     @Test fun backSettingsTyping() = backWorks { s, b -> SettingsScreen(s, 2, { }, { }, b) }
-    @Test fun backAbout() = backWorks { _, b -> AboutPage(b) }
+    @Test fun backAbout() = backWorks { _, b -> AboutPage(onBack = b) }
+    @Test fun backDeveloper() = backWorks { s, b -> DevPage(s, b) }
     @Test fun backBackup() = backWorks { s, b -> BackupPage(s, b) }
     @Test fun backDictLang() = backWorks { s, b -> DictLangPage(s, b) }
     @Test fun backBubbleStyle() = backWorks { s, b -> BubbleStylePage(s, b) }
@@ -162,6 +163,9 @@ class SystemBarsTest {
     @Test fun words() = below { s -> WordsScreen(s, { }, { }, { }) }
     @Test fun addSentence() = below { s -> SentenceAddScreen(s, "", { }) }
     @Test fun home() = below { s -> HomeScreen(s) { } }
+    @Test fun kana() = below { s -> KanaHomeScreen(s, { }) { } }
+    @Test fun kanaDeck() = below { s -> KanaDeckScreen(s, Kana.HIRA, { }) { } }
+    @Test fun kanaQuiz() = below { s -> KanaQuizScreen(s, Kana.KATA, { }) }
     @Test fun stats() = below { s -> StatsScreen(s) { } }
     @Test fun typing() = below { s -> TypingScreen(s, { }, { }) }
     @Test fun settings() = below { s -> SettingsScreen(s, 0, { }, { }, { }) }

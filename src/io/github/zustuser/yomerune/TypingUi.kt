@@ -77,10 +77,21 @@ fun typingPool(all: List<TySentence>, excluded: Set<String>, o: TypingOptions): 
 
 /** The colours of a unit of the sentence while it is typed: busy (being typed), done, bad (a wrong letter in it). */
 private fun unitColor(state: Int): Color = when (state) {
-    1 -> if (AppTheme.dark) Color(0xFF6B5A12) else Color(0xFFFFE27A)
-    2 -> if (AppTheme.dark) Color(0xFF25457F) else Color(0xFFBBD6FF)
-    3 -> if (AppTheme.dark) Color(0xFF7A3030) else Color(0xFFFFC2BD)
+    1 -> if (AppTheme.dark) Color(0xFF3F3510) else Color(0xFFFFE27A)
+    2 -> if (AppTheme.dark) Color(0xFF1B2F55) else Color(0xFFBBD6FF)
+    3 -> if (AppTheme.dark) Color(0xFF4A1F1F) else Color(0xFFFFC2BD)
     else -> Color.Transparent
+}
+
+/**
+ * The text of a lit unit in the dark theme: a light colour of its own on the quiet ground (the light text and the blue furigana were lost on the strong
+ * blue and yellow grounds). Null: the usual colours (the light theme, a unit that is not lit).
+ */
+private fun unitText(state: Int): Color? = if (!AppTheme.dark) null else when (state) {
+    1 -> Color(0xFFFFE58A)
+    2 -> Color(0xFFA9C8FF)
+    3 -> Color(0xFFFFB3AB)
+    else -> null
 }
 
 private val MODE_LABELS = listOf("원문", "읽기(히라가나)", "로마자")
@@ -205,7 +216,7 @@ fun TypingScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit)
                     TText(MODE_LABELS[opts.mode], 13.5f, bold = true)
                     Text(" ▾", color = Ui.muted, fontSize = 12.sp)
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenu(containerColor = Ui.card, expanded = menu, onDismissRequest = { menu = false }) {
                     MODE_LABELS.forEachIndexed { m, label ->
                         DropdownMenuItem(text = { TText(label, 14f) }, onClick = {
                             menu = false
@@ -323,12 +334,13 @@ fun TypingScreen(settings: Settings, onBack: () -> Unit, onSettings: () -> Unit)
                             Modifier.padding(vertical = 2.dp).background(unitColor(st), RoundedCornerShape(6.dp)),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
+                            val lit = unitText(st)
                             if (furi && u.reading.isNotEmpty()) {
-                                Text(u.reading, color = rtColor, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.background(rtBg, RoundedCornerShape(3.dp)).padding(horizontal = 2.dp))
+                                Text(u.reading, color = lit ?: rtColor, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.background(rtBg, RoundedCornerShape(3.dp)).padding(horizontal = 2.dp))
                             } else if (furi) {
                                 Spacer(Modifier.height(14.dp))
                             }
-                            Text(u.text, color = Ui.ink, fontSize = 20.sp)
+                            Text(u.text, color = lit ?: Ui.ink, fontSize = 20.sp)
                         }
                     }
                 }

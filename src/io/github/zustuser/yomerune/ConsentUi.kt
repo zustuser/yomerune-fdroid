@@ -67,12 +67,12 @@ fun ConsentScreen(settings: Settings, onPolicy: () -> Unit, onDone: (Boolean) ->
     Column(Modifier.fillMaxSize().background(Ui.bg).systemBarsPadding()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 18.dp, top = 16.dp, end = 18.dp, bottom = 8.dp)) {
             TText("접근성 서비스 사용 안내", 21f, bold = true)
-            TText("yomerune은 안드로이드 접근성 서비스로 채팅 화면의 글자를 읽습니다. LINE에서는 후리가나를 보여 주고, 설정에서 켜는 Discord · X에서는 문장과 단어를 모아 단어장을 만들게 해 줍니다. 켜기 전에 아래 내용을 확인하고 동의해 주세요.", 14f, Ui.muted, modifier = Modifier.padding(top = 8.dp, bottom = 14.dp), lineHeight = 21f)
+            TText("yomerune은 안드로이드 접근성 서비스로 채팅 화면의 글자를 읽습니다. LINE에서는 후리가나를 보여 주고, 설정에서 켜는 Discord · X · WeChat에서는 문장과 단어를 모아 단어장을 만들게 해 줍니다. 켜기 전에 아래 내용을 확인하고 동의해 주세요.", 14f, Ui.muted, modifier = Modifier.padding(top = 8.dp, bottom = 14.dp), lineHeight = 21f)
             BulletBlock(
                 "이 앱의 권한",
                 listOf(
-                    "접근성 서비스: LINE 채팅방 화면에 보이는 말풍선의 글자와 그 위치를 읽습니다. 설정에서 Discord를 켜면 Discord 채팅 화면, X(트위터)를 켜면 X의 게시물과 DM 화면도 읽습니다.",
-                    "화면 위에 덧그리기: LINE에서는 후리가나와 단어 뜻을 대상 앱 위의 별도 창에 표시하고, Discord · X에서는 읽은 문장과 단어를 패널에 보여 줍니다. 읽은 글자는 이를 보여 주고 단어장을 만드는 데만 씁니다.",
+                    "접근성 서비스: LINE 채팅방 화면에 보이는 말풍선의 글자와 그 위치를 읽습니다. 설정에서 Discord를 켜면 Discord 채팅 화면, X(트위터)를 켜면 X의 게시물과 DM 화면, WeChat을 켜면 WeChat 채팅 화면도 읽습니다.",
+                    "화면 위에 덧그리기: LINE에서는 후리가나와 단어 뜻을 대상 앱 위의 별도 창에 표시하고, Discord · X · WeChat에서는 읽은 문장과 단어를 패널에 보여 줍니다. 읽은 글자는 이를 보여 주고 단어장을 만드는 데만 씁니다.",
                     "이 기기에 저장: ★로 저장한 단어와 문장, 복습 기록, 앱 설정만 이 기기에 저장됩니다.",
                     "인터넷: 사용자가 「받기」를 눌렀을 때 사전 파일을 받는 데만 쓰고, GitHub에만 연결합니다. 그때 보내는 것은 받을 파일의 주소뿐입니다."
                 )
@@ -88,7 +88,7 @@ fun ConsentScreen(settings: Settings, onPolicy: () -> Unit, onDone: (Boolean) ->
                 )
             )
             TText("안드로이드는 접근성 서비스를 켤 때 「화면의 내용을 볼 수 있음」이라고 경고합니다. 위 내용이 이 앱이 하는 전부입니다. 이 앱은 장애인 보조 도구가 아니라 일본어 학습 도구입니다.", 12.5f, Ui.muted, modifier = Modifier.padding(bottom = 10.dp), lineHeight = 19f)
-            TText("LINE · LY Corporation · Discord · X와 무관한 비공식 앱입니다.", 12.5f, Ui.muted, modifier = Modifier.padding(bottom = 6.dp), lineHeight = 19f)
+            TText("LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 앱입니다.", 12.5f, Ui.muted, modifier = Modifier.padding(bottom = 6.dp), lineHeight = 19f)
             Box(Modifier.fillMaxWidth().clickable(onClick = onPolicy).padding(vertical = 10.dp), contentAlignment = Alignment.Center) { TText("개인정보처리방침 보기", 13.5f, Ui.accent) }
             TText("동의하지 않아도 됩니다. 접근성 서비스를 켜는 버튼만 막히고, 문장을 입력하거나 다른 앱에서 글자를 골라(선택 메뉴 · 공유) 단어장을 만들고 퀴즈·타자연습을 쓸 수 있습니다. 동의는 「기본 앱 설정 › 개인정보와 접근성」에서 언제든 철회할 수 있습니다.", 12f, Ui.muted, lineHeight = 18f)
         }
@@ -162,7 +162,7 @@ fun PrivacyPage(settings: Settings, onBack: () -> Unit, nav: (String) -> Unit) {
         }
         Footer("고급 보호 모드가 켜져 있으면 안드로이드가 접근성 서비스를 막아 후리가나를 표시할 수 없습니다. 이 앱의 문제가 아니라 안드로이드의 제한입니다.")
         Header("비공식 앱")
-        Footer("LINE · LY Corporation · Discord · X와 무관한 비공식 도구입니다. 대상 앱을 바꾸거나 조작하지 않고, 별도의 창으로 그 위에 덧그립니다.")
+        Footer("LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 도구입니다. 대상 앱을 바꾸거나 조작하지 않고, 별도의 창으로 그 위에 덧그립니다.")
     }
 }
 
@@ -171,7 +171,7 @@ fun PrivacyPage(settings: Settings, onBack: () -> Unit, nav: (String) -> Unit) {
 fun PolicyPage(onBack: () -> Unit) {
     SubPage("개인정보처리방침", onBack) {
         TText("yomerune(이하 「이 앱」)은 개인이 만든 일본어 학습 도구입니다. 이 방침은 이 앱이 어떤 정보를 다루는지 설명합니다. 시행일 2026-11-18.", 13.5f, Ui.muted, modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 14.dp), lineHeight = 21f)
-        DisclosureBlock("다루는 정보", "접근성 서비스로 LINE 채팅방(설정에서 켜면 Discord 채팅 화면, X의 게시물과 DM 화면)에 보이는 글자와 위치를 읽습니다. 다른 앱에서 글자를 골라 「yomerune」 메뉴나 공유를 누르면 그 고른 글자만 받아 이 기기 안에서 분석하며, ★로 저장하지 않는 한 저장하지 않고 보내지도 않습니다. 사용자가 ★로 저장한 단어와 문장, 복습 기록, 앱 설정은 이 기기 안에 저장됩니다.")
+        DisclosureBlock("다루는 정보", "접근성 서비스로 LINE 채팅방(설정에서 켜면 Discord 채팅 화면, X의 게시물과 DM 화면, WeChat 채팅 화면)에 보이는 글자와 위치를 읽습니다. 다른 앱에서 글자를 골라 「yomerune」 메뉴나 공유를 누르면 그 고른 글자만 받아 이 기기 안에서 분석하며, ★로 저장하지 않는 한 저장하지 않고 보내지도 않습니다. 사용자가 ★로 저장한 단어와 문장, 복습 기록, 앱 설정은 이 기기 안에 저장됩니다.")
         DisclosureBlock("하지 않는 것", "읽은 글자와 저장한 내용을 개발자나 제3자에게 보내지 않습니다. 인터넷 권한은 사전을 받는 데만 쓰입니다. 사용자가 「받기」나 「목록 새로고침」을 누를 때만 GitHub에 연결해 사전 파일과 목록을 받고, 그때 GitHub는 요청한 기기의 IP 주소와 받는 파일의 주소를 알 수 있습니다. 읽은 글자나 저장한 단어는 그 연결로 보내지 않습니다. 광고, 사용 기록 수집, 분석 도구가 없습니다. 메시지를 보내거나 화면을 조작하지 않습니다.")
         DisclosureBlock("사용자가 직접 내보내는 것", "CSV, Anki, 백업 파일은 사용자가 직접 만들고 저장 위치를 고릅니다. 그 파일은 사용자가 관리합니다.")
         DisclosureBlock("보관과 삭제", "저장한 내용은 앱 안에서 삭제하거나 앱을 지우면 사라집니다. 자동 클라우드 백업은 꺼져 있습니다.")

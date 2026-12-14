@@ -223,9 +223,10 @@ class YomeruneService : AccessibilityService(), PanelView.Host, ButtonController
         if (!inDiscord) main.postDelayed(settleScans[1], 1300) // the whole tree of Discord is walked: once is enough
     }
 
-    /** A chat app the service works in: LINE, and Discord when it is switched on (docs/DISCORD_PLAN.md). */
+    /** A chat app the service works in: LINE, and Discord, X and WeChat when they are switched on (docs/DISCORD_PLAN.md). */
     private fun isChatApp(pkg: CharSequence?): Boolean =
-        pkg != null && (MAIN_CHAT_PKG.contentEquals(pkg) || (DISCORD_PKG.contentEquals(pkg) && settings.discordOn()) || (X_PKG.contentEquals(pkg) && settings.xOn()))
+        pkg != null && (MAIN_CHAT_PKG.contentEquals(pkg) || (DISCORD_PKG.contentEquals(pkg) && settings.discordOn()) || (X_PKG.contentEquals(pkg) && settings.xOn()) ||
+            (WECHAT_PKG.contentEquals(pkg) && settings.wechatOn()))
 
     @Volatile private var inDiscord = false
 
@@ -240,16 +241,22 @@ class YomeruneService : AccessibilityService(), PanelView.Host, ButtonController
         }
         val root = rootInActiveWindow
         val inChat = root != null && isChatApp(root.packageName)
-        // an app without a view id for its text (Discord, X): its tree is walked, there are no labels under the bubbles, only the panel
-        val discord = inChat && (DISCORD_PKG.contentEquals(root!!.packageName) || X_PKG.contentEquals(root.packageName))
+        // an app without a view id for its text (Discord, X, WeChat): its tree is walked, there are no labels under the bubbles, only the panel. WeChat has no
+        // rule of its own yet: like an unknown app, every Japanese leaf counts (the screen measurement of the developer page is there to find one)
+        val discord = inChat && (DISCORD_PKG.contentEquals(root!!.packageName) || X_PKG.contentEquals(root.packageName) || WECHAT_PKG.contentEquals(root.packageName))
         // Discord has a known structure: no message body on a screen means no message. X has no rule yet (docs/X_PLAN.md): every Japanese leaf counts
         val strictApp = inChat && DISCORD_PKG.contentEquals(root!!.packageName)
         val xApp = inChat && X_PKG.contentEquals(root!!.packageName)
         inDiscord = discord
         setUiVisible(LabelVisibility.overlayVisible(inChat, wordListOpen))
         if (!inChat || wordListOpen) return
+        val target = measureTarget
+        if (target != null && target.contentEquals(root!!.packageName)) {
+            measureTarget = null
+            measureScreen(root, strictApp, xApp)
+        }
         // labels off and panel closed: nothing to show, so do not read the screen at all (Discord never gets labels under the bubbles: only the panel)
-        if ((discord || !settings.labelsOn()) && !panelShown && !probeRequested && !(discord && dumpRequested)) {
+        if ((discord || !settings.labelsOn()) && !panelShown && !probeRequested) {
             overlay?.setLabels(ArrayList())
             overlay?.setHighlight(null)
             return
@@ -262,10 +269,6 @@ class YomeruneService : AccessibilityService(), PanelView.Host, ButtonController
         if (discord) {
             val tree = ArrayList<ChatNodes.Node>()
             walk(root!!, 0, tree, IntArray(1))
-            if (dumpRequested) {
-                lastDump = ChatNodes.dump(root.packageName.toString(), tree, 400, strictApp, xApp)
-                dumpRequested = false
-            }
             for (p in ChatNodes.select(tree, strictApp, xApp)) raws.add(Raw(p.text, Rect(p.left, p.top, p.right, p.bottom)))
         }
         val nodes = if (discord) null else root!!.findAccessibilityNodeInfosByViewId(ID_TEXT)
@@ -297,13 +300,32 @@ class YomeruneService : AccessibilityService(), PanelView.Host, ButtonController
         worker.execute { compute(raws, my, labelsOn, showMine, sw, st, probe, discord) }
     }
 
+    /**
+     * The screen measurement of the developer page: the whole tree is read once and timed, then what the service would read from it (LINE: the bubbles of
+     * its view id; the others: ChatNodes.select). The result waits in [lastMeasure] for the page.
+     */
+    private fun measureScreen(root: AccessibilityNodeInfo, strict: Boolean, xApp: Boolean) {
+        val t0 = System.nanoTime()
+        val tree = ArrayList<ChatNodes.Node>()
+        walk(root, 0, tree, IntArray(1))
+        val t1 = System.nanoTime()
+        val pkg = root.packageName.toString()
+        val picked = if (MAIN_CHAT_PKG == pkg) {
+            root.findAccessibilityNodeInfosByViewId(ID_TEXT)?.count { it.isVisibleToUser && !it.text.isNullOrEmpty() } ?: 0
+        } else {
+            ChatNodes.select(tree, strict, xApp).size
+        }
+        val t2 = System.nanoTime()
+        lastMeasure = ChatNodes.measure(pkg, tree, (t1 - t0) / 1_000_000, (t2 - t1) / 1_000_000, picked, strict, xApp)
+    }
+
     /** Every visible node of the tree, for an app with no view id for its messages (at most 2500 nodes, 60 levels deep). */
     private fun walk(n: AccessibilityNodeInfo, depth: Int, out: MutableList<ChatNodes.Node>, count: IntArray, parent: String? = null, grand: String? = null) {
         if (count[0] >= 2500 || depth > 60 || !n.isVisibleToUser) return
         count[0]++
         val r = Rect()
         n.getBoundsInScreen(r)
-        out.add(ChatNodes.Node(n.text?.toString(), n.contentDescription?.toString(), n.className?.toString(), n.isEditable, n.childCount == 0, depth, r.left, r.top, r.right, r.bottom, parent, grand))
+        out.add(ChatNodes.Node(n.text?.toString(), n.contentDescription?.toString(), n.className?.toString(), n.isEditable, n.childCount == 0, depth, r.left, r.top, r.right, r.bottom, parent, grand, n.viewIdResourceName))
         val me = n.className?.toString()
         for (i in 0 until n.childCount) {
             val c = n.getChild(i) ?: continue
@@ -665,10 +687,21 @@ class YomeruneService : AccessibilityService(), PanelView.Host, ButtonController
         const val ID_TEXT = "$MAIN_CHAT_PKG:id/chat_ui_message_text"
         const val DISCORD_PKG = "com.discord"
         const val X_PKG = "com.twitter.android" // the package of X (Twitter)
+        const val WECHAT_PKG = "com.tencent.mm"
 
-        /** The diagnostic of the Discord screen: asked for in the settings, written by the next scan, read in the settings (docs/DISCORD_PLAN.md 5). */
-        @JvmField @Volatile var dumpRequested = false
-        @JvmField @Volatile var lastDump = ""
+        /**
+         * The screen measurement of the developer page: the package to measure (the next scan of that app, when it is switched on, measures it and clears
+         * this), and the last result. It replaces the structure dump of the Discord settings (docs/DISCORD_PLAN.md 5).
+         */
+        @JvmField @Volatile var measureTarget: String? = null
+        @JvmField @Volatile var lastMeasure: ChatNodes.Measure? = null
+
+        /** Asks the running service for a scan now (the measurement asked while the app to measure is already on screen behind the page is not waited for). */
+        @JvmStatic
+        fun scanSoon() {
+            val s = instance
+            s?.main?.post { s.scheduleScan() }
+        }
 
         @JvmField @Volatile var connected = false
 

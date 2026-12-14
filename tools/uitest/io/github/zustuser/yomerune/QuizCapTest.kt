@@ -69,6 +69,17 @@ class QuizCapTest {
         assertEquals(30, Settings(ctx()).deckOptions().cap)
     }
 
+    @Test fun whereTheNewCardsComeIsKeptInAPreferenceOfItsOwn() {
+        val s = Settings(ctx())
+        assertEquals(DeckOptions.NEW_AFTER, s.deckOptions().newPlace)
+        val o = s.deckOptions()
+        o.newPlace = DeckOptions.NEW_MIXED
+        s.setDeckOptions(o)
+        assertEquals(DeckOptions.NEW_MIXED, Settings(ctx()).deckOptions().newPlace)
+        // the string an older version reads keeps the number of values it knows (it ignores the whole string otherwise)
+        assertEquals(6, prefs().getString("deck_extra", "")!!.split(",").size)
+    }
+
     @Test fun theButtonOfTheWordListTellsOnlyHowManyCardsTodayHas() {
         seed(45)
         val settings = Settings(ctx())

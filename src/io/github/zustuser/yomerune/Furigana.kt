@@ -56,11 +56,11 @@ object Furigana {
      */
     private val CORRECTIONS = hashMapOf("日本" to "にほん") // the built-in default; [loadRules] puts the `word` rules of assets/reading_rules.txt on top
 
-    /** A context rule of assets/reading_rules.txt (docs/READING_RULES.md). [clues] is by kind: near+, near-, prev+, prev-, next+, next-. */
+    /** A context rule of assets/reading_rules.txt (docs/READING_RULES.md). [clues] is by kind: near+, near-, prev+, prev-, next+, next-, prevpos+, prevpos-, start+ (no words). */
     private class Rule(val key: String, val from: String, val to: String, val base: String?, val min: Int, val clues: Map<String, Set<String>>)
 
     private val RULES = HashMap<String, List<Rule>>()
-    private val CLUE_KINDS = setOf("near+", "near-", "prev+", "prev-", "next+", "next-")
+    private val CLUE_KINDS = setOf("near+", "near-", "prev+", "prev-", "next+", "next-", "prevpos+", "prevpos-")
     private const val SENTENCE_END = "。！？!?\n"
 
     /**
@@ -100,6 +100,7 @@ object Furigana {
                                 when {
                                     opt.startsWith("base=") -> base = opt.substring(5).also { require(it.isNotEmpty()) { "base= is empty" } }
                                     opt.startsWith("min=") -> min = opt.substring(4).toIntOrNull()?.takeIf { it >= 1 } ?: throw IllegalArgumentException("min= must be a number of 1 or more")
+                                    opt == "start+" -> clues["start+"] = emptySet()   // the word opens its sentence (後から行くね)
                                     else -> {
                                         val c = opt.indexOf(':')
                                         require(c > 0) { "unknown option " + opt }
@@ -162,7 +163,15 @@ object Furigana {
         if (ti - 1 >= from) {
             if (has(toks[ti - 1], "prev+")) score += 2
             if (has(toks[ti - 1], "prev-")) score -= 2
+            // the part of speech of the token just before (動詞, 助動詞...): 待っている間 is あいだ whatever the verb is
+            // either the first level (名詞) or the first two (名詞,数) of IPADIC's part of speech
+            val p1 = toks[ti - 1].partOfSpeechLevel1
+            val p2 = p1 + "," + toks[ti - 1].partOfSpeechLevel2
+            fun pos(kind: String) = r.clues[kind]?.let { p1 in it || p2 in it } == true
+            if (pos("prevpos+")) score += 2
+            if (pos("prevpos-")) score -= 2
         }
+        if (ti == from && "start+" in r.clues) score += 2
         if (ti + 1 <= to) {
             if (has(toks[ti + 1], "next+")) score += 2
             if (has(toks[ti + 1], "next-")) score -= 2

@@ -128,6 +128,20 @@ class QuizActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         if (trVersion != Tr.version()) recreate() // the language was changed
+        else newDayReload()
+    }
+
+    /**
+     * The study day moved on while the quiz stayed open (left in the background over the start of a day, 4:00 by default): the session of the old day is
+     * not answered any more, the quiz of the new day is loaded instead. Before, the answers went on being stored under the old day, so the new day counted
+     * no new card as started and coming back to the quiz gave all of the day's new cards again. True when it reloaded.
+     */
+    private fun newDayReload(): Boolean {
+        if (session == null || loading) return false
+        if (Scheduler.today(deckOpts) == today) return false
+        toast("날짜가 바뀌어 오늘의 퀴즈를 새로 불러왔습니다")
+        start()
+        return true
     }
 
     override fun onStart() {
@@ -161,7 +175,8 @@ class QuizActivity : ComponentActivity() {
                 return true
             }
             val usable = if (kind == Kind.TODAY) {
-                Scheduler.queue(reviews, today, deck, 0, s.newCardsStartedOn(today), s.reviewedCardsOn(today), excluded).filter { load(it) }
+                // reviews() gives only words that can be asked; load() only guards against a word deleted in the meantime
+                Scheduler.queue(reviews, today, deck, 0, settings.newCardsUsed(s, today), s.reviewedCardsOn(today), excluded).filter { load(it) }
             } else {
                 // a bonus session: the next cards of its kind, whatever today allows; a card that cannot be asked is passed over, so the number is real
                 val next = if (kind == Kind.NEW_MORE) Scheduler.freshOrdered(reviews, today, deck, excluded) else Scheduler.aheadOrdered(reviews, today, excluded)
@@ -202,6 +217,7 @@ class QuizActivity : ComponentActivity() {
 
     /** Grades the current card and stores the review; the screen is not touched (see [shown]). */
     private fun applyGrade(grade: Int): Scheduler.Card? {
+        if (newDayReload()) return null // an answer is never stored under a day that is over
         val sess = session ?: return null
         if (sess.finished()) return null
         val c = sess.answer(grade, today)
@@ -223,11 +239,15 @@ class QuizActivity : ComponentActivity() {
 
     /** Swiped to the left in the flash cards: the word is left out of the quiz for good (the word and its examples stay). */
     private fun never() {
+        if (newDayReload()) return
         val sess = session ?: return
         if (sess.finished()) return
+        val wasNew = Scheduler.isNew(sess.current()!!.state)
         val c = sess.drop()
         excluded = excluded + c.vocabId
         settings.setQuizExcluded(excluded)
+        // a new card left out today is one of today's new cards: another one must not take its place when the quiz is opened again
+        if (wasNew) settings.setDroppedNew(today, settings.droppedNew(today) + c.vocabId)
         toast("이 단어를 퀴즈에서 뺐습니다 · 단어장 설정에서 다시 쓸 수 있습니다")
         shown()
     }
@@ -247,6 +267,7 @@ class QuizActivity : ComponentActivity() {
         if (wasDrop) {
             excluded = excluded - c.vocabId // nothing was stored for it but the list of words left out
             settings.setQuizExcluded(excluded)
+            settings.setDroppedNew(today, settings.droppedNew(today) - c.vocabId)
         } else {
             val previous = c.state.copy()
             Services.IO.execute {
@@ -308,7 +329,7 @@ class QuizActivity : ComponentActivity() {
                 if (Scheduler.isNew(c.state)) fresh++ else if (c.state.dueDay == today + 1) tomorrow++
             }
             // a session holds at most "한 번에 풀 카드 수": reviews that are still due (also those left over from yesterday) are not "done"
-            val left = Scheduler.leftToday(reviews, today, deckOpts, 0, saved.newCardsStartedOn(today), saved.reviewedCardsOn(today), excluded)
+            val left = Scheduler.leftToday(reviews, today, deckOpts, 0, settings.newCardsUsed(saved, today), saved.reviewedCardsOn(today), excluded)
             val more = usableCount(saved, Scheduler.freshOrdered(reviews, today, deckOpts, excluded))
             val ahead = usableCount(saved, Scheduler.aheadOrdered(reviews, today, excluded))
             val head = if (left > 0) "이번 세션을 마쳤습니다!" else if (sess.total() == 0) "오늘 복습할 카드가 없습니다." else "수고하셨습니다!"
@@ -623,7 +644,7 @@ class QuizActivity : ComponentActivity() {
                     drawLine(c, Offset(size.width / 2, size.height - 0.5.dp.toPx()), Offset(size.width - 0.5.dp.toPx(), 0.5.dp.toPx()), w, StrokeCap.Round)
                 }
             }
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenu(containerColor = Ui.card, expanded = open, onDismissRequest = { open = false }) {
                 labels.forEachIndexed { i, label ->
                     DropdownMenuItem(
                         text = { TText(label, 14.5f, if (i == tOpts.mode) Ui.accent else Ui.ink, bold = i == tOpts.mode) },

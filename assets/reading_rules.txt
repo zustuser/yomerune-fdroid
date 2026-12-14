@@ -9,6 +9,9 @@
 #           near+ / near-   a word of the same sentence (one point each)
 #           prev+ / prev-   the token just before   (two points)
 #           next+ / next-   the token just after    (two points)
+#           prevpos+ / prevpos-   the part of speech of the token just before, as IPADIC names it: the first level (動詞, 助動詞...)
+#                           or the first two (名詞,数); two points
+#       and the clue  start+  (no words): the word opens its sentence, two points.
 #       Points of the + clues minus points of the - clues must reach min (default 1), or the reading stays as the analysis gave it.
 #       base=<form> also changes the dictionary form of the word (行っ is 行う here, not 行く).
 #       A sentence ends at 。！？!? or a line break. A word is matched by its surface or its dictionary form.
@@ -34,8 +37,13 @@ ctx 市場 しじょう>いちば near+:行く,行っ,買い,買う,魚,野菜,�
 # 方: かた (a person, polite) after あの, その...; ほう (side, direction) otherwise.
 ctx 方 ほう>かた prev+:あの,その,この,どの,お,ご
 
-# 間: あいだ (between, during) after の, その...; ま (gap, pause) otherwise.
-ctx 間 ま>あいだ prev+:の,その,この,あの,長い,短い,しばらく,ずっと,夏休み,休み
+# 間: あいだ (between, while) after の, その... and after a verb or an auxiliary (待っている間に, 知らない間に, 日本にいる間に);
+# ま (gap, pause, room) otherwise. Set phrases that keep ま: あっという間, 瞬く間, 知らぬ間, and 〜間もない (休む間もない) where も follows;
+# after いる / ない the あいだ wins even before も (寝ている間も).
+ctx 間 ま>あいだ prev+:の,その,この,あの,長い,短い,しばらく,ずっと,夏休み,休み,いる,ない prevpos+:動詞,助動詞 prev-:いう,言う,瞬く,またたく,ぬ next-:も
+# この間 / その間 are one token that IPADIC reads このかん / そのかん; in chat they are almost always このあいだ (the other day) / そのあいだ.
+word この間 このあいだ
+word その間 そのあいだ
 
 # 中: じゅう (all over, throughout) after a time or a place; ちゅう otherwise (the analysis gives ちゅう when the token follows a word like 日).
 ctx 中 ちゅう>じゅう prev+:日,年,夜,世界,国,町,街,家,体,顔,一晩,朝,晩,部屋,学校,日本,全国,今日,毎日,昼
@@ -45,3 +53,16 @@ ctx 者 しゃ>もの prev+:人気,働き,怠け,嫌われ,乱暴,臆病,田舎,
 
 # 上手: かみて (stage right, upstream) around the stage; じょうず otherwise.
 ctx 上手 じょうず>かみて near+:舞台,下手,客席,登場,退場,川,下流,流れ near-:歌う,料理,絵,字,話す,弾く,描く,泳ぐ,とても,すごく,本当に
+# 後: あと (after, later, behind, more) in talk; のち (later, then) in the weather and in a story; ご after a number of days or years.
+# IPADIC reads it のち after a verb or の (食べた後で, 仕事の後に), ご at the start (後から), こう before a number (後3日).
+ctx 後 のち>あと prevpos+:助動詞,助詞,動詞,形容詞
+ctx 後 ご>のち prev+:晴れ,晴,曇り,曇,雨,雪,小雨,大雨
+ctx 後 ご>のち min=3 prev+:は next+:に
+ctx 後 ご>のち near+:世
+ctx 後 ご>あと start+ prev+:一番,すぐ,もう,少し,ちょっと,その,この,あの
+ctx 後 こう>あと start+ prevpos+:助詞
+# その後 is one token that IPADIC reads そのご; in talk it is mostly そのあと (user decision 2026-12-14).
+word その後 そのあと
+# 他: ほか (other, else) before a particle (他には, 他の人, 他に何か); IPADIC reads the lone 他 た. た stays in 山田他3名 (a number follows) and
+# in the words of the dictionary (他人, 他国, 他社, 自他, 他言, その他), which are tokens of their own.
+ctx 他 た>ほか next+:に,の,は,も,で,を,が,と,へ,から,まで,より,や,って,なら,だけ,しか,こそ,だ,です,じゃ,でしょ

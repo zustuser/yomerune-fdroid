@@ -271,6 +271,19 @@ object GlossPack {
         }
 
         /** What a saved word shows: the first two senses, like [Meaning.snapshot]. */
-        fun snapshot(id: Long): String? = senses(id)?.take(2)?.joinToString("; ")
+        fun snapshot(id: Long): String? = senses(id)?.let(::shown)
+
+        /** The meaning as a saved word shows it: the first two senses, like [Meaning.snapshot]. */
+        private fun shown(senses: List<String>) = senses.take(2).joinToString("; ")
+
+        /** Of [ids], the entries whose meaning has [like] (a LIKE pattern, `\` escapes): the entry and its meaning as a saved word shows it. */
+        fun search(ids: List<Long>, like: String): List<Pair<Long, String>> {
+            if (ids.isEmpty()) return emptyList()
+            val out = ArrayList<Pair<Long, String>>()
+            for (r in db.query("SELECT id, gloss FROM gloss WHERE id IN (" + ids.joinToString(",") + ") AND gloss LIKE ? ESCAPE '\\'", like)) {
+                out.add((r[0] as Number).toLong() to shown(Meaning.parseSenses(r[1] as String)))
+            }
+            return out
+        }
     }
 }

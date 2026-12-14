@@ -13,9 +13,9 @@ RepoType: git
 Repo: https://github.com/zustuser/yomerune-fdroid.git
 
 Builds:
-  - versionName: 0.19.7-kt
-    versionCode: 71
-    commit: v0.19.7-kt
+  - versionName: 0.21.4-kt
+    versionCode: 86
+    commit: v0.21.4-kt
     subdir: app
     sudo:
       - apt-get update || apt-get update
@@ -26,5 +26,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.19.7-kt
-CurrentVersionCode: 71
+CurrentVersion: 0.21.4-kt
+CurrentVersionCode: 86

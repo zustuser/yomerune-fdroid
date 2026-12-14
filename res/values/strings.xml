@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">yomerune</string>
-    <string name="service_desc">일본어 채팅 앱(LINE, 설정에서 켜면 Discord와 X)의 화면에 보이는 일본어 글자를 읽습니다. LINE에서는 한자 위에 후리가나를 덧그리고, Discord와 X에서는 후리가나 없이 문장과 단어를 패널에 모아 단어장을 만들게 하며, 단어별 읽기와 뜻 목록을 보여 줍니다. 읽은 글자는 기기 안에서만 처리하며 보내지 않습니다. 인터넷은 사용자가 「받기」를 눌렀을 때 사전 파일을 받는 데만 쓰입니다.</string>
+    <string name="service_desc">일본어 채팅 앱(LINE, 설정에서 켜면 Discord · X · WeChat)의 화면에 보이는 일본어 글자를 읽습니다. LINE에서는 한자 위에 후리가나를 덧그리고, Discord · X · WeChat에서는 후리가나 없이 문장과 단어를 패널에 모아 단어장을 만들게 하며, 단어별 읽기와 뜻 목록을 보여 줍니다. 읽은 글자는 기기 안에서만 처리하며 보내지 않습니다. 인터넷은 사용자가 「받기」를 눌렀을 때 사전 파일을 받는 데만 쓰입니다.</string>
 </resources>

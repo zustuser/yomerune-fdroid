@@ -76,7 +76,7 @@ fun loadStudyData(settings: Settings, s: SavedStore, deck: DeckOptions): StudyDa
     val today = Scheduler.today(deck)
     val tz = TimeZone.getDefault()
     val rows = s.masteryRows().map { StudyStats.MasteryRow(it[0].toInt(), it[1].toInt(), Scheduler.today(it[2], tz, deck.dayStart, deck.dayStartMin)) }
-    val left = if (Services.INDEX.isEmpty()) 0 else Scheduler.leftCount(s, deck, today, settings.quizExcluded())
+    val left = if (Services.INDEX.isEmpty()) 0 else Scheduler.leftCount(s, deck, today, settings.quizExcluded(), settings.newCardsUsed(s, today))
     return StudyData(
         StudyStats.History(s.reviewCountsByDay(today - StudyStats.KEEP_DAYS), settings.typingLog()), rows, today,
         s.newCardsStartedOn(today) + s.reviewedCardsOn(today), left

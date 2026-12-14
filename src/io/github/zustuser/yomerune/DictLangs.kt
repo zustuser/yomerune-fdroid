@@ -33,10 +33,7 @@ object DictLangs {
         }
         // a pack of a language the list does not know (made from a jmdict-all file)
         val known = GlossPack.LANGS.map { it.code }.toSet()
-        for (f in app.filesDir.listFiles { x -> x.name.startsWith("gloss-") && x.name.endsWith(".db") } ?: emptyArray()) {
-            val code = f.name.removePrefix("gloss-").removeSuffix(".db")
-            if (code !in known) readInfo(f)?.let { out.add(it) }
-        }
+        for ((code, f) in packFiles(app)) if (code !in known) readInfo(f)?.let { out.add(it) }
         return out
     }
 
@@ -100,6 +97,59 @@ object DictLangs {
         if (cache.size > 20000) cache.clear()
         cache[jmdictId] = m ?: NO_GLOSS
         return m
+    }
+
+    // ---------------------------------------------------------------- meaning search
+    /** Which packs a meaning search reads ([Settings.meaningSearch]): all installed ones (the one in use first), only the one in use, or none (English only). */
+    @JvmStatic
+    fun searchLangs(app: Context, mode: Int, active: String): List<String> = when (mode) {
+        Settings.SEARCH_ENGLISH -> emptyList()
+        Settings.SEARCH_ACTIVE -> if (active == "eng") emptyList() else listOf(active)
+        else -> installedCodes(app).sortedBy { if (it == active) 0 else 1 }
+    }
+
+    /** The codes of the packs there is a file of (no file is opened: a search runs on every typed letter). */
+    @JvmStatic
+    fun installedCodes(app: Context): List<String> = packFiles(app).filter { it.second.length() > 0 }.map { it.first }.sorted()
+
+    /** The pack files in the app's files, with their language codes. */
+    private fun packFiles(app: Context): List<Pair<String, File>> =
+        (app.filesDir.listFiles { x -> x.name.startsWith("gloss-") && x.name.endsWith(".db") } ?: emptyArray())
+            .map { it.name.removePrefix("gloss-").removeSuffix(".db") to it }
+
+    /** Opens a pack read-only for the meaning search (the screen tests put a JDBC database here: Robolectric has no SQLite of its own on every machine). */
+    @JvmField
+    var openPack: (File) -> SqlDb = { f -> AndroidSqlDb(SQLiteDatabase.openDatabase(f.path, null, SQLiteDatabase.OPEN_READONLY)) }
+
+
+    /**
+     * A meaning search in the dictionaries of other languages: of [ids] (the JMdict entries of the saved words), the ones whose meaning in one of [langs] has
+     * [query], with that language and the meaning (the first language that has it wins). Off the main thread.
+     */
+    @JvmStatic
+    fun searchMeanings(app: Context, query: String, langs: List<String>, ids: List<Long>): Map<Long, Pair<String, String>> {
+        val q = query.trim()
+        if (q.isEmpty() || ids.isEmpty() || langs.isEmpty()) return emptyMap()
+        val like = likeContains(q)
+        val out = LinkedHashMap<Long, Pair<String, String>>()
+        for (lang in langs) {
+            val f = file(app, lang)
+            if (!f.exists()) continue
+            val db = try {
+                openPack(f)
+            } catch (e: RuntimeException) {
+                continue
+            }
+            try {
+                val r = GlossPack.Reader(db)
+                for (chunk in ids.chunked(500)) for ((id, m) in r.search(chunk, like)) if (id !in out) out[id] = lang to m
+            } catch (e: RuntimeException) {
+                // a pack that cannot be read is left out of the search
+            } finally {
+                db.close()
+            }
+        }
+        return out
     }
 
     @JvmStatic

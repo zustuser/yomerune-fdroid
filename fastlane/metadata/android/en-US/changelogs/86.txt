@@ -1,0 +1,1 @@
+• The Basic characters card of the home page now shows only the hiragana and katakana rates; today's cards are shown inside.

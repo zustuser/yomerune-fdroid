@@ -270,7 +270,12 @@ class SavedStore @JvmOverloads constructor(private val db: SqlDb, cfg: Fsrs.Conf
     /** Review progress rows by vocab id. Day numbers are local days since the epoch (see [Scheduler.today]). */
     fun reviews(): List<Scheduler.Card> {
         val out = ArrayList<Scheduler.Card>()
-        for (r in db.query("SELECT vocab_id, box, due_day, reps, lapses, last_day, stability, difficulty, fstate FROM review ORDER BY vocab_id")) {
+        // only words that can be asked (a word with no example left cannot): one that cannot would take a place among today's new cards, and when fewer were left
+        // the place went to another new card (the count of new cards went up after leaving the quiz and coming back)
+        for (r in db.query(
+            "SELECT vocab_id, box, due_day, reps, lapses, last_day, stability, difficulty, fstate FROM review" +
+                " WHERE vocab_id IN (SELECT vocab_id FROM example) ORDER BY vocab_id"
+        )) {
             out.add(Scheduler.Card(num(r[0]), state(r)))
         }
         return out
@@ -322,9 +327,13 @@ class SavedStore @JvmOverloads constructor(private val db: SqlDb, cfg: Fsrs.Conf
         db.exec("DELETE FROM review_log WHERE rowid=(SELECT MAX(rowid) FROM review_log WHERE vocab_id=? AND day=?)", vocabId, day)
     }
 
-    /** How many cards were reviewed for the first time on this day (they count against the daily allowance of new cards). */
+    /**
+     * How many cards were reviewed for the first time on this day (they count against the daily allowance of new cards). The day is cast: on the phone a query
+     * argument is TEXT (rawQuery), and MIN(day) is an expression without the column's affinity, so MIN(day)='20012' was never true and this was always 0
+     * (the new cards of the day were never used up: the quiz always had 10 new cards left).
+     */
     fun newCardsStartedOn(day: Int): Int =
-        num(db.query("SELECT COUNT(*) FROM (SELECT vocab_id FROM review_log GROUP BY vocab_id HAVING MIN(day)=?)", day)[0][0]).toInt()
+        num(db.query("SELECT COUNT(*) FROM (SELECT vocab_id FROM review_log GROUP BY vocab_id HAVING MIN(day)=CAST(? AS INTEGER))", day)[0][0]).toInt()
 
     /** How many cards that had been reviewed before were reviewed on this day (they count against the daily allowance of reviews). */
     fun reviewedCardsOn(day: Int): Int = num(
@@ -476,32 +485,32 @@ class SavedStore @JvmOverloads constructor(private val db: SqlDb, cfg: Fsrs.Conf
         db.exec("DELETE FROM sentence")
     }
 
-    /** A saved sentence: its id, its text and its ruby (the furigana as JSON). */
-    class SentenceRow(@JvmField val id: Long, @JvmField val text: String, @JvmField val rubyJson: String)
-
-    /** The saved sentences that match a search (the first [limit] of them, the newest first) and how many there are in all. */
-    class SentenceHits(@JvmField val rows: List<SentenceRow>, @JvmField val total: Int)
+    /** A saved sentence: its id, its text, its ruby (the furigana as JSON) and, for the sentence tab, the base forms of the words saved from it. */
+    class SentenceRow(@JvmField val id: Long, @JvmField val text: String, @JvmField val rubyJson: String, @JvmField val words: List<String>)
 
     /**
-     * The saved sentences that hold [query] in their text or in their reading (the furigana). The words of the sentence do not have to be saved words:
-     * a sentence is saved with at least one word, and it is the sentence that is searched here, not the words (what [list] does).
+     * The sentence tab of the word list: every saved sentence (or those that hold [query] in their text or their reading, the furigana: a word of the sentence
+     * does not have to be a saved word), the newest first or in the order of their reading, each with the words saved from it.
      */
-    fun sentencesLike(query: String, limit: Int): SentenceHits {
+    fun sentences(query: String, kanaOrder: Boolean): List<SentenceRow> {
         val q = query.trim { it <= ' ' }
-        if (q.isEmpty()) return SentenceHits(emptyList(), 0)
-        val like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        val out = ArrayList<SentenceRow>()
-        var total = 0
-        for (r in db.query("SELECT id, text, ruby FROM sentence WHERE text LIKE ? ESCAPE '\\' OR ruby LIKE ? ESCAPE '\\' ORDER BY id DESC", like, like)) {
+        val words = HashMap<Long, MutableList<String>>()
+        for (r in db.query("SELECT e.sentence_id, v.base_form FROM example e JOIN vocab v ON v.id=e.vocab_id ORDER BY e.created_at, v.id")) {
+            val l = words.getOrPut(num(r[0])) { ArrayList() }
+            val w = r[1] as String
+            if (w !in l) l.add(w)
+        }
+        val out = ArrayList<Pair<String, SentenceRow>>()
+        for (r in db.query("SELECT id, text, ruby FROM sentence ORDER BY id DESC")) {
             val text = r[1] as String
             val ruby = r[2] as String
-            // the ruby column also holds the JSON signs: the match is checked on the real text and the real reading
             val reading = RubyJson.decode(ruby, text).joinToString("") { g -> if (g[1].isEmpty()) g[0] else g[1] }
-            if (!text.contains(q, ignoreCase = true) && !reading.contains(q, ignoreCase = true)) continue
-            total++
-            if (out.size < limit) out.add(SentenceRow(num(r[0]), text, ruby))
+            if (q.isNotEmpty() && !text.contains(q, ignoreCase = true) && !reading.contains(q, ignoreCase = true)) continue
+            val id = num(r[0])
+            out.add(reading to SentenceRow(id, text, ruby, words[id] ?: emptyList()))
         }
-        return SentenceHits(out, total)
+        if (kanaOrder) out.sortBy { it.first } // stable: the same reading keeps the newest first
+        return out.map { it.second }
     }
 
     /** The text of a saved sentence, or null when there is none with this id. */
@@ -514,18 +523,27 @@ class SavedStore @JvmOverloads constructor(private val db: SqlDb, cfg: Fsrs.Conf
         return m
     }
 
-    fun list(query: String?, kanaOrder: Boolean): List<Vocab> {
+    /** The JMdict entries of the saved words: a meaning search in another language looks only at these (not at the whole dictionary). */
+    fun jmdictIds(): List<Long> = db.query("SELECT DISTINCT jmdict_id FROM vocab WHERE jmdict_id > 0").map { num(it[0]) }
+
+    /**
+     * The saved words, all of them or those that have [query] in the word, the reading or the English meaning (the sentences have a tab of their own:
+     * [sentences]), and (a meaning search in
+     * the dictionaries of other languages, [DictLangs.searchMeanings]) the words of the JMdict entries [alsoJmdict].
+     */
+    @JvmOverloads
+    fun list(query: String?, kanaOrder: Boolean, alsoJmdict: Collection<Long> = emptyList()): List<Vocab> {
         val order = if (kanaOrder) " ORDER BY v.reading, v.id" else " ORDER BY v.created_at DESC, v.id DESC"
         val sql = "SELECT v.id, v.base_form, v.reading, v.meaning_en, v.pos, v.created_at," +
             " (SELECT COUNT(*) FROM example e WHERE e.vocab_id=v.id), v.jmdict_id FROM vocab v"
         val rows: List<Array<Any?>> = if (query == null || query.trim { it <= ' ' }.isEmpty()) {
             db.query(sql + order)
         } else {
-            val like = "%" + query.trim { it <= ' ' }.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+            val like = likeContains(query.trim { it <= ' ' })
             db.query(
                 sql + " WHERE v.base_form LIKE ? ESCAPE '\\' OR v.reading LIKE ? ESCAPE '\\' OR v.meaning_en LIKE ? ESCAPE '\\'" +
-                    " OR v.id IN (SELECT e.vocab_id FROM example e JOIN sentence s ON s.id=e.sentence_id WHERE s.text LIKE ? ESCAPE '\\')" + order,
-                like, like, like, like
+                    (if (alsoJmdict.isEmpty()) "" else " OR v.jmdict_id IN (" + alsoJmdict.joinToString(",") + ")") + order,
+                like, like, like
             )
         }
         return rows.map { vocabOf(it) }

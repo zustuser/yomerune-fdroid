@@ -68,6 +68,16 @@ class Settings(c: Context) {
 
     fun setGlossLang(code: String) = sp.edit().putString("gloss_lang", code).apply()
 
+    /** The tab of the word list that was open last: 0 words, 1 sentences. */
+    fun wordsTab(): Int = if (sp.getInt("words_tab", 0) == 1) 1 else 0
+
+    fun setWordsTab(t: Int) = sp.edit().putInt("words_tab", if (t == 1) 1 else 0).apply()
+
+    /** Which dictionaries a meaning search of the word list reads besides the English meaning every word keeps: [SEARCH_ALL] (default), [SEARCH_ACTIVE], [SEARCH_ENGLISH]. */
+    fun meaningSearch(): Int = sp.getInt("meaning_search", SEARCH_ALL).coerceIn(SEARCH_ALL, SEARCH_ENGLISH)
+
+    fun setMeaningSearch(v: Int) = sp.edit().putInt("meaning_search", v.coerceIn(SEARCH_ALL, SEARCH_ENGLISH)).apply()
+
     /** The panel also works over Discord (docs/DISCORD_PLAN.md); the furigana under the bubbles never does. */
     fun discordOn(): Boolean = sp.getBoolean("discord_on", true)
 
@@ -75,6 +85,11 @@ class Settings(c: Context) {
     fun xOn(): Boolean = sp.getBoolean("x_on", false)
 
     fun setXOn(on: Boolean) = sp.edit().putBoolean("x_on", on).apply()
+
+    /** The chats of WeChat: off until the user switches it on (the service reads nothing of WeChat before); read like X, by the Japanese text of the tree. */
+    fun wechatOn(): Boolean = sp.getBoolean("wechat_on", false)
+
+    fun setWechatOn(on: Boolean) = sp.edit().putBoolean("wechat_on", on).apply()
 
     /** The entry of the text selection and share menus (SelectTextActivity): on until the user switches it off. The setting is kept here; the component follows it. */
     fun selectMenuOn(): Boolean = sp.getBoolean("select_menu_on", true)
@@ -105,6 +120,8 @@ class Settings(c: Context) {
         }
         // the old default of the session size was 30: until the settings are saved once with the new screen, a stored 30 is not a choice but the old default
         if (!sp.getBoolean("deck_cap_chosen", false) && o.cap == OLD_CAP_DEFAULT) o.cap = 0
+        // a preference of its own: an older version reads deck_extra only when it has the number of values it knows
+        o.newPlace = sp.getInt("deck_new_place", DeckOptions.NEW_AFTER).coerceIn(DeckOptions.NEW_AFTER, DeckOptions.NEW_BEFORE)
         return o
     }
 
@@ -115,7 +132,8 @@ class Settings(c: Context) {
     }
 
     fun setDeckOptions(o: DeckOptions) =
-        sp.edit().putString("deck_options", o.encode()).putString("deck_extra", o.encodeExtra()).putBoolean("deck_cap_chosen", true).apply()
+        sp.edit().putString("deck_options", o.encode()).putString("deck_extra", o.encodeExtra()).putBoolean("deck_cap_chosen", true)
+            .putInt("deck_new_place", o.newPlace).apply()
 
     /** Dark colours for the screens of the app (the overlay over LINE is not affected). Unset: like the phone. */
     fun darkTheme(systemDark: Boolean): Boolean = sp.getBoolean("dark_theme", systemDark)
@@ -202,6 +220,23 @@ class Settings(c: Context) {
 
     fun setQuizExcluded(s: Set<Long>) = sp.edit().putStringSet("quiz_excluded", s.map { it.toString() }.toHashSet()).apply()
 
+    /**
+     * The new cards that were left out of the quiz on [day] (「다시 보지 않기」 before they were ever answered). They count against that day's new cards like
+     * the ones answered: without this, leaving the quiz and coming back put other new cards in their place (the count of new cards went up). Stored as
+     * "day|id,id": only one day is kept.
+     */
+    fun droppedNew(day: Int): Set<Long> {
+        val v = sp.getString("quiz_dropped_new", null) ?: return emptySet()
+        val p = v.split('|', limit = 2)
+        if (p.size < 2 || p[0].toIntOrNull() != day) return emptySet()
+        return p[1].split(',').mapNotNull { it.toLongOrNull() }.toSet()
+    }
+
+    /** The new cards [day] has used: those first answered that day and those left out of the quiz that day ([droppedNew]). */
+    fun newCardsUsed(s: SavedStore, day: Int): Int = s.newCardsStartedOn(day) + droppedNew(day).size
+
+    fun setDroppedNew(day: Int, ids: Set<Long>) = sp.edit().putString("quiz_dropped_new", "$day|" + ids.joinToString(",")).apply()
+
     /** The way the quiz was taken last: 0 = flash cards, 1 = typing the word. */
     fun quizMode(): Int = if (sp.getInt("quiz_mode", 0) == 1) 1 else 0
 
@@ -211,6 +246,10 @@ class Settings(c: Context) {
     fun quizSwiped(): Boolean = sp.getBoolean("quiz_swiped", false)
 
     fun setQuizSwiped(v: Boolean) = sp.edit().putBoolean("quiz_swiped", v).apply()
+
+    /** The progress of a 기초문자 deck ([Kana.HIRA] or [Kana.KATA]) as [Kana.Progress.encode]'s text; kept here so it goes into the backup. */
+    fun kanaProgress(script: String): Kana.Progress = Kana.Progress.decode(sp.getString("kana_" + script, ""))
+    fun setKanaProgress(script: String, p: Kana.Progress) = sp.edit().putString("kana_" + script, p.encode()).apply()
 
     /**
      * Sentences typed right per study day, kept for [StudyStats.KEEP_DAYS] days ("day:count,…"). The single day of the first practice builds
@@ -270,8 +309,12 @@ class Settings(c: Context) {
 
     fun setTypingResume(text: String?) = sp.edit().apply { if (text == null) remove("typing_resume") else putString("typing_resume", text) }.apply()
 
-    private companion object {
-        const val OLD_CAP_DEFAULT = 30
-        const val FILE = "settings"
+    companion object {
+        /** [meaningSearch]: every installed dictionary, only the one whose meanings are shown, English only. */
+        const val SEARCH_ALL = 0
+        const val SEARCH_ACTIVE = 1
+        const val SEARCH_ENGLISH = 2
+        private const val OLD_CAP_DEFAULT = 30
+        private const val FILE = "settings"
     }
 }

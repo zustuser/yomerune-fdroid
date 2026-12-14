@@ -86,7 +86,9 @@ public final class CompatCheck {
         StringBuilder b = new StringBuilder();
         b.append("counts=").append(Arrays.toString(s.counts())).append('\n');
         for (boolean kana : new boolean[]{false, true}) {
-            for (String q : new String[]{null, "", "日本", "to live", "ニュース", "%", "_", "no such"}) {
+            // the reading, the meaning and the escaped wildcards: since 0.20.0 the word list no longer finds a word by the text of its sentences (the
+            // sentences have a tab of their own), so a word of a sentence ("日本" in 日本放送協会…) is not asked here: that part was a change on purpose
+            for (String q : new String[]{null, "", "にほん", "to live", "news", "%", "_", "no such"}) {
                 b.append("list(").append(q).append(",").append(kana).append(")=");
                 for (SavedStore.Vocab v : s.list(q, kana)) {
                     b.append(v.id).append(":").append(v.baseForm).append("/").append(v.reading).append("/").append(v.meaning).append("/").append(v.pos).append("/").append(v.createdAt).append("/").append(v.exampleCount).append(" ");

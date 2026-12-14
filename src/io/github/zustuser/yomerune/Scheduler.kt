@@ -68,8 +68,8 @@ object Scheduler {
     /** How many cards the session of `today` has (the number on the quiz button). */
     @JvmStatic
     @JvmOverloads
-    fun dueCount(s: SavedStore, deck: DeckOptions, today: Int, excluded: Set<Long> = emptySet()): Int =
-        queue(s.reviews(), today, deck, 0, s.newCardsStartedOn(today), s.reviewedCardsOn(today), excluded).size
+    fun dueCount(s: SavedStore, deck: DeckOptions, today: Int, excluded: Set<Long> = emptySet(), newUsed: Int = s.newCardsStartedOn(today)): Int =
+        queue(s.reviews(), today, deck, 0, newUsed, s.reviewedCardsOn(today), excluded).size
 
     /** A "random" order that is the same for the whole day, so a card does not move when the queue is built again. */
     @JvmStatic
@@ -198,9 +198,32 @@ object Scheduler {
         val reserve = minOf(freshAllowed, cap / NEW_SHARE) // a session of fewer than NEW_SHARE cards keeps no place for new cards
         val reviewsTaken = minOf(reviewAllowed, cap - reserve)
         val freshTaken = minOf(freshAllowed, cap - reviewsTaken)
-        val out = ArrayList<Card>(reviewsTaken + freshTaken)
-        out.addAll(due.subList(0, reviewsTaken))
-        out.addAll(fresh.subList(0, freshTaken))
+        return place(due.subList(0, reviewsTaken), fresh.subList(0, freshTaken), o.newPlace)
+    }
+
+    /**
+     * The reviews and the new cards of a session in the chosen order ([DeckOptions.newPlace]): after the reviews, before them, or spread evenly over the whole
+     * session (n new cards among t cards: the j-th stands at floor((j + 0.5) * t / n), the reviews fill the other places in their order). Each kind keeps its order.
+     */
+    @JvmStatic
+    fun place(reviews: List<Card>, news: List<Card>, where: Int): List<Card> {
+        val out = ArrayList<Card>(reviews.size + news.size)
+        when {
+            news.isEmpty() || reviews.isEmpty() || where == DeckOptions.NEW_AFTER -> {
+                out.addAll(reviews)
+                out.addAll(news)
+            }
+            where == DeckOptions.NEW_BEFORE -> {
+                out.addAll(news)
+                out.addAll(reviews)
+            }
+            else -> {
+                val total = reviews.size + news.size
+                var j = 0
+                var r = 0
+                for (k in 0 until total) out.add(if (j < news.size && k == ((j + 0.5) * total / news.size).toInt()) news[j++] else reviews[r++])
+            }
+        }
         return out
     }
 
@@ -263,8 +286,8 @@ object Scheduler {
     /** [leftToday] for the saved cards, as the quiz button, the home and the end of the quiz show it. */
     @JvmStatic
     @JvmOverloads
-    fun leftCount(s: SavedStore, deck: DeckOptions, today: Int, excluded: Set<Long> = emptySet()): Int =
-        leftToday(s.reviews(), today, deck, 0, s.newCardsStartedOn(today), s.reviewedCardsOn(today), excluded)
+    fun leftCount(s: SavedStore, deck: DeckOptions, today: Int, excluded: Set<Long> = emptySet(), newUsed: Int = s.newCardsStartedOn(today)): Int =
+        leftToday(s.reviews(), today, deck, 0, newUsed, s.reviewedCardsOn(today), excluded)
 
     /** A running session: grading, retrying failed cards a few cards later, and undo. */
     class Session @JvmOverloads constructor(cards: List<Card>, private val retryGap: Int = RETRY_GAP, private val cfg: Fsrs.Config = Fsrs.Config.DEFAULT) {

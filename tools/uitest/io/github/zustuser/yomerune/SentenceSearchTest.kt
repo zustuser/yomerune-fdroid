@@ -10,6 +10,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -64,38 +65,64 @@ class SentenceSearchTest {
         return out
     }
 
-    private fun search(query: String, onOpen: (Long) -> Unit = { }): Settings {
+    /** Opens the word list on [tab] (0 words, 1 sentences), types [query] and waits until the tab labels show [until] (the counts of the search). */
+    private fun search(query: String, until: String, tab: Int = 1, onOpen: (Long) -> Unit = { }): Settings {
         val settings = seed()
+        settings.setWordsTab(tab)
         AppTheme.apply(rule.activity)
         rule.setContent { WordsScreen(settings, { }, { }, { }, { }, onOpen) }
         rule.waitForIdle()
         rule.onNode(hasSetTextAction()).performTextInput(query)
-        rule.waitUntil(10_000) { texts().any { it.startsWith("검색된 문장") || it.contains("검색 결과가 없습니다") } }
+        rule.waitUntil(10_000) { texts().contains(until) }
         return settings
     }
 
     @Test fun aWordOfASentenceThatIsNotASavedWordFindsTheSentence() {
-        search("明日")
-        assertTrue(texts().toString(), texts().contains("검색된 문장 1개"))
-        assertTrue(rubyViews().toString(), rubyViews().contains(sentence))
+        search("明日", "단어 0")
+        assertTrue(texts().toString(), texts().contains("문장 1"))
+        rule.waitUntil(10_000) { rubyViews().contains(sentence) }
     }
 
     @Test fun theReadingOfTheSentenceFindsItToo() {
-        search("あした")
-        assertTrue(texts().toString(), texts().contains("검색된 문장 1개"))
+        search("あした", "단어 0")
+        assertTrue(texts().toString(), texts().contains("문장 1"))
     }
 
     @Test fun aSearchWithNoSentenceAndNoWordSaysSo() {
-        search("存在しない語")
+        search("存在しない語", "문장 0")
         assertTrue(texts().toString(), texts().contains("검색 결과가 없습니다."))
-        assertFalse(texts().toString(), texts().any { it.startsWith("검색된 문장") })
+        assertTrue(texts().toString(), texts().contains("단어 0"))
     }
 
     @Test fun aTapOnAFoundSentenceOpensItsPage() {
         var opened = -1L
-        search("明日") { opened = it }
+        search("明日", "단어 0", onOpen = { opened = it })
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("sentence-result").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("sentence-result").performClick()
-        assertEquals(Services.saved!!.sentencesLike("明日", 5).rows[0].id, opened)
+        assertEquals(Services.saved!!.sentences("明日", false)[0].id, opened)
+    }
+
+    /** The word tab looks at words only: 明日 is in the sentence of 予定, but it is not 予定's word, reading or meaning. The other tab says it has one. */
+    @Test fun theWordTabDoesNotFindAWordByItsSentence() {
+        search("明日", "단어 0", tab = 0)
+        assertTrue(texts().toString(), texts().contains("검색 결과가 없습니다."))
+        assertTrue(texts().toString(), texts().contains("문장 1"))
+        assertFalse(texts().toString(), texts().any { it.startsWith("予定") })
+    }
+
+    /** The sentence tab without a search: every sentence, big, with the words saved from it; the tab is remembered. */
+    @Test fun theSentenceTabShowsEverySentenceWithItsWords() {
+        val settings = seed()
+        settings.setWordsTab(1)
+        AppTheme.apply(rule.activity)
+        rule.setContent { WordsScreen(settings, { }, { }, { }, { }) }
+        rule.waitUntil(10_000) { texts().contains("문장 1") }
+        rule.waitUntil(10_000) { rubyViews().contains(sentence) }
+        assertTrue("the saved word under the sentence: " + texts(), texts().contains("予定"))
+        assertTrue(texts().toString(), texts().contains("문장 검색 (글자·읽기)"))
+        rule.onNodeWithText("단어 1").performClick()
+        rule.waitUntil(10_000) { texts().contains("단어·읽기·뜻 검색") }
+        assertEquals("the tab is kept", 0, settings.wordsTab())
     }
 
     @Test fun aTapOnTheExampleOfAWordOpensItsPage() {

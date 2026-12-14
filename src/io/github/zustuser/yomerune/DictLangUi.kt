@@ -51,6 +51,7 @@ fun DictLangPage(settings: Settings, onBack: () -> Unit) {
     var catalog by remember { mutableStateOf(DictLangs.catalog(context)) }
     var downloading by remember { mutableStateOf("") } // the id of the dictionary that is being downloaded
     var percent by remember { mutableIntStateOf(0) }
+    var search by remember { mutableIntStateOf(settings.meaningSearch()) }
     val cancel = remember { AtomicBoolean(false) }
     val installed by produceState(emptyList<GlossPack.Info>(), rev) { value = withContext(Dispatchers.IO) { DictLangs.installed(context) } }
     val active = settings.glossLang().let { a -> if (a == "eng" || installed.any { it.lang == a } || installed.isEmpty()) a else "eng" }
@@ -222,6 +223,20 @@ fun DictLangPage(settings: Settings, onBack: () -> Unit) {
             }
         }
         Footer("고른 언어의 뜻이 없는 단어는 영어 뜻으로 보입니다. 오버레이 패널, 단어장, 퀴즈에 적용됩니다. 단어를 저장할 때 적히는 뜻과 내보내기(CSV · Anki)는 늘 영어입니다")
+
+        Header("뜻 검색")
+        Group {
+            row {
+                ChoiceRow(
+                    "단어장에서 뜻으로 찾을 때", "단어는 영어 뜻으로 저장되지만, 받아 둔 사전의 뜻으로도 찾을 수 있습니다. 다른 언어로 찾은 단어에는 그 언어 이름이 붙습니다",
+                    listOf("설치한 모든 사전", "뜻 표시 언어만", "영어만"), search
+                ) {
+                    search = it
+                    settings.setMeaningSearch(it)
+                }
+            }
+        }
+        Footer("예: 한국어 사전을 받았다면 단어장에서 「계획」을 검색해 「予定」을 찾습니다. 영어 뜻은 어느 쪽을 골라도 늘 함께 찾습니다")
 
         Header("사전 받기")
         Group(dictRows(false))

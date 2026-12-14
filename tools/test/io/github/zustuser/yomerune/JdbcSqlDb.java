@@ -14,9 +14,17 @@ import java.util.Properties;
 /** SqlDb on top of sqlite-jdbc. Test code only (not part of the APK). */
 final class JdbcSqlDb implements SqlDb {
     private final Connection c;
+    /** Query arguments as TEXT, like the phone did before 0.20.4 (the DB self-check compares the two ways); typed otherwise, like the phone now. */
+    private boolean text;
 
     private JdbcSqlDb(Connection c) {
         this.c = c;
+    }
+
+    static JdbcSqlDb openText(String url) {
+        JdbcSqlDb d = open(url, true);
+        d.text = true;
+        return d;
     }
 
     static JdbcSqlDb open(String url, boolean foreignKeys) {
@@ -41,6 +49,15 @@ final class JdbcSqlDb implements SqlDb {
         return ps;
     }
 
+    // no @Override: the compat check also compiles this file against the Java original's SqlDb, which has no close()
+    public void close() {
+        try {
+            c.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     @Override
     public void exec(String sql, Object... args) {
         try (PreparedStatement ps = prepare(sql, args)) {
@@ -50,9 +67,16 @@ final class JdbcSqlDb implements SqlDb {
         }
     }
 
+    /** Every argument of a query as TEXT, like AndroidSqlDb.query (rawQuery takes strings): MIN(day)=? fails here as it does on the phone. */
+    private PreparedStatement prepareQuery(String sql, Object[] args) throws SQLException {
+        PreparedStatement ps = c.prepareStatement(sql);
+        for (int i = 0; i < args.length; i++) ps.setString(i + 1, String.valueOf(args[i]));
+        return ps;
+    }
+
     @Override
     public List<Object[]> query(String sql, Object... args) {
-        try (PreparedStatement ps = prepare(sql, args); ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = text ? prepareQuery(sql, args) : prepare(sql, args); ResultSet rs = ps.executeQuery()) {
             ResultSetMetaData md = rs.getMetaData();
             List<Object[]> out = new ArrayList<>();
             while (rs.next()) {

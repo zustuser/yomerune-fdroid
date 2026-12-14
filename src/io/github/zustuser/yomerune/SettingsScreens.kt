@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -200,31 +202,6 @@ private fun AppSettingsTab(settings: Settings, nav: (String) -> Unit) {
         if (testResult.isNotEmpty()) row { TText(testResult, 15f, modifier = Modifier.padding(16.dp, 12.dp)) }
     }
 
-    Header("Discord")
-    Group {
-        row { CheckRow("Discord에서도 오버레이 패널 쓰기", "Discord 채팅의 일본어 문장을 패널에 모아 단어장을 만듭니다. 말풍선 아래 후리가나는 LINE에서만 나옵니다", settings.discordOn()) { settings.setDiscordOn(it); rev++ } }
-        row {
-            ActionRow("화면 구조 진단 시작 (Discord · X)") {
-                YomeruneService.lastDump = ""
-                YomeruneService.dumpRequested = true
-                TrViews.toast(context, "Discord나 X를 열어 읽을 화면(채팅, 게시물, DM)을 잠깐 보여 준 뒤 돌아와서 「진단 결과 복사」를 누르세요", Toast.LENGTH_LONG).show()
-            }
-        }
-        row {
-            ActionRow("진단 결과 복사") {
-                val d = YomeruneService.lastDump
-                if (d.isEmpty()) {
-                    TrViews.toast(context, "진단 결과가 아직 없습니다. 진단을 시작하고 Discord나 X 화면을 잠깐 보여 주세요", Toast.LENGTH_LONG).show()
-                } else {
-                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("discord-tree", d))
-                    TrViews.toast(context, "복사했습니다. 메시지에 붙여 넣어 보내 주세요", Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-    }
-    Footer("진단 결과에는 지금 Discord나 X 화면에 보이는 글자(메시지·게시물 일부)가 들어 있으니, 보내기 전에 한 번 읽어 보세요. 복사만 하고 어디로도 보내지 않습니다")
-
     Header("글자 선택 메뉴")
     Group {
         row {
@@ -240,8 +217,10 @@ private fun AppSettingsTab(settings: Settings, nav: (String) -> Unit) {
         }
     }
 
-    Header("X (Twitter)")
+    // the other chat apps: only the panel (the furigana under the bubbles are LINE's); only the screens of the apps switched on are read
+    Header("다른 채팅 앱")
     Group {
+        row { CheckRow("Discord에서도 오버레이 패널 쓰기", "Discord 채팅의 일본어 문장을 패널에 모아 단어장을 만듭니다. 말풍선 아래 후리가나는 LINE에서만 나옵니다", settings.discordOn()) { settings.setDiscordOn(it); rev++ } }
         row {
             CheckRow(
                 "X에서도 오버레이 패널 쓰기", "X의 게시물과 DM에 보이는 일본어 문장을 패널에 모아 단어장을 만듭니다. 번역해서 보이는 문장도 읽습니다. 아직 시험 단계라 읽는 규칙이 틀릴 수 있습니다",
@@ -251,8 +230,14 @@ private fun AppSettingsTab(settings: Settings, nav: (String) -> Unit) {
                 rev++
             }
         }
+        row {
+            CheckRow("WeChat에서도 오버레이 패널 쓰기", "WeChat 채팅의 일본어 문장을 패널에 모아 단어장을 만듭니다. 아직 시험 단계라 읽는 규칙이 틀릴 수 있습니다", settings.wechatOn()) {
+                settings.setWechatOn(it)
+                rev++
+            }
+        }
     }
-    Footer("X는 일본어가 든 글자를 모두 읽는 기본 규칙으로 읽습니다. 이름 같은 것이 섞이면 위의 「화면 구조 진단」을 보내 주세요. 읽는 앱이 늘어나므로 켜기 전에 「개인정보와 접근성」의 안내를 읽어 주세요")
+    Footer("말풍선 아래 후리가나는 LINE에서만 나오고, 다른 앱에서는 읽은 문장과 단어를 패널에 보여 줍니다. 켠 앱의 화면만 읽습니다. 읽는 앱이 늘어나므로 켜기 전에 「개인정보와 접근성」의 안내를 확인하세요")
 
     Header("")
     Group {
@@ -322,6 +307,12 @@ private fun DeckSettingsTab(settings: Settings) {
     Group {
         row { ChoiceRow("새 카드", "새 카드를 내는 순서", listOf("저장한 순서", "무작위"), o.newOrder) { o.newOrder = it; save() } }
         row { ChoiceRow("복습 카드", "복습 카드를 내는 순서", listOf("기한 지난 순", "무작위"), o.reviewOrder) { o.reviewOrder = it; save() } }
+        row {
+            ChoiceRow(
+                "새 카드가 나오는 자리", "새 카드를 복습의 어디에 넣을지: 복습을 다 한 뒤 / 복습 사이사이에 고르게 섞어서(복습 도중에 새 카드가 나옵니다) / 복습보다 먼저",
+                listOf("복습 뒤", "복습 사이사이", "복습 앞"), o.newPlace
+            ) { o.newPlace = it; save() }
+        }
     }
     Header("복습 알고리즘 (FSRS)")
     Group {
@@ -591,16 +582,18 @@ fun BracketPage(settings: Settings, onBack: () -> Unit) {
 }
 
 @Composable
-fun AboutPage(onBack: () -> Unit) {
+fun AboutPage(onDeveloper: () -> Unit = { }, onBack: () -> Unit) {
     val context = LocalContext.current
     SubPage("정보 · 라이선스", onBack) {
         Header("yomerune")
         Group {
             row { RowItem("만든 사람", "zustuser · zustuser@proton.me") }
-            row { RowItem("버전", versionLabel(context).removePrefix("v")) }
+            row {
+                Box(Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onDeveloper() }) }) { RowItem("버전", versionLabel(context).removePrefix("v")) }
+            }
             row { RowItem("라이선스", "앱의 코드는 Apache License 2.0, 사전 데이터는 CC BY-SA 4.0입니다") }
         }
-        Footer("LINE · LY Corporation · Discord · X와 무관한 비공식 개인용 도구입니다.")
+        Footer("LINE · LY Corporation · Discord · X · WeChat과 무관한 비공식 개인용 도구입니다.")
         Header("사용한 자료")
         BulletList(Licenses.CREDITS)
         Footer("제3자 고지문의 전문(영어)은 이 화면 아래쪽에 이어서 나옵니다.")

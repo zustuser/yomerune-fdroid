@@ -22,8 +22,8 @@ android {
         // Play needs API 36 (docs/PLAY_STORE.md section 3). compileSdk stays 34: this machine's aapt2 cannot read a newer android.jar. Edge-to-edge:
         // every screen already pads for the system bars (systemBarsPadding).
         targetSdk = 36
-        versionCode = 71
-        versionName = "0.19.7-kt"
+        versionCode = 86
+        versionName = "0.21.4-kt"
     }
 
     // The signing key is not in the repository: YOMERUNE_STORE_FILE, YOMERUNE_STORE_PASSWORD, YOMERUNE_KEY_ALIAS and YOMERUNE_KEY_PASSWORD come from

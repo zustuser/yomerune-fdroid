@@ -5,8 +5,10 @@ import java.sql.DriverManager
 import java.sql.Types
 
 /** SqlDb on sqlite-jdbc for the UI tests (Robolectric has no SQLite native library for this machine's CPU). Test code only. */
-class TestSqlDb : SqlDb {
-    private val c: Connection = DriverManager.getConnection("jdbc:sqlite::memory:", java.util.Properties().apply { setProperty("foreign_keys", "true") })
+class TestSqlDb(url: String = "jdbc:sqlite::memory:") : SqlDb {
+    private val c: Connection = DriverManager.getConnection(url, java.util.Properties().apply { setProperty("foreign_keys", "true") })
+
+    override fun close() = c.close()
 
     private fun prepare(sql: String, args: Array<out Any?>) = c.prepareStatement(sql).also { ps ->
         for (i in args.indices) {
@@ -19,7 +21,7 @@ class TestSqlDb : SqlDb {
     }
 
     override fun query(sql: String, vararg args: Any?): List<Array<Any?>> {
-        prepare(sql, args).use { ps ->
+        prepare(sql, args).use { ps -> // typed, like AndroidSqlDb.query since 0.20.4
             ps.executeQuery().use { rs ->
                 val n = rs.metaData.columnCount
                 val out = ArrayList<Array<Any?>>()

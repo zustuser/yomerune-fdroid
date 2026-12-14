@@ -23,8 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
@@ -32,9 +34,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
@@ -132,6 +139,9 @@ class MainActivity : ComponentActivity() {
                     SentenceAddScreen(settings, given ?: "", ::pop, locked = given != null)
                 }
                 "typing" -> TypingScreen(settings, ::pop, { push("settings:2") })
+                "kana" -> KanaHomeScreen(settings, ::pop) { script -> push("kdeck:$script") }
+                "kdeck" -> top.substringAfter(":", Kana.HIRA).let { script -> KanaDeckScreen(settings, script, ::pop) { more -> push("kquiz:$script" + if (more) ":more" else "") } }
+                "kquiz" -> top.substringAfter(":", Kana.HIRA).split(":").let { a -> KanaQuizScreen(settings, a[0], ::pop, more = a.getOrNull(1) == "more") }
                 "stats" -> StatsScreen(settings, ::pop)
                 "settings" -> SettingsScreen(
                     settings, top.substringAfter(":", "0").toIntOrNull() ?: 0,
@@ -142,7 +152,8 @@ class MainActivity : ComponentActivity() {
                 "lang" -> LanguagePage(settings, ::pop)
                 "backup" -> BackupPage(settings, ::pop)
                 "dictlang" -> DictLangPage(settings, ::pop)
-                "about" -> AboutPage(::pop)
+                "about" -> AboutPage(onDeveloper = { push("dev") }, onBack = ::pop)
+                "dev" -> DevPage(settings, ::pop)
                 "consent" -> ConsentScreen(settings, { push("policy") }) { if (stack.size > 1) pop() else path = "home" }
                 "privacy" -> PrivacyPage(settings, ::pop, ::push)
                 "policy" -> PolicyPage(::pop)
@@ -163,14 +174,38 @@ fun isServiceEnabled(c: Context): Boolean {
     return s != null && s.contains(c.packageName + "/")
 }
 
-private class HomeData(val words: Int, val due: Int, val pool: Int, val today: Int, val a11y: Boolean, val study: StudyData)
+private class HomeData(val words: Int, val due: Int, val pool: Int, val today: Int, val a11y: Boolean, val study: StudyData, val kana: KanaSummary)
 
 /** The home page: the word list and the typing practice as two cards (the typing card shows the sentences typed today). */
 @Composable
 fun HomeScreen(settings: Settings, nav: (String) -> Unit) {
     val context = LocalContext.current
     var data by remember { mutableStateOf<HomeData?>(null) }
-    LaunchedEffect(Unit) {
+    // the numbers are read again whenever the page is shown again (back from the background the next day, back from the quiz) and when
+    // the day of the deck turns while the page stays on screen; before, they were read once and the 단어장 card kept yesterday's 100 %
+    var tick by remember { mutableIntStateOf(0) }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        var replay = owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) // an observer added to a resumed page is told about that resume at once
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (replay) replay = false else tick++
+            }
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(data) {
+        val shown = data?.study?.today ?: return@LaunchedEffect
+        while (true) {
+            delay(60_000L)
+            if (Scheduler.today(settings.deckOptions()) != shown) {
+                tick++
+                break
+            }
+        }
+    }
+    LaunchedEffect(tick) {
         data = withContext(Dispatchers.IO) {
             try {
                 Services.ensureSaved()
@@ -179,7 +214,7 @@ fun HomeScreen(settings: Settings, nav: (String) -> Unit) {
                 val opts = settings.typingOptions()
                 val excluded = settings.typingExcluded()
                 val pool = typingPool(s.typingSentences(), excluded, opts).size
-                HomeData(Services.INDEX.size, study.left, pool, study.history.t(study.today), isServiceEnabled(context), study)
+                HomeData(Services.INDEX.size, study.left, pool, study.history.t(study.today), isServiceEnabled(context), study, kanaSummary(settings))
             } catch (e: Exception) {
                 null
             }
@@ -210,6 +245,12 @@ fun HomeScreen(settings: Settings, nav: (String) -> Unit) {
             "⌨", "타자연습", if (d == null) null else "오늘 ${d.today}문장",
             if (d == null || d.pool == 0) "연습할 문장이 없습니다" else "저장한 문장으로 연습 · 연습할 문장 ${d.pool}개", Modifier.padding(top = 12.dp), highlightBadge = (d?.today ?: 0) > 0
         ) { nav("typing") }
+        // 기초문자 (docs/KANA_PLAN.md): the two kana decks, third below the typing practice; a thin あ like the line icons of the other cards.
+        // No 「오늘 N장」 badge (user decision 2026-12-14): the two rates are enough here, the page inside shows today's cards.
+        HomeCard(
+            "あ", "기초문자", null,
+            if (d == null) "" else "히라가나 ${d.kana.hira}% · 가타카나 ${d.kana.kata}%", Modifier.padding(top = 12.dp), iconWeight = FontWeight.Light
+        ) { nav("kana") }
         TText(
             if (settings.consent() == Consent.DECLINED) "접근성 서비스 사용에 동의하지 않음 · 단어장만 사용 중" else if (d != null && d.a11y) "접근성 서비스 켜짐" else "접근성 서비스 꺼짐", 12.5f, Ui.muted,
             modifier = Modifier.padding(start = 4.dp, top = 16.dp)
@@ -228,12 +269,12 @@ private fun HomeNotice(title: String, text: String, action: String?, warning: Bo
 }
 
 @Composable
-private fun HomeCard(icon: String, title: String, badge: String?, subtitle: String, modifier: Modifier, highlightBadge: Boolean = false, onClick: () -> Unit) {
+fun HomeCard(icon: String, title: String, badge: String?, subtitle: String, modifier: Modifier, highlightBadge: Boolean = false, iconWeight: FontWeight? = null, onClick: () -> Unit) {
     Row(
         modifier.fillMaxWidth().background(Ui.card, RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(48.dp).background(Ui.tint, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) { Text(icon, fontSize = 24.sp, color = Ui.accent) }
+        Box(Modifier.size(48.dp).background(Ui.tint, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) { Text(icon, fontSize = 24.sp, color = Ui.accent, fontWeight = iconWeight) }
         Column(Modifier.weight(1f).padding(start = 14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TText(title, 18f, bold = true)

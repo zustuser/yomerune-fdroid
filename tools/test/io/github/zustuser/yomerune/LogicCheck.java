@@ -60,6 +60,44 @@ public class LogicCheck {
             {"あの方が来た", "方", "かた"},
             {"私の方が好き", "方", "ほう"},
             {"二人の間", "間", "あいだ"},
+            // 間 after a verb or an auxiliary is あいだ (user report 2026-12-08: 間 was always ま); set phrases keep ま
+            {"待っている間に本を読んだ", "間", "あいだ"},
+            {"知らない間に終わっていた", "間", "あいだ"},
+            {"日本にいる間に富士山に登りたい", "間", "あいだ"},
+            {"食べる間に話そう", "間", "あいだ"},
+            {"寝ている間も考えていた", "間", "あいだ"},
+            {"この間はありがとう", "この間", "このあいだ"},
+            {"その間、何をしていたの", "その間", "そのあいだ"},
+            {"少し間を置いてから話した", "間", "ま"},
+            {"間が悪いね", "間", "ま"},
+            {"瞬く間に広がった", "間", "ま"},
+            {"知らぬ間に寝ていた", "間", "ま"},
+            {"休む間もない", "間", "ま"},
+            {"あっという間に終わった", "あっという間に", "あっというまに"},
+            // 後: あと after a verb or の and at the start, のち in the weather and in a story, ご after a number (user request 2026-12-11)
+            {"食べた後で歯を磨く", "後", "あと"},
+            {"仕事の後に飲みに行こう", "後", "あと"},
+            {"宿題をした後、ゲームをした", "後", "あと"},
+            {"後から行くね", "後", "あと"},
+            {"後は任せた", "後", "あと"},
+            {"後3日で休みだ", "後", "あと"},
+            {"一番後に並ぶ", "後", "あと"},
+            {"明日は晴れ後曇りです", "後", "のち"},
+            {"彼は後に有名な作家になった", "後", "のち"},
+            {"後の世に伝える", "後", "のち"},
+            {"三年後に会おう", "後", "ご"},
+            {"一週間後、また会おう", "後", "ご"},
+            {"その後どうなったの？", "その後", "そのあと"},
+            // 他: ほか before a particle (user report 2026-12-13: 他には食べないの？ read た); た after a name before a number, and in words of their own
+            {"他には食べないの？", "他", "ほか"},
+            {"他の人に聞いて", "他", "ほか"},
+            {"他に何かある？", "他", "ほか"},
+            {"他はどう？", "他", "ほか"},
+            {"他だけど、これも", "他", "ほか"},
+            {"この他にもある", "他", "ほか"},
+            {"山田他3名が参加した", "他", "た"},
+            {"他人のこと", "他人", "たにん"},
+            {"その他の質問", "その他", "そのた"},
             {"出口", "出口", "でぐち"},
             {"日本に行く", "日本", "にほん"},
         };
@@ -108,6 +146,90 @@ public class LogicCheck {
         eq(Consent.notice(Consent.NONE, false, true), Consent.Notice.ADVANCED_PROTECTION, "also before the question");
     }
 
+    // ---------------------------------------------------------------- the developer page: DB self-check probes, screen measurement
+    static void devTools() {
+        java.util.List<DbSelfCheck.Probe> now = DbSelfCheck.run(JdbcSqlDb.openText("jdbc:sqlite::memory:"));
+        java.util.List<DbSelfCheck.Probe> typed = DbSelfCheck.run(JdbcSqlDb.open("jdbc:sqlite::memory:", true));
+        StringBuilder nowBad = new StringBuilder(), typedBad = new StringBuilder();
+        for (DbSelfCheck.Probe p : now) if (!p.ok) nowBad.append(p.name).append(' ');
+        for (DbSelfCheck.Probe p : typed) if (!p.ok) typedBad.append(p.name).append(' ');
+        eq(now.size(), 8, "eight probes");
+        eq(nowBad.toString(), "식과 숫자 비교 빈 값 ", "TEXT arguments (the phone today): an expression and a null fail, the rest works");
+        eq(typedBad.toString(), "", "typed arguments: every probe works");
+        check(DbSelfCheck.report("test", now, typed).contains("식과 숫자 비교 (MIN(x) = ?)  text: FAIL 0  typed: OK"), "the report has both answers of a probe");
+        // a measurement of a screen
+        java.util.List<ChatNodes.Node> nodes = new java.util.ArrayList<>();
+        nodes.add(new ChatNodes.Node(null, null, "FrameLayout", false, false, 0, 0, 0, 1080, 2000, null, null, null));
+        nodes.add(new ChatNodes.Node("明日は学校です", null, "TextView", false, true, 3, 10, 100, 900, 160, "RecyclerView", "RelativeLayout", "com.tencent.mm:id/bkl"));
+        nodes.add(new ChatNodes.Node("了解", null, "TextView", false, true, 3, 10, 200, 900, 260, "RecyclerView", "RelativeLayout", "com.tencent.mm:id/bkl"));
+        nodes.add(new ChatNodes.Node("OK", null, "TextView", false, true, 2, 10, 300, 900, 360, null, null, null));
+        ChatNodes.Measure m = ChatNodes.measure("com.tencent.mm", nodes, 18, 2, 1, false, false);
+        eq(m.nodes, 4, "measure: the nodes");
+        eq(m.depth, 4, "measure: the depth (levels)");
+        eq(m.japanese, 2, "measure: the nodes with Japanese (了解 is CJK too)");
+        eq(m.topIds.get(0).getFirst() + " x" + m.topIds.get(0).getSecond(), "(no id) x2", "measure: nodes without an id are counted together (a tie goes by name)");
+        eq(m.topIds.get(1).getFirst() + " x" + m.topIds.get(1).getSecond(), "bkl x2", "measure: a view id without its package");
+        check(m.report("now").startsWith("yomerune screen measurement · com.tencent.mm · now\nread 18 ms · pick 2 ms · nodes 4 · depth 4"), "measure: the report starts with the numbers");
+    }
+
+    /** 기초문자 (docs/KANA_PLAN.md): the two decks, today's cards, the 학습률 and the text the progress is kept in. */
+    static void kana() {
+        eq(Kana.HIRAGANA.size(), 104, "kana: 104 characters");
+        eq(Kana.KATAKANA.size(), 104, "kana: the same in katakana");
+        int places = 0;
+        for (Kana.Row r : Kana.ROWS) for (Integer id : r.cells) if (id != null) places++;
+        eq(places, 104, "kana: the table holds every character once");
+        eq(Kana.HIRAGANA.stream().filter(c -> c.group == 0).count(), 46L, "kana: 46 basic");
+        eq(Kana.HIRAGANA.stream().filter(c -> c.group == 1).count(), 25L, "kana: 25 voiced");
+        eq(Kana.HIRAGANA.stream().filter(c -> c.group == 2).count(), 33L, "kana: 33 combined");
+        eq(Kana.katakana("きゃを"), "キャヲ", "kana: hiragana to katakana, small ゃ too");
+        Kana.Char shi = Kana.KATAKANA.get(11);
+        eq(shi.ch + " " + shi.other + " " + shi.romaji, "シ し shi", "kana: a katakana card knows its hiragana and romaji");
+        int today = 20000;
+        Kana.Progress p = new Kana.Progress();
+        List<Integer> q = Kana.queue(p, today);
+        eq(q.size(), Kana.NEW_PER_DAY, "kana: a new deck gives the new characters of a day");
+        eq(q.get(0), 0, "kana: in the order of the table (あ first)");
+        Scheduler.State s = Kana.answer(p, Kana.HIRA, 0, Scheduler.GOOD, today);
+        check(s.dueDay > today, "kana: known on the first sight goes to review");
+        eq(Kana.stateOf(p.entries.get(0)), Kana.REVIEW, "kana: in review under 14 days");
+        eq(Kana.newDoneOn(p, today), 1, "kana: one new character used today");
+        eq(Kana.queue(p, today).size(), Kana.NEW_PER_DAY - 1, "kana: the day allows one new character less");
+        Kana.answer(p, Kana.HIRA, 1, Scheduler.AGAIN, today);
+        eq(Kana.stateOf(p.entries.get(1)), Kana.LEARNING, "kana: not known is still being learned");
+        check(Kana.queue(p, today).contains(1), "kana: a character not known is due again today");
+        eq(Kana.ratePercent(p), 0, "kana: nothing at 14 days yet");
+        eq(Kana.more(p).size(), Kana.MORE, "kana: five more new characters at a time");
+        eq(Kana.more(p).get(0), 2, "kana: the next characters never answered (1 was answered, even if not known)");
+        // 46 characters at an interval of 14 days or more: 46 / 104 = 44 %
+        for (int id = 0; id < 46; id++) {
+            Scheduler.State l = new Scheduler.State();
+            l.reps = 4; l.fstate = Fsrs.REVIEW; l.lastDay = today; l.dueDay = today + 14 + (id % 3); l.stability = 20; l.difficulty = 5;
+            p.entries.put(id, new Kana.Entry(l, today - 30));
+        }
+        eq(Kana.learned(p), 46, "kana: 46 learned");
+        eq(Kana.ratePercent(p), 44, "kana: the 학습률 is 44 %");
+        eq(Kana.stateOf(p.entries.get(5)), Kana.LONG, "kana: 14 days or more");
+        // the text the progress is kept in
+        Kana.Progress back = Kana.Progress.decode(p.encode());
+        eq(back.entries.size(), p.entries.size(), "kana: the text keeps every character");
+        eq(back.encode(), p.encode(), "kana: the text reads back the same");
+        eq(Kana.Progress.decode("x\ty\n999\t1\t1\t0\t1\t2\t1\t2\t1.0\t5.0\n").entries.size(), 0, "kana: a broken line and an unknown id are skipped");
+        eq(Kana.Progress.decode(null).entries.size(), 0, "kana: no text is an empty deck");
+        // the texts of the pages in the three languages
+        Tr.setLanguage("ja");
+        eq(Tr.t("기초문자").toString(), "基礎文字", "kana: the name in Japanese");
+        eq(Tr.t("학습률 44%").toString(), "習得率 44%", "kana: the badge in Japanese");
+        eq(Tr.t("104자 · 오늘 10장").toString(), "104文字 · 今日 10枚", "kana: the card line in Japanese");
+        eq(Tr.t("히라가나 단어장").toString(), "ひらがな単語帳", "kana: the deck title in Japanese");
+        Tr.setLanguage("en");
+        eq(Tr.t("히라가나 44% · 가타카나 0%").toString(), "Hiragana 44% · Katakana 0%", "kana: the home card in English");
+        eq(Tr.t("퀴즈 시작 (5장)").toString(), "Start the quiz (5)", "kana: the quiz button in English");
+        eq(Tr.t("새 글자 더 하기 (5장)").toString(), "5 more new characters", "kana: five more in English");
+        eq(Tr.t("복습 간격 16일").toString(), "Review interval 16 days", "kana: the interval in English");
+        Tr.setLanguage("ko");
+    }
+
     public static void main(String[] a) throws Exception {
         Tr.install(LogicCheck::langFile);
         try (FileInputStream in = new FileInputStream(a[0])) {
@@ -118,6 +240,7 @@ public class LogicCheck {
             check(problems.isEmpty(), "reading_rules.txt has no problems: " + problems);
         }
         readingRules();
+        kana();
         consentRules();
         rubyJson();
         csv();
@@ -144,6 +267,7 @@ public class LogicCheck {
         appPalette();
         bubbleStyle();
         dbCompat();
+        devTools();
         System.out.println((fails == 0 ? "ALL OK" : "FAILURES: " + fails) + " (" + total + " checks)");
         if (fails > 0) {
             System.exit(1);
@@ -236,21 +360,20 @@ public class LogicCheck {
         // list / search / sort
         eq(s.list("がっこう", false).size(), 1, "search by reading");
         eq(s.list("school", false).size(), 1, "search by meaning");
-        eq(s.list("明日の", false).size(), 1, "search by sentence text");
+        eq(s.list("明日の", false).size(), 0, "a word is not found by its sentence any more (the sentence tab finds sentences)");
+        eq(s.sentences("明日の", false).size(), 1, "the sentence tab finds it");
         eq(s.list("100%", false).size(), 0, "LIKE wildcard is escaped");
         // ---- the search finds the saved sentences too, also by a word of the sentence that is not saved (0.19.6)
         {
-            SavedStore.SentenceHits h = s.sentencesLike("明日", 30);
-            eq(h.total, 1, "a word of a saved sentence that is not a saved word finds the sentence");
-            eq(h.rows.get(0).text, S2, "and it is the sentence");
-            eq(s.sentencesLike("学校", 30).total, 2, "a word that is in two sentences finds both");
-            eq(s.sentencesLike("学校", 30).rows.get(0).text, S2, "the newest sentence first");
-            eq(s.sentencesLike("学校", 1).rows.size(), 1, "only the first [limit] sentences are given");
-            eq(s.sentencesLike("学校", 1).total, 2, "but the number of all of them");
-            eq(s.sentencesLike("  ", 30).total, 0, "a blank search finds nothing");
-            eq(s.sentencesLike("100%", 30).total, 0, "the wildcard of LIKE is escaped");
-            eq(s.sentencesLike("存在しない語", 30).total, 0, "a word that is in no sentence finds none");
-            eq(s.sentenceText(h.rows.get(0).id), S2, "the text of a sentence by its id");
+            java.util.List<SavedStore.SentenceRow> h = s.sentences("明日", false);
+            eq(h.size(), 1, "a word of a saved sentence that is not a saved word finds the sentence");
+            eq(h.get(0).text, S2, "and it is the sentence");
+            eq(s.sentences("学校", false).size(), 2, "a word that is in two sentences finds both");
+            eq(s.sentences("学校", false).get(0).text, S2, "the newest sentence first");
+            eq(s.sentences("  ", false).size(), s.counts()[1], "a blank search gives every sentence (the sentence tab)");
+            eq(s.sentences("100%", false).size(), 0, "a % is a plain character");
+            eq(s.sentences("存在しない語", false).size(), 0, "a word that is in no sentence finds none");
+            eq(s.sentenceText(h.get(0).id), S2, "the text of a sentence by its id");
             eq(s.sentenceText(999999L), null, "no sentence with an id that does not exist");
         }
         eq(s.list(null, true).get(0).reading, "がっこう", "kana order");
@@ -2573,6 +2696,48 @@ public class LogicCheck {
         eq(DeckOptions.stepped(5, -1, DeckOptions.R_CAP), 0, "one step down from 5 is 0: no limit");
         eq(DeckOptions.stepped(0, -1, DeckOptions.R_CAP), 0, "not below 0");
         eq(DeckOptions.stepped(0, 1, DeckOptions.R_CAP), 5, "one step up from no limit is a limit of 5");
+
+        // where the new cards stand among the reviews (DeckOptions.newPlace)
+        {
+            java.util.List<Scheduler.Card> rv = new java.util.ArrayList<>(), nw = new java.util.ArrayList<>();
+            for (int i = 1; i <= 40; i++) rv.add(new Scheduler.Card(i, new Scheduler.State()));
+            for (int i = 101; i <= 110; i++) nw.add(new Scheduler.Card(i, new Scheduler.State()));
+            java.util.List<Scheduler.Card> after = Scheduler.place(rv, nw, DeckOptions.NEW_AFTER), before = Scheduler.place(rv, nw, DeckOptions.NEW_BEFORE);
+            java.util.List<Scheduler.Card> mixed = Scheduler.place(rv, nw, DeckOptions.NEW_MIXED);
+            eq(after.get(40).vocabId, 101L, "after: the first new card follows the 40 reviews");
+            eq(before.get(0).vocabId, 101L, "before: the new cards come first");
+            eq(before.get(10).vocabId, 1L, "and then the reviews");
+            eq(mixed.size(), 50, "mixed: nothing lost");
+            int firstNew = -1, lastNew = -1;
+            StringBuilder ro = new StringBuilder(), no = new StringBuilder();
+            for (int k = 0; k < mixed.size(); k++) {
+                long id = mixed.get(k).vocabId;
+                if (id > 100) { if (firstNew < 0) firstNew = k; lastNew = k; no.append(id).append(' '); } else ro.append(id).append(' ');
+            }
+            eq(firstNew, 2, "mixed: the first new card is the 3rd card");
+            eq(lastNew, 47, "mixed: the last new card is the 48th");
+            StringBuilder want = new StringBuilder();
+            for (int i = 1; i <= 40; i++) want.append(i).append(' ');
+            eq(ro.toString(), want.toString(), "mixed: the reviews keep their order");
+            eq(no.toString(), "101 102 103 104 105 106 107 108 109 110 ", "mixed: the new cards keep their order");
+            eq(Scheduler.place(rv.subList(0, 0), nw, DeckOptions.NEW_MIXED).size(), 10, "no reviews: only the new cards");
+            DeckOptions po = new DeckOptions();
+            eq(po.newPlace, DeckOptions.NEW_AFTER, "the default: after the reviews, as before");
+            po.newPlace = DeckOptions.NEW_MIXED;
+            eq(po.copy().newPlace, DeckOptions.NEW_MIXED, "a copy keeps it");
+            // the queue of the day follows it: 6 reviews due and 2 new cards
+            java.util.List<Scheduler.Card> day2 = new java.util.ArrayList<>();
+            for (int i = 1; i <= 6; i++) { Scheduler.State ds = new Scheduler.State(); ds.reps = 3; ds.dueDay = D - 1; day2.add(new Scheduler.Card(i, ds)); }
+            for (int i = 201; i <= 202; i++) day2.add(new Scheduler.Card(i, new Scheduler.State()));
+            DeckOptions qp = new DeckOptions();
+            eq(Scheduler.queue(day2, D, qp, 0, 0, 0).get(6).vocabId, 201L, "the queue: new cards after the reviews by default");
+            qp.newPlace = DeckOptions.NEW_BEFORE;
+            eq(Scheduler.queue(day2, D, qp, 0, 0, 0).get(0).vocabId, 201L, "the queue: new cards first when asked");
+            qp.newPlace = DeckOptions.NEW_MIXED;
+            StringBuilder qs = new StringBuilder();
+            for (Scheduler.Card c : Scheduler.queue(day2, D, qp, 0, 0, 0)) qs.append(c.vocabId).append(' ');
+            eq(qs.toString(), "1 2 201 3 4 5 202 6 ", "the queue: new cards between the reviews when asked");
+        }
 
         // a study day starts at the chosen hour
         java.util.TimeZone kst = java.util.TimeZone.getTimeZone("Asia/Seoul");
